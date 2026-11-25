@@ -1,0 +1,24 @@
+{
+  "description": "LHC and CMS timing constants. Python, Go, C++ and SystemVerilog each test their own copy against this file. Floats are compared with a relative tolerance of 1e-12.",
+  "sources": {
+    "bx_per_orbit": "LHC Design Report Vol. 1, CERN-2004-003: 35640 RF buckets per turn, bunch slots every 10 buckets",
+    "bunch_clock_hz": "LHC 400.789 MHz RF divided by 10 (CERN-2004-003)",
+    "orbits_per_ls_log2": "CMS lumisection = 2^18 orbits; CMS Collaboration, Eur. Phys. J. C 81 (2021) 800, arXiv:2104.01927"
+  },
+  "bx_per_orbit": 3564,
+  "orbits_per_ls_log2": 18,
+  "orbits_per_ls": 262144,
+  "bx_per_ls": 934281216,
+  "bunch_clock_hz": 40078900.0,
+  "bx_period_ns": 24.950784577421036,
+  "orbit_hz": 11245.482603815937,
+  "ls_duration_s": 23.311049355146974,
+  "lumisection_of_orbit": [
+    {"orbit_index": 0, "ls": 1},
+    {"orbit_index": 262143, "ls": 1},
+    {"orbit_index": 262144, "ls": 2},
+    {"orbit_index": 524287, "ls": 2},
+    {"orbit_index": 524288, "ls": 3},
+    {"orbit_index": 4294967296, "ls": 16385}
+  ]
+}
