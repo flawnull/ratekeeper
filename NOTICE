@@ -1,0 +1,17 @@
+ratekeeper
+Copyright 2026 The ratekeeper authors
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Third-party material
+--------------------
+
+Data. The training and evaluation samples are derived from CMS 2016 Open Data
+and were released on Zenodo under CC BY 4.0 by the authors of "Towards a
+Self-Driving Trigger at the LHC" (arXiv:2601.08910). `make data` fetches them
+at build time; they are not redistributed here. Any file in this repository
+derived from them, such as a test fixture, stays under CC BY 4.0 and says so
+next to the file. Results produced with this data are not CMS results.
+
+Software used but not vendored: HGQ2, da4ml, hls4ml, Verilator, Catch2, and
+the IPbus protocol specification. Each keeps its own licence.
