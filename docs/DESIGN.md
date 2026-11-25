@@ -207,7 +207,7 @@ Each is one script in `analysis/`, one figure, one paragraph.
 ## 10. Reproducibility and provenance
 
 - `make reproduce` goes from raw Zenodo files to every figure with no manual step.
-- Pinned everything: `uv.lock`, `go.sum`, CMake dependencies by commit and archive hash, GitHub Actions by commit SHA, Docker images by digest, Verilator and da4ml versions recorded.
+- Pinned everything: `uv.lock`, `go.sum`, CMake dependencies by commit, GitHub Actions by commit SHA, Docker images by digest, Verilator and da4ml versions recorded.
 - Seeds fixed and logged; training is deterministic on CPU (document any GPU non-determinism).
 - Every artifact has a content hash; the conditions DB stores hashes, never paths.
 - The repo records the exact Vivado version, part and clock constraint used for W5.
