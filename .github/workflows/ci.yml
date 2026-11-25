@@ -1,0 +1,105 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+# Actions are pinned by commit SHA; the comment gives the tag.
+jobs:
+  check:
+    name: make check (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-15]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d  # v10.4.0
+        with:
+          enable-cache: true
+          cache-dependency-glob: ml/uv.lock
+
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5  # v7.1.0
+        with:
+          go-version-file: supervisor/go.mod
+          cache-dependency-path: supervisor/go.mod
+
+      - name: Cache pinned tool binaries
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9  # v6.1.0
+        with:
+          path: .tools
+          key: tools-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('Makefile', 'supervisor/go.mod') }}
+
+      - name: Install Verilator (Linux)
+        if: runner.os == 'Linux'
+        run: sudo apt-get update -q && sudo apt-get install -y -q verilator
+
+      - name: Install Verilator (macOS)
+        if: runner.os == 'macOS'
+        run: brew install verilator
+
+      - run: make doctor
+      - run: make check
+
+  sanitizers:
+    name: l1emu under ${{ matrix.preset }}
+    strategy:
+      fail-fast: false
+      matrix:
+        preset: [asan, tsan]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+
+      # Recent kernels randomise more mmap bits than the sanitizer runtimes
+      # expect, which makes TSan (and sometimes ASan) abort at start-up.
+      - name: Reduce mmap randomisation for sanitizers
+        run: sudo sysctl vm.mmap_rnd_bits=28
+
+      - run: make test-cpp PRESET=${{ matrix.preset }}
+
+  hygiene:
+    name: hooks, clang-tidy, fuzz, commit identity
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d  # v10.4.0
+        with:
+          enable-cache: true
+          cache-dependency-glob: ml/uv.lock
+
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5  # v7.1.0
+        with:
+          go-version-file: supervisor/go.mod
+          cache-dependency-path: supervisor/go.mod
+
+      # The identity hook reads the local git config, which CI does not have;
+      # check-identity below covers the same rule for every commit.
+      - name: pre-commit on all files
+        run: SKIP=noreply-identity make pre-commit
+
+      - run: make tidy-cpp
+
+      - run: make fuzz-go FUZZTIME=30s
+
+      - name: Commit identity
+        run: make check-identity

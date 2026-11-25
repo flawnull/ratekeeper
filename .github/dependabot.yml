@@ -1,0 +1,16 @@
+# Monthly updates for pinned actions and dependencies. Each bump is a PR
+# that CI must pass before merge.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: {interval: monthly}
+    commit-message: {prefix: ci}
+  - package-ecosystem: gomod
+    directory: /supervisor
+    schedule: {interval: monthly}
+    commit-message: {prefix: "build(supervisor)"}
+  - package-ecosystem: uv
+    directory: /ml
+    schedule: {interval: monthly}
+    commit-message: {prefix: "build(ml)"}
