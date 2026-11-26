@@ -1,0 +1,77 @@
+{
+  "_comment": "Trimmed Zenodo API response for record 17399948, fetched 2026-11-26. Only the fields ratekeeper.data.zenodo reads.",
+  "doi": "10.5281/zenodo.17399948",
+  "metadata": {
+    "title": "Datasets for Self-Driving Trigger Study at L1",
+    "version": "v0",
+    "license": {
+      "id": "cc-by-4.0"
+    }
+  },
+  "files": [
+    {
+      "key": "Trigger_food_Data.h5",
+      "size": 79793712,
+      "checksum": "md5:91c1c11564aafff4cd829063793becc9",
+      "links": {
+        "self": "https://zenodo.org/api/records/17399948/files/Trigger_food_Data.h5/content"
+      }
+    },
+    {
+      "key": "Trigger_food_MC.h5",
+      "size": 210094304,
+      "checksum": "md5:e738921e081738834319e16e8dd3dcad",
+      "links": {
+        "self": "https://zenodo.org/api/records/17399948/files/Trigger_food_MC.h5/content"
+      }
+    },
+    {
+      "key": "MinBias_2.h5",
+      "size": 368138348,
+      "checksum": "md5:74a61c014e059d9c791c3b3f230cdbea",
+      "links": {
+        "self": "https://zenodo.org/api/records/17399948/files/MinBias_2.h5/content"
+      }
+    },
+    {
+      "key": "MinBias_1.h5",
+      "size": 353973202,
+      "checksum": "md5:5995b5398bec101fcfb761f0d0714215",
+      "links": {
+        "self": "https://zenodo.org/api/records/17399948/files/MinBias_1.h5/content"
+      }
+    },
+    {
+      "key": "TT_1.h5",
+      "size": 175702936,
+      "checksum": "md5:0c8bc9ab99d262b4a0256e86a4941509",
+      "links": {
+        "self": "https://zenodo.org/api/records/17399948/files/TT_1.h5/content"
+      }
+    },
+    {
+      "key": "HToAATo4B.h5",
+      "size": 70933853,
+      "checksum": "md5:a6f1715c8131b0281d31f225d270552a",
+      "links": {
+        "self": "https://zenodo.org/api/records/17399948/files/HToAATo4B.h5/content"
+      }
+    },
+    {
+      "key": "data_Run_2016_283876.h5",
+      "size": 55395693,
+      "checksum": "md5:9f13500aebf2573096ff385003d5e6b3",
+      "links": {
+        "self": "https://zenodo.org/api/records/17399948/files/data_Run_2016_283876.h5/content"
+      }
+    },
+    {
+      "key": "data_Run_2016_283408_longest.h5",
+      "size": 173065383,
+      "checksum": "md5:03f651934244b83f7aed77a374742aaa",
+      "links": {
+        "self": "https://zenodo.org/api/records/17399948/files/data_Run_2016_283408_longest.h5/content"
+      }
+    }
+  ]
+}
