@@ -6,8 +6,8 @@ Status: foundation in progress. No result in this repository is claimed until it
 
 | Gate | Piece | State |
 |---|---|---|
-| F1 | Repo skeleton, toolchains, pre-commit, CI | in review |
-| F2 | Data pipeline | not started |
+| F1 | Repo skeleton, toolchains, pre-commit, CI | done |
+| F2 | Data pipeline | in progress: fetch and verification done ([docs/data.md](docs/data.md)) |
 | F3 | Float reproduction of the paper | not started |
 | F4 | Cross-language provenance hashing | not started |
 | F5 | Quantized model + integer reference | not started |
