@@ -25,6 +25,11 @@ CLANG_FORMAT := $(UVX) --from clang-format==$(CLANG_FORMAT_VERSION) clang-format
 CLANG_TIDY := $(UVX) --from clang-tidy==$(CLANG_TIDY_VERSION) clang-tidy
 PRE_COMMIT := $(UVX) --from pre-commit==$(PRE_COMMIT_VERSION) pre-commit
 
+# Zenodo record 10.5281/zenodo.17399948: CMS 2016 Open Data samples released
+# with arXiv:2601.08910 (CC BY 4.0). A published record's files never change.
+ZENODO_RECORD := 17399948
+DATA_DIR := $(ROOT)/data
+
 # C++ build preset: dev, asan or tsan (see l1emu/CMakePresets.json).
 PRESET ?= dev
 
@@ -72,6 +77,12 @@ fmt: ## Format all sources in place
 	cd ml && uv run ruff format && uv run ruff check --fix
 	cd supervisor && gofmt -w .
 	$(CLANG_FORMAT) -i $(CXX_SOURCES)
+
+# ---------------------------------------------------------------- data
+
+.PHONY: data
+data: ## Download and verify the Zenodo dataset into data/ (about 1.5 GB)
+	cd ml && uv run --locked python -m ratekeeper.data.fetch --record $(ZENODO_RECORD) --dest $(DATA_DIR)
 
 # ---------------------------------------------------------------- python
 
