@@ -17,8 +17,8 @@ obj_dir/
 # Pinned tool binaries installed by `make tools`
 .tools/
 
-# Raw data is fetched by `make data` and never committed (only the small fixture is)
-data/raw/
+# Full data is fetched by `make data` and never committed; CI uses tests/fixtures/
+/data/
 
 # OS and editors
 .DS_Store
