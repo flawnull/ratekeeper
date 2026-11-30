@@ -5,13 +5,18 @@ description = "Offline side of ratekeeper: data, training, quantization, integer
 readme = "README.md"
 requires-python = ">=3.12,<3.13"
 license = "Apache-2.0"
-dependencies = []
+dependencies = [
+    "h5py>=3.16.0",
+    "hdf5plugin>=7.1.0",
+    "numpy>=2.5.5",
+]
 
 [dependency-groups]
 dev = [
     "hypothesis>=6.170.17",
     "mypy>=2.4.1",
     "pytest>=9.2.0",
+    "rfc8785>=0.1.4",
     "ruff>=0.17.6",
 ]
 
