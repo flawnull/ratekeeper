@@ -85,6 +85,14 @@ fmt: ## Format all sources in place
 data: ## Download and verify the Zenodo dataset into data/ (about 1.5 GB)
 	cd ml && uv run --locked python -m ratekeeper.data.fetch --record $(ZENODO_RECORD) --dest $(DATA_DIR)
 
+.PHONY: inspect
+inspect: ## Describe every file in data/ and rewrite the schema section of docs/data.md
+	cd ml && uv run --locked python -m ratekeeper.data.inspect --data-dir $(DATA_DIR) --doc $(ROOT)/docs/data.md
+
+.PHONY: inspect-fixture
+inspect-fixture: ## Describe every file of the committed fixture (printed to stdout)
+	cd ml && uv run --locked python -m ratekeeper.data.inspect --data-dir $(FIXTURE_DIR)
+
 .PHONY: fixture
 fixture: ## Rebuild tests/fixtures/ from data/ (seeded, deterministic)
 	cd ml && uv run --locked python -m ratekeeper.data.fixture build --data-dir $(DATA_DIR) --out $(FIXTURE_DIR)
