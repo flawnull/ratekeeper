@@ -1,0 +1,83 @@
+{
+  "description": "JSON texts and their RFC 8785 canonical form. Parse input_json exactly as given; canonical is the expected UTF-8 output and sha256 its hex digest. The first two cases are the worked examples of RFC 8785 sections 3.2.2 and 3.2.3.",
+  "cases": [
+    {
+      "name": "rfc8785_section_3.2.2_example",
+      "input_json": "{\"numbers\":[333333333.33333329,1E30,4.50,2e-3,0.000000000000000000000000001],\"string\":\"\\u20ac$\\u000F\\u000aA'\\u0042\\u0022\\u005c\\\\\\\"\\/\",\"literals\":[null,true,false]}",
+      "canonical": "{\"literals\":[null,true,false],\"numbers\":[333333333.3333333,1e+30,4.5,0.002,1e-27],\"string\":\"€$\\u000f\\nA'B\\\"\\\\\\\\\\\"/\"}",
+      "sha256": "2d5e01a318d0f0879ab568c4be289c8b1f64ef8921a53c6277d5e069978baacb"
+    },
+    {
+      "name": "rfc8785_section_3.2.3_key_sorting",
+      "input_json": "{\"\\u20ac\":\"Euro Sign\",\"\\r\":\"Carriage Return\",\"\\ufb33\":\"Hebrew Letter Dalet With Dagesh\",\"1\":\"One\",\"\\ud83d\\ude00\":\"Emoji: Grinning Face\",\"\\u0080\":\"Control\",\"\\u00f6\":\"Latin Small Letter O With Diaeresis\"}",
+      "canonical": "{\"\\r\":\"Carriage Return\",\"1\":\"One\",\"\":\"Control\",\"ö\":\"Latin Small Letter O With Diaeresis\",\"€\":\"Euro Sign\",\"😀\":\"Emoji: Grinning Face\",\"דּ\":\"Hebrew Letter Dalet With Dagesh\"}",
+      "sha256": "5e321556d22018a9656991a9e94f77ec175fa193e52a2429d312f8419ec8b08c"
+    },
+    {
+      "name": "empty_containers",
+      "input_json": "{\"a\":{},\"b\":[],\"c\":\"\"}",
+      "canonical": "{\"a\":{},\"b\":[],\"c\":\"\"}",
+      "sha256": "e052004170cc85d084722ffe760c499548014bfdbdf5275548b688255770dfc2"
+    },
+    {
+      "name": "whitespace_is_removed",
+      "input_json": " { \"b\" : [ 1 , 2 ] , \"a\" : null } ",
+      "canonical": "{\"a\":null,\"b\":[1,2]}",
+      "sha256": "ee743f2fa2570a1b5e3270cc405d0456b983ba03ab9cb27552fc6c1a720183c7"
+    },
+    {
+      "name": "nested_keys_sorted_at_every_level",
+      "input_json": "{\"z\":{\"y\":1,\"x\":[{\"b\":2,\"a\":1}]},\"a\":true}",
+      "canonical": "{\"a\":true,\"z\":{\"x\":[{\"a\":1,\"b\":2}],\"y\":1}}",
+      "sha256": "12358d71d6dffa2328b167dc20083092b69f6a98ddc15185df195569511d8a3e"
+    },
+    {
+      "name": "all_control_characters",
+      "input_json": "\"\\u0000\\u0001\\u0002\\u0003\\u0004\\u0005\\u0006\\u0007\\b\\t\\n\\u000b\\f\\r\\u000e\\u000f\\u0010\\u0011\\u0012\\u0013\\u0014\\u0015\\u0016\\u0017\\u0018\\u0019\\u001a\\u001b\\u001c\\u001d\\u001e\\u001f\"",
+      "canonical": "\"\\u0000\\u0001\\u0002\\u0003\\u0004\\u0005\\u0006\\u0007\\b\\t\\n\\u000b\\f\\r\\u000e\\u000f\\u0010\\u0011\\u0012\\u0013\\u0014\\u0015\\u0016\\u0017\\u0018\\u0019\\u001a\\u001b\\u001c\\u001d\\u001e\\u001f\"",
+      "sha256": "f144bcffbdbaea0a670956fb0a3edd44ce6bc4dedc77c30cfc14f40034044739"
+    },
+    {
+      "name": "delete_and_line_separators_are_not_escaped",
+      "input_json": "\"\\u007f\\u2028\\u2029\"",
+      "canonical": "\"  \"",
+      "sha256": "95df0b63167be5cce73c768a4dd6b0005aa196870fdc24ca85e0a03c1dd7a6c0"
+    },
+    {
+      "name": "non_bmp_characters_as_utf8",
+      "input_json": "\"\\ud834\\udd1e \\ud83d\\ude00\"",
+      "canonical": "\"𝄞 😀\"",
+      "sha256": "e9d6cabc60b8a18b75ecc47d7c10b74049fd8ed6815fb192128ad84bd3cbd99d"
+    },
+    {
+      "name": "integers_at_double_precision_limit",
+      "input_json": "[9007199254740991,-9007199254740991,0,-0]",
+      "canonical": "[9007199254740991,-9007199254740991,0,0]",
+      "sha256": "97edbafdc4dbf44abf581a8ba5733746931aef2a5aacbbb240962fa9056ee3fa"
+    },
+    {
+      "name": "integral_floats_drop_the_fraction",
+      "input_json": "[1.0,-2.50,100e-2,1e2]",
+      "canonical": "[1,-2.5,1,100]",
+      "sha256": "fa77f84a3044693412a919ca46013559c41895bc5662f914a12d4a6e78ae259c"
+    },
+    {
+      "name": "number_format_boundaries",
+      "input_json": "[1e21,1e20,123e-9,0.000001,0.0000001]",
+      "canonical": "[1e+21,100000000000000000000,1.23e-7,0.000001,1e-7]",
+      "sha256": "3c0f07bf93e326b321d39b03a0e75e86c17d83c3e93ab1916b077fe45cf59fa3"
+    },
+    {
+      "name": "top_level_scalar",
+      "input_json": "42",
+      "canonical": "42",
+      "sha256": "73475cb40a568e8da8a045ced110137e159f890ac4da883b6b17dc651b3a8049"
+    },
+    {
+      "name": "integer_literals_are_read_as_doubles",
+      "input_json": "[9007199254740993,-9007199254740993,295147905179352830000,18446744073709551615]",
+      "canonical": "[9007199254740992,-9007199254740992,295147905179352830000,18446744073709552000]",
+      "sha256": "2690b8d021c652b4d95de53f557e6cff3dc3d2d22269f13990b74d9e1daf3c5c"
+    }
+  ]
+}

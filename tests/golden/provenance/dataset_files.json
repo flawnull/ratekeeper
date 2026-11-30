@@ -1,0 +1,93 @@
+{
+  "description": "Content hashes of the eight files of Zenodo record 10.5281/zenodo.17399948. content_hash = 'sha256:' + hex(SHA-256(canonical)).",
+  "cases": [
+    {
+      "description": {
+        "kind": "dataset_file",
+        "doi": "10.5281/zenodo.17399948",
+        "file": "HToAATo4B.h5",
+        "size_bytes": 70933853,
+        "sha256": "20c94e3b54940cd67f5d4977f26dbe3517aa36db0fcf217aeaf19d4e3c71c366"
+      },
+      "canonical": "{\"doi\":\"10.5281/zenodo.17399948\",\"file\":\"HToAATo4B.h5\",\"kind\":\"dataset_file\",\"sha256\":\"20c94e3b54940cd67f5d4977f26dbe3517aa36db0fcf217aeaf19d4e3c71c366\",\"size_bytes\":70933853}",
+      "content_hash": "sha256:4b03f0c44a10087f6854e5b1804be0fbeffa2ecd01f1449e39132ef2490941a5"
+    },
+    {
+      "description": {
+        "kind": "dataset_file",
+        "doi": "10.5281/zenodo.17399948",
+        "file": "MinBias_1.h5",
+        "size_bytes": 353973202,
+        "sha256": "3f67f29f4065c57331f5ecde54eee96c2f855dc1fb54fb740c96b0e7624b20b5"
+      },
+      "canonical": "{\"doi\":\"10.5281/zenodo.17399948\",\"file\":\"MinBias_1.h5\",\"kind\":\"dataset_file\",\"sha256\":\"3f67f29f4065c57331f5ecde54eee96c2f855dc1fb54fb740c96b0e7624b20b5\",\"size_bytes\":353973202}",
+      "content_hash": "sha256:b03f652bfb755d97b7c58c2ba2fe375072b7e766d735d701b6fddd532a674ec3"
+    },
+    {
+      "description": {
+        "kind": "dataset_file",
+        "doi": "10.5281/zenodo.17399948",
+        "file": "MinBias_2.h5",
+        "size_bytes": 368138348,
+        "sha256": "b2309301850601884cf7853cf2be5873d4c9444e31a337e22b129133ed34cfe3"
+      },
+      "canonical": "{\"doi\":\"10.5281/zenodo.17399948\",\"file\":\"MinBias_2.h5\",\"kind\":\"dataset_file\",\"sha256\":\"b2309301850601884cf7853cf2be5873d4c9444e31a337e22b129133ed34cfe3\",\"size_bytes\":368138348}",
+      "content_hash": "sha256:5594c31e9918003ae588fe44e39009585734c2ea968ac15b5b1aafc09d9025fe"
+    },
+    {
+      "description": {
+        "kind": "dataset_file",
+        "doi": "10.5281/zenodo.17399948",
+        "file": "TT_1.h5",
+        "size_bytes": 175702936,
+        "sha256": "976c51f99df90dd5b68959a929acdb67549b0160da49f1e1857728dc8a1fe5d7"
+      },
+      "canonical": "{\"doi\":\"10.5281/zenodo.17399948\",\"file\":\"TT_1.h5\",\"kind\":\"dataset_file\",\"sha256\":\"976c51f99df90dd5b68959a929acdb67549b0160da49f1e1857728dc8a1fe5d7\",\"size_bytes\":175702936}",
+      "content_hash": "sha256:4f62e62c9e89b04b2649b854c4c9eb5c993d1d3e9cdd1cd1ec4c3d441372c6c2"
+    },
+    {
+      "description": {
+        "kind": "dataset_file",
+        "doi": "10.5281/zenodo.17399948",
+        "file": "Trigger_food_Data.h5",
+        "size_bytes": 79793712,
+        "sha256": "bb38f0a0cdf2328b53201a3f8efe53d1f2e0f5252dfb51613c68c079545a866c"
+      },
+      "canonical": "{\"doi\":\"10.5281/zenodo.17399948\",\"file\":\"Trigger_food_Data.h5\",\"kind\":\"dataset_file\",\"sha256\":\"bb38f0a0cdf2328b53201a3f8efe53d1f2e0f5252dfb51613c68c079545a866c\",\"size_bytes\":79793712}",
+      "content_hash": "sha256:71f9bda1d626e8826cce14a41c7c4d2019dc74e8891d5c4ed0ccd13185c12d12"
+    },
+    {
+      "description": {
+        "kind": "dataset_file",
+        "doi": "10.5281/zenodo.17399948",
+        "file": "Trigger_food_MC.h5",
+        "size_bytes": 210094304,
+        "sha256": "be5a1caa3e66fe63b6b4cf739233302a7a0035ca1830bfa2101af1bcd998a940"
+      },
+      "canonical": "{\"doi\":\"10.5281/zenodo.17399948\",\"file\":\"Trigger_food_MC.h5\",\"kind\":\"dataset_file\",\"sha256\":\"be5a1caa3e66fe63b6b4cf739233302a7a0035ca1830bfa2101af1bcd998a940\",\"size_bytes\":210094304}",
+      "content_hash": "sha256:fb6f17b7b2ecf336c8ba3c12729d546928c54aea9eee221cdc4cd9fb3456b9d2"
+    },
+    {
+      "description": {
+        "kind": "dataset_file",
+        "doi": "10.5281/zenodo.17399948",
+        "file": "data_Run_2016_283408_longest.h5",
+        "size_bytes": 173065383,
+        "sha256": "30f6d7895bb36595ca79730ff1f1901e06ed1356e3daedea8a0c4a2501ebb60d"
+      },
+      "canonical": "{\"doi\":\"10.5281/zenodo.17399948\",\"file\":\"data_Run_2016_283408_longest.h5\",\"kind\":\"dataset_file\",\"sha256\":\"30f6d7895bb36595ca79730ff1f1901e06ed1356e3daedea8a0c4a2501ebb60d\",\"size_bytes\":173065383}",
+      "content_hash": "sha256:ff20828c23c22154c5c89d82175987399628e778277409af6cee36e5d45e83f8"
+    },
+    {
+      "description": {
+        "kind": "dataset_file",
+        "doi": "10.5281/zenodo.17399948",
+        "file": "data_Run_2016_283876.h5",
+        "size_bytes": 55395693,
+        "sha256": "0c1bbab478dff335d5ab26ff04052d614c5e20872ca4aff05629914563557979"
+      },
+      "canonical": "{\"doi\":\"10.5281/zenodo.17399948\",\"file\":\"data_Run_2016_283876.h5\",\"kind\":\"dataset_file\",\"sha256\":\"0c1bbab478dff335d5ab26ff04052d614c5e20872ca4aff05629914563557979\",\"size_bytes\":55395693}",
+      "content_hash": "sha256:2e177d00d70df1a362c908f654b1dec72cd67d8d8bc6e83b58f8669e0e982e27"
+    }
+  ]
+}

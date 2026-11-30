@@ -1,0 +1,20 @@
+{
+  "description": "JSON texts that are not I-JSON (RFC 7493) and must be rejected. Numbers are read as doubles, so a large integer literal is rounded, not rejected (see canonical.json).",
+  "cases": [
+    {
+      "name": "lone_high_surrogate",
+      "input_json": "\"\\ud800\"",
+      "reason": "I-JSON forbids lone surrogates (RFC 7493 section 2.1)"
+    },
+    {
+      "name": "lone_low_surrogate_in_key",
+      "input_json": "{\"\\udc00\":1}",
+      "reason": "I-JSON forbids lone surrogates (RFC 7493 section 2.1)"
+    },
+    {
+      "name": "number_overflows_to_infinity",
+      "input_json": "1e400",
+      "reason": "parses to infinity, which JSON cannot represent"
+    }
+  ]
+}
