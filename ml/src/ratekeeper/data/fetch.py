@@ -25,6 +25,7 @@ from typing import BinaryIO, Final
 from ratekeeper.data.checksum import CHUNK_BYTES, Verdict, Verification, verify_file
 from ratekeeper.data.manifest import Manifest, ManifestEntry, read_manifest, write_manifest
 from ratekeeper.data.zenodo import TIMEOUT_S, Record, RemoteFile, fetch_record
+from ratekeeper.provenance import content_hash, dataset_file_description
 
 log = logging.getLogger("ratekeeper.data.fetch")
 
@@ -176,6 +177,11 @@ def fetch_all(
                 sha256=result.sha256,
                 downloaded_at=when,
                 url=remote.url,
+                provenance_hash=content_hash(
+                    dataset_file_description(
+                        record.doi, remote.key, remote.size_bytes, result.sha256
+                    )
+                ),
             )
         )
     known = {f.key for f in record.files} | {MANIFEST_NAME}

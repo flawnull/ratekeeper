@@ -9,7 +9,10 @@ from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Any, Final, Self
 
-SCHEMA_VERSION: Final = 1
+from ratekeeper.provenance import content_hash, dataset_file_description
+
+# Version 2 added provenance_hash; version 1 manifests are migrated on read.
+SCHEMA_VERSION: Final = 2
 
 
 class ManifestError(ValueError):
@@ -29,6 +32,8 @@ class ManifestEntry:
     downloaded_at: str
     """UTC time the file was first verified, ISO 8601 with a ``Z`` suffix."""
     url: str
+    provenance_hash: str
+    """Content hash of the file's description: DOI, name, size and SHA-256."""
 
 
 @dataclass(frozen=True, slots=True)
@@ -56,11 +61,15 @@ class Manifest:
         if not isinstance(data, dict):
             msg = "manifest must be a JSON object"
             raise ManifestError(msg)
-        if data.get("schema_version") != SCHEMA_VERSION:
-            msg = f"unsupported manifest schema_version {data.get('schema_version')!r}"
+        version = data.get("schema_version")
+        if version not in (1, SCHEMA_VERSION):
+            msg = f"unsupported manifest schema_version {version!r}"
             raise ManifestError(msg)
         try:
-            entries = tuple(ManifestEntry(**f) for f in data["files"])
+            files: list[dict[str, Any]] = data["files"]
+            if version == 1:
+                files = [{**f, "provenance_hash": _provenance_hash(data["doi"], f)} for f in files]
+            entries = tuple(ManifestEntry(**f) for f in files)
             return cls(
                 record_id=int(data["record_id"]),
                 doi=str(data["doi"]),
@@ -68,7 +77,7 @@ class Manifest:
                 version=str(data["version"]),
                 license=str(data["license"]),
                 files=entries,
-                schema_version=int(data["schema_version"]),
+                schema_version=SCHEMA_VERSION,
             )
         except (KeyError, TypeError) as e:
             msg = f"manifest does not match schema version {SCHEMA_VERSION}: {e}"
@@ -77,6 +86,10 @@ class Manifest:
     def entry(self, file: str) -> ManifestEntry | None:
         """Return the entry for a file name, if present."""
         return next((e for e in self.files if e.file == file), None)
+
+
+def _provenance_hash(doi: str, f: dict[str, Any]) -> str:
+    return content_hash(dataset_file_description(doi, f["file"], f["size_bytes"], f["sha256"]))
 
 
 def read_manifest(path: Path) -> Manifest | None:
