@@ -19,6 +19,7 @@ from ratekeeper.data.fetch import (
     fetch_all,
 )
 from ratekeeper.data.zenodo import Record, RecordError, RemoteFile, parse_record
+from ratekeeper.provenance import content_hash, dataset_file_description
 
 FIXTURES = Path(__file__).parent / "fixtures"
 FIRST_RUN = datetime(2026, 11, 26, 9, 0, tzinfo=UTC)
@@ -223,6 +224,9 @@ def test_manifest_records_both_checksums(tmp_path: Path) -> None:
     assert entry.checksum == str(remote("a.h5", FILES["a.h5"]).checksum)
     assert entry.sha256 == hashlib.sha256(FILES["a.h5"]).hexdigest()
     assert entry.size_bytes == len(FILES["a.h5"])
+    assert entry.provenance_hash == content_hash(
+        dataset_file_description("10.5281/zenodo.1", "a.h5", len(FILES["a.h5"]), entry.sha256)
+    )
 
 
 def test_stray_files_are_left_alone(tmp_path: Path) -> None:

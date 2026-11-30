@@ -11,6 +11,7 @@ from ratekeeper.data.manifest import (
     read_manifest,
     write_manifest,
 )
+from ratekeeper.provenance import content_hash, dataset_file_description
 
 
 def entry(name: str) -> ManifestEntry:
@@ -21,6 +22,9 @@ def entry(name: str) -> ManifestEntry:
         sha256="1" * 64,
         downloaded_at="2026-11-26T10:00:00Z",
         url=f"https://zenodo.org/api/records/17399948/files/{name}/content",
+        provenance_hash=content_hash(
+            dataset_file_description("10.5281/zenodo.17399948", name, 123, "1" * 64)
+        ),
     )
 
 
@@ -66,6 +70,7 @@ def test_format_has_every_field() -> None:
         "sha256",
         "downloaded_at",
         "url",
+        "provenance_hash",
     }
 
 
@@ -101,3 +106,13 @@ def test_write_and_read(tmp_path: Path) -> None:
     write_manifest(path, manifest("a.h5"))
     assert read_manifest(path) == manifest("a.h5")
     assert not path.with_suffix(".json.tmp").exists()
+
+
+def test_version_1_manifest_is_migrated_with_its_download_times() -> None:
+    data = json.loads(manifest("a.h5").to_json())
+    data["schema_version"] = 1
+    for f in data["files"]:
+        del f["provenance_hash"]
+    migrated = Manifest.from_json(json.dumps(data))
+    assert migrated == manifest("a.h5")
+    assert migrated.schema_version == SCHEMA_VERSION
