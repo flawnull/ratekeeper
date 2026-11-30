@@ -54,6 +54,11 @@ python_version = "3.12"
 files = ["src", "tests"]
 warn_unreachable = true
 
+[[tool.mypy.overrides]]
+# h5py and hdf5plugin ship no type information.
+module = ["h5py", "h5py.*", "hdf5plugin"]
+ignore_missing_imports = true
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = ["-ra", "--strict-markers", "--strict-config"]

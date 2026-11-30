@@ -29,6 +29,7 @@ PRE_COMMIT := $(UVX) --from pre-commit==$(PRE_COMMIT_VERSION) pre-commit
 # with arXiv:2601.08910 (CC BY 4.0). A published record's files never change.
 ZENODO_RECORD := 17399948
 DATA_DIR := $(ROOT)/data
+FIXTURE_DIR := $(ROOT)/tests/fixtures
 
 # C++ build preset: dev, asan or tsan (see l1emu/CMakePresets.json).
 PRESET ?= dev
@@ -83,6 +84,10 @@ fmt: ## Format all sources in place
 .PHONY: data
 data: ## Download and verify the Zenodo dataset into data/ (about 1.5 GB)
 	cd ml && uv run --locked python -m ratekeeper.data.fetch --record $(ZENODO_RECORD) --dest $(DATA_DIR)
+
+.PHONY: fixture
+fixture: ## Rebuild tests/fixtures/ from data/ (seeded, deterministic)
+	cd ml && uv run --locked python -m ratekeeper.data.fixture build --data-dir $(DATA_DIR) --out $(FIXTURE_DIR)
 
 # ---------------------------------------------------------------- python
 
