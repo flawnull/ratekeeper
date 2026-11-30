@@ -7,9 +7,9 @@ Status: foundation in progress. No result in this repository is claimed until it
 | Gate | Piece | State |
 |---|---|---|
 | F1 | Repo skeleton, toolchains, pre-commit, CI | done |
-| F2 | Data pipeline | in progress: fetch and verification done ([docs/data.md](docs/data.md)) |
+| F2 | Data pipeline | done: fetch, schema, fixture ([docs/data.md](docs/data.md)) |
 | F3 | Float reproduction of the paper | not started |
-| F4 | Cross-language provenance hashing | not started |
+| F4 | Cross-language provenance hashing | Python and golden vectors done; Go and C++ to come |
 | F5 | Quantized model + integer reference | not started |
 | F6 | RTL, bit-exact under Verilator | not started |
 
