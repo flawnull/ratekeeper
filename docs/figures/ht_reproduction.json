@@ -1,0 +1,55 @@
+{
+  "run_file": "data_Run_2016_283408_longest.h5",
+  "events_in_stream": 1662241,
+  "stream_matches_trigger_food_data": true,
+  "batch_size_events": 20000,
+  "batches_evaluated": 73,
+  "lumisections_evaluated": [
+    337,
+    2414
+  ],
+  "fixed_threshold_gev": 234.5,
+  "pd_threshold_range_gev": [
+    186.325,
+    236.075
+  ],
+  "pd_safeguard_activations": 0,
+  "rate_fixed": {
+    "first_khz": 106.0,
+    "last_khz": 28.0,
+    "min_khz": 22.0,
+    "max_khz": 106.0,
+    "mean_khz": 52.54794520547945,
+    "rms_deviation_from_target_khz": 50.91168824543142,
+    "fraction_of_batches_in_band": 0.0410958904109589
+  },
+  "rate_pd": {
+    "first_khz": 106.0,
+    "last_khz": 72.0,
+    "min_khz": 66.0,
+    "max_khz": 148.0,
+    "mean_khz": 97.15068493150685,
+    "rms_deviation_from_target_khz": 16.571968410128633,
+    "fraction_of_batches_in_band": 0.4657534246575342
+  },
+  "signal": {
+    "tt": {
+      "efficiency_t0": 0.8588,
+      "relative_efficiency_last_fixed": 0.9606427573358174,
+      "relative_efficiency_last_pd": 1.0661387983232418,
+      "cumulative_efficiency_final_fixed": 0.8399945205479452,
+      "cumulative_efficiency_final_pd": 0.8891657534246575,
+      "cumulative_gain_final": 0.05853756384581765,
+      "cumulative_gain_max": 0.05853756384581765
+    },
+    "haa4b": {
+      "efficiency_t0": 0.1208,
+      "relative_efficiency_last_fixed": 0.8265728476821191,
+      "relative_efficiency_last_pd": 1.2098509933774835,
+      "cumulative_efficiency_final_fixed": 0.10423493150684932,
+      "cumulative_efficiency_final_pd": 0.1291041095890411,
+      "cumulative_gain_final": 0.23858775290275513,
+      "cumulative_gain_max": 0.23858775290275513
+    }
+  }
+}
