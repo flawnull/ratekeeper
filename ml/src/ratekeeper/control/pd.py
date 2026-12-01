@@ -36,6 +36,9 @@ class PDConfig:
     threshold_min: float
     threshold_max: float
     max_step: float = math.inf
+    """Largest change per step. Exact up to rounding of ``threshold + step``, which can
+    exceed it by one ulp of the threshold (3.6e-15 at 16). Firmware thresholds are
+    integers in LSB units, where the limit is exact."""
 
     def __post_init__(self) -> None:
         """Reject configurations that would make the safeguards meaningless."""
