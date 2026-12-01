@@ -30,7 +30,7 @@ The README's first screen carries one sentence on what the project is, one figur
 |---|---|---|
 | F1 | Repo skeleton, toolchains, pre-commit, CI on every push, licences | Fresh clone + `make check` passes on Linux and macOS; CI green |
 | F2 | Data pipeline: Zenodo fetch, checksum verify, schema doc, small committed fixture | `make data` is idempotent; checksums match; `docs/data.md` lists every field; fixture under 5 MB drives all CI tests |
-| F3 | Float reproduction of the paper (fixed menu vs PD, HT and AD paths) | `make reproduce` regenerates figures that match the paper qualitatively; `docs/results.md` lists every mismatch and why |
+| F3 | Float reproduction of the paper (fixed menu vs PD, HT and AD paths) | `make reproduce` regenerates figures that match the paper qualitatively; `docs/RESULTS.md` lists every mismatch and why |
 | F4 | Provenance: every artifact (dataset, model, RTL, menu) gets a content hash; one hashing scheme shared by Python, C++ and Go | Same input gives the same hash in all three languages (cross-language golden test) |
 | F5 | Quantized model (HGQ2) with an integer reference implementation | Integer reference equals HGQ2 fixed-point output exactly on the full eval set |
 | F6 | RTL: da4ml Verilog + hand-written SystemVerilog `trigger_top` (threshold register, comparator, double-buffered lumisection counters); Verilator build | Verilator lint `-Wall` clean; RTL output equals integer reference on every event in the eval set (zero mismatches, count printed) |
@@ -42,7 +42,7 @@ The README's first screen carries one sentence on what the project is, one figur
 | W1 | `l1emu`: C++ trigger emulator around the Verilated RTL, event replay, IPbus 2.0 UDP target | Replays a run end to end; IPbus read/write/RMW round-trips; protocol parser fuzzed |
 | W2 | `supervisor`: Go run control FSM, controllers, safeguards, IPbus client, conditions DB | Unit + property tests; controller invariants hold (never exceeds clamp or slew limit) |
 | W3 | Docker Compose stack + end-to-end scenario suite including fault injection | `make e2e` runs every scenario in CI and asserts on the conditions DB and metrics |
-| W4 | Physics studies (section 9) | Each study is one script, one figure, one paragraph in `docs/results.md` |
+| W4 | Physics studies (section 9) | Each study is one script, one figure, one paragraph in `docs/RESULTS.md` |
 | W5 | Vivado synthesis on the cloud VM | Utilization + timing reports committed with tool version and part; numbers in README |
 
 ### Decoration (only after W1 to W3 pass)
@@ -151,7 +151,7 @@ ratekeeper/
 ├── deploy/{prometheus,grafana}/
 ├── e2e/                       # scenario definitions + runner
 ├── docs/
-│   ├── DESIGN.md, results.md, limitations.md, data.md
+│   ├── DESIGN.md, RESULTS.md, limitations.md, data.md
 │   └── adr/                   # architecture decision records
 └── paper/                     # technical note (LaTeX)
 ```
