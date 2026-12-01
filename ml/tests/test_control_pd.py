@@ -1,7 +1,7 @@
 import math
 
 import pytest
-from hypothesis import given
+from hypothesis import example, given
 from hypothesis import strategies as st
 
 from ratekeeper.control.pd import HT_PD, PDConfig, PDState, pd_step
@@ -61,6 +61,8 @@ def test_step_rejects_non_finite_observation(bad: float) -> None:
 finite = st.floats(min_value=-1e6, max_value=1e6, allow_nan=False)
 
 
+# Found by hypothesis in CI: 16.0 + 0.001 rounds up to 16.001000000000001.
+@example(kp=0.0, kd=1.0, lo=0.0, width=17.0, max_step=0.001, start=16.0, observations=[1.0])
 @given(
     kp=st.floats(0, 1e4),
     kd=st.floats(0, 1e4),
@@ -84,5 +86,7 @@ def test_threshold_never_leaves_bounds_or_exceeds_slew_limit(
     for observed in observations:
         new = pd_step(cfg, state, observed).state
         assert cfg.threshold_min <= new.threshold <= cfg.threshold_max
-        assert abs(new.threshold - state.threshold) <= max_step * (1 + 1e-12)
+        # One ulp of slack for the rounding of threshold + step (see PDConfig.max_step).
+        ulp = math.ulp(max(abs(new.threshold), abs(state.threshold)))
+        assert abs(new.threshold - state.threshold) <= max_step + ulp
         state = new
