@@ -42,7 +42,8 @@ ignore = [
 ]
 
 [tool.ruff.lint.per-file-ignores]
-"**/tests/**" = ["D", "PLR2004", "SIM300"]  # constants read better on the left
+# Tests: constants read better on the left; hypothesis tests take one argument per strategy.
+"**/tests/**" = ["D", "PLR2004", "SIM300", "PLR0913", "PLR0917"]
 
 [tool.ruff.lint.isort]
 # Pre-commit runs ruff from the repo root, where src/ isn't detected.
