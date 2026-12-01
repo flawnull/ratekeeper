@@ -8,6 +8,8 @@ license = "Apache-2.0"
 dependencies = [
     "h5py>=3.16.0",
     "hdf5plugin>=7.1.0",
+    "matplotlib>=3.11.2",
+    "mplhep>=1.4.0",
     "numpy>=2.5.5",
 ]
 
@@ -52,12 +54,12 @@ known-first-party = ["ratekeeper"]
 [tool.mypy]
 strict = true
 python_version = "3.12"
-files = ["src", "tests"]
+files = ["src", "tests", "../analysis"]
 warn_unreachable = true
 
 [[tool.mypy.overrides]]
-# h5py and hdf5plugin ship no type information.
-module = ["h5py", "h5py.*", "hdf5plugin"]
+# h5py, hdf5plugin and mplhep ship no type information.
+module = ["h5py", "h5py.*", "hdf5plugin", "mplhep"]
 ignore_missing_imports = true
 
 [tool.pytest.ini_options]

@@ -75,7 +75,7 @@ test: test-py test-go test-cpp test-rtl ## Run all tests
 
 .PHONY: fmt
 fmt: ## Format all sources in place
-	cd ml && uv run ruff format && uv run ruff check --fix
+	cd ml && uv run ruff format . ../analysis && uv run ruff check --fix . ../analysis
 	cd supervisor && gofmt -w .
 	$(CLANG_FORMAT) -i $(CXX_SOURCES)
 
@@ -97,12 +97,18 @@ inspect-fixture: ## Describe every file of the committed fixture (printed to std
 fixture: ## Rebuild tests/fixtures/ from data/ (seeded, deterministic)
 	cd ml && uv run --locked python -m ratekeeper.data.fixture build --data-dir $(DATA_DIR) --out $(FIXTURE_DIR)
 
+# ---------------------------------------------------------------- reproduction
+
+.PHONY: reproduce-ht
+reproduce-ht: ## Reproduce the paper's real-data HT figures (fixed menu vs PD) into docs/figures/
+	cd ml && uv run --locked python ../analysis/reproduce_ht.py --data-dir $(DATA_DIR) --out-dir $(ROOT)/docs/figures
+
 # ---------------------------------------------------------------- python
 
 .PHONY: lint-py
 lint-py: ## Python: ruff and mypy --strict
-	cd ml && uv run --locked ruff check
-	cd ml && uv run --locked ruff format --check
+	cd ml && uv run --locked ruff check . ../analysis
+	cd ml && uv run --locked ruff format --check . ../analysis
 	cd ml && uv run --locked mypy
 
 .PHONY: test-py
