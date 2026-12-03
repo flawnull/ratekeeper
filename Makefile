@@ -106,6 +106,10 @@ reproduce: reproduce-ht reproduce-ad ## Regenerate every reproduction figure and
 reproduce-ht: ## Reproduce the paper's real-data HT figures (fixed menu vs PD) into docs/figures/
 	cd ml && uv run --locked python ../analysis/reproduce_ht.py --data-dir $(DATA_DIR) --out-dir $(ROOT)/docs/figures
 
+.PHONY: ad-seed-scan
+ad-seed-scan: ## Retrain the autoencoder under 9 seeds and record the spread (about 15 min; not in reproduce)
+	cd ml && uv run --locked python ../analysis/ad_seed_scan.py --data-dir $(DATA_DIR) --out-dir $(ROOT)/docs/figures
+
 .PHONY: reproduce-ad
 reproduce-ad: ## Reproduce the AD figures and compare a retrained autoencoder (model cached in build/models/)
 	cd ml && uv run --locked python ../analysis/reproduce_ad.py --data-dir $(DATA_DIR) --out-dir $(ROOT)/docs/figures --model-dir $(ROOT)/build/models
