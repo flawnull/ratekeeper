@@ -99,9 +99,16 @@ fixture: ## Rebuild tests/fixtures/ from data/ (seeded, deterministic)
 
 # ---------------------------------------------------------------- reproduction
 
+.PHONY: reproduce
+reproduce: reproduce-ht reproduce-ad ## Regenerate every reproduction figure and number from data/
+
 .PHONY: reproduce-ht
 reproduce-ht: ## Reproduce the paper's real-data HT figures (fixed menu vs PD) into docs/figures/
 	cd ml && uv run --locked python ../analysis/reproduce_ht.py --data-dir $(DATA_DIR) --out-dir $(ROOT)/docs/figures
+
+.PHONY: reproduce-ad
+reproduce-ad: ## Reproduce the AD figures and compare a retrained autoencoder (model cached in build/models/)
+	cd ml && uv run --locked python ../analysis/reproduce_ad.py --data-dir $(DATA_DIR) --out-dir $(ROOT)/docs/figures --model-dir $(ROOT)/build/models
 
 # ---------------------------------------------------------------- python
 
