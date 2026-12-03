@@ -8,6 +8,8 @@ license = "Apache-2.0"
 dependencies = [
     "h5py>=3.16.0",
     "hdf5plugin>=7.1.0",
+    "jax[cpu]>=0.12.1",
+    "keras>=3.15.1",
     "matplotlib>=3.11.2",
     "mplhep>=1.4.0",
     "numpy>=2.5.5",
@@ -58,11 +60,15 @@ files = ["src", "tests", "../analysis"]
 warn_unreachable = true
 
 [[tool.mypy.overrides]]
-# h5py, hdf5plugin and mplhep ship no type information.
-module = ["h5py", "h5py.*", "hdf5plugin", "mplhep"]
+# h5py, hdf5plugin, mplhep and keras ship no type information.
+module = ["h5py", "h5py.*", "hdf5plugin", "mplhep", "keras", "keras.*"]
 ignore_missing_imports = true
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = ["-ra", "--strict-markers", "--strict-config"]
 xfail_strict = true
+filterwarnings = [
+    # Raised inside Keras 3.15 (keras/src/backend/common/variables.py) under NumPy 2, not by our code.
+    "ignore:__array__ implementation doesn't accept a copy keyword:DeprecationWarning:keras",
+]
