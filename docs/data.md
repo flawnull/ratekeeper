@@ -86,7 +86,7 @@ Checked against the full data, not assumed:
 
 - **Jets:** up to eight jets per event (`j0` to `j7`), with absent slots stored as zeros. Every jet pT is a multiple of 0.5 GeV, and pT stops at 1023.5 GeV. That is consistent with Level-1 jets carrying a 10-bit pT field in 0.5 GeV steps, which is an interpretation. Jets are not stored in pT order: `j0Pt >= j1Pt >= ... >= j7Pt` holds for only 19% of events in run 283876.
 - **HT:** the stored `ht` column is not the sum of the eight stored jets' pT for any simple cut tried. With no cut, it matches 30% of events; with pT > 30 GeV and |η| < 2.4, it matches 12%. The paper defines HT as the sum over jets with pT > 20 GeV and |η| < 2.5 (§1), and ratekeeper recomputes it that way (`ratekeeper.trigger.ht`).
-- **`Trigger_food_MC.h5`:** the three simulated samples with their first event dropped. `aa_*` rows equal `HToAATo4B.h5[1:]`, `tt_*` equal `TT_1.h5[1:]` and `bkg_*` equal `MinBias_2.h5[1:]`. `*_Npv` is `PV_npvsGood_smr1`, `*_ht` is `ht`, and `*_njet` counts jets with pT > 0. `*_score02` appears in no other file and is presumably the paper's precomputed anomaly score.
+- **`Trigger_food_MC.h5`:** the three simulated samples with their first event dropped. `aa_*` rows equal `HToAATo4B.h5[1:]`, `tt_*` equal `TT_1.h5[1:]` and `bkg_*` equal `MinBias_2.h5[1:]`. `*_Npv` is `PV_npvsGood_smr1`, `*_ht` is `ht`, and `*_njet` counts jets with pT > 0. `*_score02` is the anomaly score of the authors' d = 2 autoencoder (their scoring code names the column `score{d:02d}`): the mean squared reconstruction error over the 25 inputs. The data-file model was trained on run 283876, the MC-file model on simulated background.
 - **`Trigger_food_Data.h5`:** run 283408 as the authors used it. `bkg_ht` and `bkg_Npv` equal, event for event, run 283408 with HT recomputed by the paper's definition, the 325,701 events with NPV = 0 removed, and the first remaining event dropped (checked by `make reproduce-ht`). `aa_*` and `tt_*` are simulated signal events matched to each data event by equal NPV; where no signal event has that NPV, the next higher one is used, which is why `aa_Npv` differs from `bkg_Npv` on 4 rows.
 
 ## Schema
@@ -361,9 +361,8 @@ Per-event time: run 283876, lumisections 1 to 724 (721 present; missing: 212-214
 
 ## Open questions
 
-Answered in F3a and moved to "What the files are": how `Trigger_food_Data.h5` was built, and how HT is defined. Open questions about the paper itself are in [RESULTS.md](RESULTS.md).
+Answered in F3a and F3b and moved to "What the files are": how `Trigger_food_Data.h5` was built, how HT is defined, and what `score02` is. Open questions about the paper itself are in [RESULTS.md](RESULTS.md).
 
 - Which CMS Open Data records (opendata.cern.ch) the samples were derived from. Those records have their own DOIs and terms of use, and the attribution should cite them too. The Zenodo record does not list them; check the paper and the file metadata in F2b.
 - What the two smeared NPV columns (`PV_npvsGood_smr1`, `PV_npvsGood_smr3`) model, and why `Trigger_food_MC.h5` uses `smr1`. Check against the paper.
-- Whether `score02` means a two-dimensional latent space. F3b compares it with our retrained model.
 - Why `Trigger_food_MC.h5` drops the first event of each sample. It is harmless for rates but matters for any event-by-event comparison.
