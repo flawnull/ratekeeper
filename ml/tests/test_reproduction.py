@@ -1,16 +1,18 @@
 import numpy as np
 import pytest
 
-from ratekeeper.control.pd import AD_PD, HT_PD
+from ratekeeper.control.pd import AD_PD, HT_PD, PDConfig
 from ratekeeper.control.replay import BatchRecord, Stream
 from ratekeeper.reproduction import (
     BATCH_SIZE_EVENTS,
     CALIBRATION_EVENTS,
     SKIPPED_BATCHES,
+    MenuComparison,
     compare_menus,
     menu_summary,
     rate_summary,
     time_fraction,
+    tracking_lag,
 )
 from ratekeeper.trigger.rates import threshold_for_acceptance
 
@@ -53,3 +55,14 @@ def test_compare_menus_calibrates_and_starts_both_menus_together() -> None:
 def test_ad_gain_is_in_score_units_and_unbounded_above() -> None:
     assert AD_PD.kd_per_percent == 0.0
     assert AD_PD.threshold_max == float("inf")
+
+
+def test_tracking_lag_matches_drift_over_gain() -> None:
+    cfg = PDConfig(20.0, 0.0, 0.25, 0.0, 1e9)
+    # Thresholds falling 2 units per batch, rate 8 kHz below the 100 kHz target.
+    pd = [BatchRecord(i, i, 1, 100.0 - 2 * i, 92.0, 20.0, None, None, {}, {}) for i in range(11)]
+    lag = tracking_lag(MenuComparison(100.0, pd, pd, 0, cfg))
+    assert lag["threshold_drift_per_batch"] == 2.0
+    # e = 2 / 20 = 0.1 percentage points = 40 kHz at 400 kHz per point.
+    assert lag["predicted_rate_shortfall_khz"] == 40.0
+    assert lag["measured_rate_shortfall_khz"] == 8.0
