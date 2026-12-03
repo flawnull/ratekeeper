@@ -59,15 +59,17 @@ def compare_scores(
     ours: dict[str, npt.NDArray[np.float32]],
     paper: dict[str, npt.NDArray[np.float32]],
     signals: tuple[str, ...],
+    background_ht_gev: npt.NDArray[np.floating] | None = None,
 ) -> dict[str, Any]:
     """Event-level and distribution-level agreement on the same background events.
 
     ``ours`` and ``paper`` map "background" and each signal name to scores.
-    Signal efficiency is taken at each model's own 0.25% background cut.
+    Signal efficiency is taken at each model's own 0.25% background cut. With
+    ``background_ht_gev``, also reports how closely each score follows HT.
     """
     a, b = ours["background"], paper["background"]
     cut_a, cut_b = threshold_for_acceptance(a), threshold_for_acceptance(b)
-    return {
+    out: dict[str, Any] = {
         "background_events": int(a.size),
         "rank_correlation": rank_correlation(a, b),
         "top_quarter_percent_overlap": top_overlap(a, b),
@@ -81,3 +83,9 @@ def compare_scores(
             for name in signals
         },
     }
+    if background_ht_gev is not None:
+        out["rank_correlation_with_ht"] = {
+            "ours": rank_correlation(a, background_ht_gev),
+            "paper": rank_correlation(b, background_ht_gev),
+        }
+    return out

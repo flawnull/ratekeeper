@@ -208,7 +208,9 @@ def main(argv: list[str] | None = None) -> int:
             "training": {k: v for k, v in record.items() if k != "validation_loss"},
             "menus": menu_summary(our_menus, unit="score"),
         },
-        "score_comparison": compare_scores(ours, paper, tuple(SIGNAL_FILES)),
+        "score_comparison": compare_scores(
+            ours, paper, tuple(SIGNAL_FILES), background_ht_gev=bkg.ht_gev
+        ),
         "paper_cross_checks": {
             "fig8_ht_cut_gev": {
                 "paper": PAPER_FIG8_CUTS["ht_gev"],

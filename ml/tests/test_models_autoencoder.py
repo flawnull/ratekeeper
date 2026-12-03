@@ -72,3 +72,19 @@ def test_rank_metrics() -> None:
     assert rank_correlation(a, -a) == pytest.approx(-1.0)
     assert top_overlap(a, a, fraction=0.01) == 1.0
     assert top_overlap(a, -a, fraction=0.01) == 0.0
+
+
+def test_compare_scores_reports_agreement_and_ht_correlation() -> None:
+    from ratekeeper.models.evaluation import compare_scores  # noqa: PLC0415
+
+    rng = np.random.default_rng(0)
+    bkg = rng.exponential(1.0, 20_000).astype(np.float32)
+    ours = {"background": bkg, "s": bkg[:1000] * 10}
+    paper = {"background": bkg * 2, "s": bkg[:1000] * 20}
+    out = compare_scores(ours, paper, ("s",), background_ht_gev=bkg)
+    assert out["rank_correlation"] == pytest.approx(1.0)
+    assert out["top_quarter_percent_overlap"] == 1.0
+    assert out["signal_efficiency_at_quarter_percent"]["s"]["ours"] == pytest.approx(
+        out["signal_efficiency_at_quarter_percent"]["s"]["paper"]
+    )
+    assert out["rank_correlation_with_ht"]["ours"] == pytest.approx(1.0)
