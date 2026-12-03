@@ -96,3 +96,24 @@ def pd_step(config: PDConfig, state: PDState, observed_percent: float) -> PDStep
         unclamped_threshold=unclamped,
         clamped=new != unclamped,
     )
+
+
+AD_PD: Final = PDConfig(
+    kp_per_percent=80.0,  # score units per percentage point; see the docstring below
+    kd_per_percent=0.0,  # authors' PD_controller2
+    target_percent=TARGET_ACCEPTANCE_PERCENT,
+    threshold_min=0.0,  # the score is a mean squared error
+    threshold_max=math.inf,
+)
+"""AD path controller for reproducing the paper's Figs. 25b and 27b.
+
+The authors' committed code sets Kp = 15, with the comment "SH uses 80 for
+v2". Replaying their published scores, Kp = 15 leaves the rate at 77.5 kHz
+on average, while Kp = 80 gives 94.5 kHz and efficiency curves close to the
+published figures, which show the rate near 100 kHz. docs/RESULTS.md has the
+comparison. The gain is in units of the anomaly score, so it only transfers
+to a model whose scores have the same scale.
+"""
+
+AD_PD_COMMITTED_GAIN: Final = 15.0
+"""Kp in the authors' committed PD_controller2, kept for the comparison above."""
