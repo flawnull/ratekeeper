@@ -43,26 +43,55 @@ class EventSample:
         return EventSample(self.npv[rows], self.ht_gev[rows], ls)
 
 
-def load_sample(
-    path: Path, drop_zero_npv: bool = True, drop_first_event: bool = True
-) -> EventSample:
-    """Read NPV, jets and (for real data) lumisection, and compute HT.
+@dataclass(frozen=True, slots=True)
+class RawEvents:
+    """Jets, NPV and (for real data) lumisection of every event in a file, unselected.
+
+    Jet arrays have shape (N_JETS, n_events).
+    """
+
+    jet_pt_gev: npt.NDArray[np.float32]
+    jet_eta: npt.NDArray[np.float32]
+    jet_phi: npt.NDArray[np.float32]
+    npv: npt.NDArray[np.int32]
+    lumisection: npt.NDArray[np.int32] | None
+
+
+def read_events(path: Path) -> RawEvents:
+    """Read the per-event columns the trigger studies use.
 
     NPV is the integer ``PV_npvsGood``: the matching below needs equal values
     in data and simulation, and data has no smeared copy.
     """
     with h5py.File(path, "r") as f:
-        pt = np.stack([f[f"j{i}Pt"][()] for i in range(N_JETS)])
-        eta = np.stack([f[f"j{i}Eta"][()] for i in range(N_JETS)])
-        npv = f["PV_npvsGood"][()].astype(np.int32)
-        ls = f["lumiBlock"][()].astype(np.int32) if "lumiBlock" in f else None
-    sample = EventSample(npv, scalar_ht_gev(pt, eta), ls)
-    rows = np.arange(len(sample), dtype=np.int64)
+        return RawEvents(
+            jet_pt_gev=np.stack([f[f"j{i}Pt"][()] for i in range(N_JETS)]),
+            jet_eta=np.stack([f[f"j{i}Eta"][()] for i in range(N_JETS)]),
+            jet_phi=np.stack([f[f"j{i}Phi"][()] for i in range(N_JETS)]),
+            npv=f["PV_npvsGood"][()].astype(np.int32),
+            lumisection=f["lumiBlock"][()].astype(np.int32) if "lumiBlock" in f else None,
+        )
+
+
+def selected_rows(
+    npv: npt.NDArray[np.integer], drop_zero_npv: bool = True, drop_first_event: bool = True
+) -> npt.NDArray[np.int64]:
+    """Rows kept by the paper's event selection (see the module docstring)."""
+    rows = np.arange(npv.size, dtype=np.int64)
     if drop_zero_npv:
-        rows = rows[sample.npv[rows] > 0]
+        rows = rows[npv[rows] > 0]
     if drop_first_event:
         rows = rows[1:]
-    return sample.take(rows)
+    return rows
+
+
+def load_sample(
+    path: Path, drop_zero_npv: bool = True, drop_first_event: bool = True
+) -> EventSample:
+    """Read a file, compute HT, and apply the event selection."""
+    raw = read_events(path)
+    sample = EventSample(raw.npv, scalar_ht_gev(raw.jet_pt_gev, raw.jet_eta), raw.lumisection)
+    return sample.take(selected_rows(raw.npv, drop_zero_npv, drop_first_event))
 
 
 def match_by_npv(
