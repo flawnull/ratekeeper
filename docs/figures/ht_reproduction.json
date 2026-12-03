@@ -33,15 +33,6 @@
     "fraction_of_batches_in_band": 0.4657534246575342
   },
   "signal": {
-    "tt": {
-      "efficiency_t0": 0.8588,
-      "relative_efficiency_last_fixed": 0.9606427573358174,
-      "relative_efficiency_last_pd": 1.0661387983232418,
-      "cumulative_efficiency_final_fixed": 0.8399945205479452,
-      "cumulative_efficiency_final_pd": 0.8891657534246575,
-      "cumulative_gain_final": 0.05853756384581765,
-      "cumulative_gain_max": 0.05853756384581765
-    },
     "haa4b": {
       "efficiency_t0": 0.1208,
       "relative_efficiency_last_fixed": 0.8265728476821191,
@@ -50,6 +41,15 @@
       "cumulative_efficiency_final_pd": 0.1291041095890411,
       "cumulative_gain_final": 0.23858775290275513,
       "cumulative_gain_max": 0.23858775290275513
+    },
+    "tt": {
+      "efficiency_t0": 0.8588,
+      "relative_efficiency_last_fixed": 0.9606427573358174,
+      "relative_efficiency_last_pd": 1.0661387983232418,
+      "cumulative_efficiency_final_fixed": 0.8399945205479452,
+      "cumulative_efficiency_final_pd": 0.8891657534246575,
+      "cumulative_gain_final": 0.05853756384581765,
+      "cumulative_gain_max": 0.05853756384581765
     }
   }
 }
