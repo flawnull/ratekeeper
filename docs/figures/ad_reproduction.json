@@ -18,6 +18,15 @@
       292.0880187988281
     ],
     "pd_safeguard_activations": 0,
+    "pd_gains": {
+      "kp_per_percent": 80.0,
+      "kd_per_percent": 0.0
+    },
+    "pd_tracking_lag": {
+      "threshold_drift_per_batch": 1.0444444444444452,
+      "predicted_rate_shortfall_khz": 5.222222222222226,
+      "measured_rate_shortfall_khz": 5.506849315068493
+    },
     "rate_fixed": {
       "first_khz": 112.0,
       "last_khz": 40.0,
@@ -71,6 +80,15 @@
       290.1380187988281
     ],
     "pd_safeguard_activations": 0,
+    "pd_gains": {
+      "kp_per_percent": 15.0,
+      "kd_per_percent": 0.0
+    },
+    "pd_tracking_lag": {
+      "threshold_drift_per_batch": 0.8374999999999986,
+      "predicted_rate_shortfall_khz": 22.333333333333297,
+      "measured_rate_shortfall_khz": 22.493150684931507
+    },
     "rate_fixed": {
       "first_khz": 112.0,
       "last_khz": 40.0,
@@ -151,6 +169,15 @@
         121.12139434814453
       ],
       "pd_safeguard_activations": 0,
+      "pd_gains": {
+        "kp_per_percent": 80.0,
+        "kd_per_percent": 0.0
+      },
+      "pd_tracking_lag": {
+        "threshold_drift_per_batch": 0.6777777777777776,
+        "predicted_rate_shortfall_khz": 3.388888888888888,
+        "measured_rate_shortfall_khz": 3.31506849315069
+      },
       "rate_fixed": {
         "first_khz": 106.0,
         "last_khz": 18.0,

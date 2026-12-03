@@ -67,6 +67,7 @@ class MenuComparison:
     fixed: list[BatchRecord]
     pd: list[BatchRecord]
     pd_n_clamped: int
+    pd_config: PDConfig
 
 
 def compare_menus(
@@ -84,6 +85,7 @@ def compare_menus(
         fixed=replay(stream, batches, FixedPolicy(fixed_threshold)),
         pd=replay(stream, batches, pd_policy),
         pd_n_clamped=pd_policy.n_clamped,
+        pd_config=pd_config,
     )
 
 
@@ -117,6 +119,28 @@ def signal_summary(comparison: MenuComparison, signal: str) -> dict[str, float]:
     }
 
 
+def tracking_lag(comparison: MenuComparison) -> dict[str, float]:
+    """Steady-state rate shortfall of the PD controller while the threshold drifts.
+
+    The update u <- u + Kp*e acts as integral control on the threshold. If
+    conditions make the right threshold fall by a steady amount each batch,
+    the controller trails it by a constant error e = drift / Kp percentage
+    points, i.e. a rate (drift / Kp) * 400 kHz below target (1 percentage
+    point of acceptance = 400 kHz at 40 MHz). The derivative term does not
+    change this, because e - e_prev is zero at steady state.
+    """
+    thresholds = np.array([r.threshold for r in comparison.pd])
+    drift = float(thresholds[0] - thresholds[-1]) / (thresholds.size - 1)
+    kp = comparison.pd_config.kp_per_percent
+    rate_per_percent_khz = TARGET_RATE_KHZ / comparison.pd_config.target_percent
+    measured = TARGET_RATE_KHZ - float(np.mean([r.background_rate_khz for r in comparison.pd]))
+    return {
+        "threshold_drift_per_batch": drift,
+        "predicted_rate_shortfall_khz": rate_per_percent_khz * drift / kp,
+        "measured_rate_shortfall_khz": measured,
+    }
+
+
 def menu_summary(comparison: MenuComparison, unit: str) -> dict[str, Any]:
     """Numbers for docs/RESULTS.md; ``unit`` suffixes the threshold keys."""
     first, last = comparison.fixed[0], comparison.fixed[-1]
@@ -131,6 +155,11 @@ def menu_summary(comparison: MenuComparison, unit: str) -> dict[str, Any]:
             max(r.threshold for r in comparison.pd),
         ],
         "pd_safeguard_activations": comparison.pd_n_clamped,
+        "pd_gains": {
+            "kp_per_percent": comparison.pd_config.kp_per_percent,
+            "kd_per_percent": comparison.pd_config.kd_per_percent,
+        },
+        "pd_tracking_lag": tracking_lag(comparison),
         "rate_fixed": rate_summary(comparison.fixed),
         "rate_pd": rate_summary(comparison.pd),
         "signal": {name: signal_summary(comparison, name) for name in signals},
