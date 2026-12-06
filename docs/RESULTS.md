@@ -4,6 +4,35 @@ Every number on this page comes from a Makefile target and its JSON output in `d
 
 Paper: S. Emami, C. Tosciri, G. Salvi, Z. Ding, Y. Chen, A. Gandrakota, C. Herwig, D. W. Miller, J. Ngadiuba and N. Tran, "Towards a Self-Driving Trigger at the LHC: Adaptive Response in Real Time", [arXiv:2601.08910](https://arxiv.org/abs/2601.08910) (2026).
 
+## F3 status
+
+The F3 gate in [DESIGN.md](DESIGN.md#3-build-order-foundation-walls-decoration) asks for two things: `make reproduce` regenerates figures that match the paper qualitatively, and this page lists every mismatch and why. Each item below links to the section with the numbers.
+
+### What matches the paper
+
+- **Event stream.** The HT background stream is identical, event for event, to the authors' published one (1,662,241 events). [F3a](#f3a-ht-path-on-real-data-fixed-menu-vs-pd-controller)
+- **Shape of every reproduced figure.** On both paths the fixed menu's rate falls through the run and the PD controller holds it near 100 kHz. Figs. 25a/b, 26a/b and 27a/b.
+- **HT efficiency gain.** h→4b relative cumulative efficiency +23.9% at the end of the run; the paper says "up to 25%". [F3a](#comparison-with-the-paper)
+- **AD figures with Kp = 80.** Mean PD rate 94.5 kHz, end-of-run relative cumulative efficiency 1.167 / 0.966 (h→4b, PD / fixed) and 1.032 / 0.981 (tt̄), against about 1.21 / 0.97 and 1.04 / 0.98 read off Fig. 27b. [F3b part 1](#part-1-the-papers-figures-from-the-published-scores)
+- **The paper's Run 283876 cross-checks.** HT cut for 400× rejection 228.2 GeV (paper 227.5); HT efficiencies at 227.5 GeV within 0.11 percentage points. [F3b part 2](#part-2-the-autoencoder-retrained-with-our-code)
+
+### What does not match, and why
+
+| Mismatch | Size | Cause | Status |
+|---|---|---|---|
+| First-batch efficiency ε(t0), HT and AD | up to 0.84 percentage points | Random NPV matching of signal to data; the paper used a different draw from the one on Zenodo | Explained. Over 200 matching seeds (HT) the paper's values lie 0.5σ (tt̄) and 2.0σ (h→4b) from the mean |
+| Per-batch rate "within the tolerance band" | 47% (HT) and 53% (AD) of batches inside 90 to 110 kHz | Poisson counting at 50 accepted events per batch; a perfect controller reaches 56% | Explained; the band holds for the mean, not per batch. Study 4 |
+| AD controller gain | Committed Kp = 15 gives a mean PD rate of 77.5 kHz | The figure was made with Kp = 80 ("SH uses 80 for v2" in the authors' code) | Reproduced with Kp = 80; to confirm with the authors (open question 6) |
+| AD h→4b end-of-run gain, Kp = 80 | 1.167 against about 1.21 read off Fig. 27b | Not established. The ε(t0) matching difference is a candidate, not checked | Open |
+| Retrained autoencoder trigger performance | tt̄ efficiency at 0.25% background 57.8% (published model 89.0%); h→4b 6.9% (14.0%) | Not established. Unnormalised inputs make the score depend on how much HT the model fails to reconstruct; seed dependence is large in a trial | Open until `make ad-seed-scan` has run (open questions 8, 9) |
+| Number of batches plotted | 73, the authors' code plots 74 | ratekeeper drops the final partial batch of 2,241 events | Deliberate |
+
+### Not finished
+
+- `make ad-seed-scan` has not run to completion, so [Seed dependence](#seed-dependence) has no numbers.
+- The F3a and F3b results paragraphs are TODO(owner).
+- The authors' repository has no licence. ratekeeper reads it to check values and copies nothing from it.
+
 ## F3a: HT path on real data, fixed menu vs PD controller
 
 `make reproduce-ht` (script: `analysis/reproduce_ht.py`, numbers: `docs/figures/ht_reproduction.json`). Reproduces the paper's Figs. 25a, 26a and 27a.
