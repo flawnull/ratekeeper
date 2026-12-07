@@ -142,6 +142,7 @@ test-go: ## Go: go test -race
 .PHONY: fuzz-go
 fuzz-go: ## Go: run each fuzz target for FUZZTIME (default 30s)
 	cd supervisor && go test -run='^$$' -fuzz=FuzzLumisectionHoldsOrbitsPerLS -fuzztime=$${FUZZTIME:-30s} ./internal/lhc
+	cd supervisor && go test -run='^$$' -fuzz=FuzzCanonicalFormIsFixedPoint -fuzztime=$${FUZZTIME:-30s} ./internal/provenance
 
 # ---------------------------------------------------------------- c++
 
