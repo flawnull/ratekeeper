@@ -20,6 +20,14 @@ add_library(l1emu_core INTERFACE)
 target_include_directories(l1emu_core INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/src)
 target_link_libraries(l1emu_core INTERFACE l1emu_warnings)
 
+# Content hashes (F4). Static, so the emulator and the tests share one build.
+add_library(l1emu_provenance STATIC
+  src/provenance/jcs.cpp
+  src/provenance/parse.cpp
+  src/provenance/sha256.cpp)
+target_include_directories(l1emu_provenance PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/src)
+target_link_libraries(l1emu_provenance PRIVATE l1emu_warnings)
+
 include(CTest)
 if(BUILD_TESTING)
   add_subdirectory(tests)

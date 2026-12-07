@@ -1,0 +1,7 @@
+---
+# JSON values are trees: copying or destroying one recurses through
+# std::vector and std::variant inside the standard library, where NOLINT
+# cannot reach. Parsing and serializing are bounded by
+# l1emu::provenance::max_depth.
+InheritParentConfig: true
+Checks: -misc-no-recursion
