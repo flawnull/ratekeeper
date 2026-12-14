@@ -1,0 +1,32 @@
+{
+  "tool": "Yosys 0.33 (git sha1 2584903a060)",
+  "family": "Xilinx UltraScale+ (yosys synth_xilinx -family xcup)",
+  "top": "trigger_top",
+  "spec_hash": "sha256:c2bd430806522c6c9dc9d59303fc1d466f08aa75e5b9d590e2c4c3f8a65df855",
+  "luts": 2380,
+  "flip_flops": 1608,
+  "srl16": 109,
+  "dsp48e2": 26,
+  "carry": 507,
+  "cells": {
+    "BUFG": 1,
+    "CARRY4": 507,
+    "DSP48E2": 26,
+    "FDRE": 1605,
+    "FDSE": 3,
+    "IBUF": 478,
+    "INV": 106,
+    "LUT1": 4,
+    "LUT2": 1276,
+    "LUT3": 389,
+    "LUT4": 165,
+    "LUT5": 72,
+    "LUT6": 474,
+    "MUXF7": 171,
+    "MUXF8": 52,
+    "MUXF9": 8,
+    "OBUF": 59,
+    "SRL16E": 109
+  },
+  "note": "Yosys estimate without place and route: logic size only, no timing."
+}

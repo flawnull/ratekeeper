@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- uHAL address table for the ratekeeper trigger (rtl/src/trigger_top.sv).
+     Connect with uHAL as ipbusudp-2.0://HOST:50001 and this file.
+     tests/golden/registers.json is the reference; ml/tests/test_registers.py
+     checks this file against it. Meanings: docs/registers.md. -->
+<node id="TOP">
+  <node id="MAGIC" address="0x00000000" permission="r" description="0x524B5452, 'RKTR'"/>
+  <node id="VERSION" address="0x00000001" permission="r" description="0x00010000"/>
+  <node id="CTRL" address="0x00000002" permission="rw" description="bit 0: enable. 0 after reset"/>
+  <node id="THRESHOLD_NEXT" address="0x00000003" permission="rw" description="24-bit threshold in score units; takes effect at the next lumisection boundary"/>
+  <node id="THRESHOLD_ACTIVE" address="0x00000004" permission="r" description="the threshold in force now"/>
+  <node id="LS_SEQ" address="0x00000005" permission="r" description="lumisection boundaries since reset"/>
+  <node id="LS_EVENTS" address="0x00000006" permission="r" description="events in the last closed lumisection"/>
+  <node id="LS_ACCEPTS" address="0x00000007" permission="r" description="accepts in it"/>
+  <node id="LS_THRESHOLD" address="0x00000008" permission="r" description="the threshold in force during it"/>
+  <node id="LIVE_EVENTS" address="0x00000009" permission="r" description="events so far in the lumisection in progress"/>
+  <node id="LIVE_ACCEPTS" address="0x0000000A" permission="r" description="accepts so far in it"/>
+  <node id="LATENCY" address="0x0000000B" permission="r" description="scorer latency in clock cycles (8)"/>
+  <node id="LS_NUMBER" address="0x0000000C" permission="r" description="CMS number of the last closed lumisection"/>
+  <node id="LIVE_LS_NUMBER" address="0x0000000D" permission="r" description="CMS number of the lumisection in progress"/>
+</node>

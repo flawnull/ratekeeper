@@ -1,0 +1,85 @@
+{
+  "description": "The trigger's register map. rtl/src/trigger_top.sv, l1emu/src/emu/registers.hpp, supervisor/internal/ipbus/registers.go and docs/registers.md are each tested against this file; the C++ test also checks access and reset values on the Verilated trigger. Addresses are 32-bit IPbus word addresses.",
+  "bus_address_bits": 8,
+  "magic": 1380668498,
+  "magic_ascii": "RKTR",
+  "version": 65536,
+  "score_bits": 24,
+  "reset": {
+    "CTRL": 0,
+    "THRESHOLD_NEXT": 16777215,
+    "THRESHOLD_ACTIVE": 16777215
+  },
+  "registers": [
+    {
+      "name": "MAGIC",
+      "address": 0,
+      "access": "RO"
+    },
+    {
+      "name": "VERSION",
+      "address": 1,
+      "access": "RO"
+    },
+    {
+      "name": "CTRL",
+      "address": 2,
+      "access": "RW"
+    },
+    {
+      "name": "THRESHOLD_NEXT",
+      "address": 3,
+      "access": "RW"
+    },
+    {
+      "name": "THRESHOLD_ACTIVE",
+      "address": 4,
+      "access": "RO"
+    },
+    {
+      "name": "LS_SEQ",
+      "address": 5,
+      "access": "RO"
+    },
+    {
+      "name": "LS_EVENTS",
+      "address": 6,
+      "access": "RO"
+    },
+    {
+      "name": "LS_ACCEPTS",
+      "address": 7,
+      "access": "RO"
+    },
+    {
+      "name": "LS_THRESHOLD",
+      "address": 8,
+      "access": "RO"
+    },
+    {
+      "name": "LIVE_EVENTS",
+      "address": 9,
+      "access": "RO"
+    },
+    {
+      "name": "LIVE_ACCEPTS",
+      "address": 10,
+      "access": "RO"
+    },
+    {
+      "name": "LATENCY",
+      "address": 11,
+      "access": "RO"
+    },
+    {
+      "name": "LS_NUMBER",
+      "address": 12,
+      "access": "RO"
+    },
+    {
+      "name": "LIVE_LS_NUMBER",
+      "address": 13,
+      "access": "RO"
+    }
+  ]
+}
