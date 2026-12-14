@@ -88,3 +88,30 @@ func TestTheCommittedScenariosLoad(t *testing.T) {
 		}
 	}
 }
+
+func TestAlarmsAnyNeedsOneOfTheKinds(t *testing.T) {
+	s := Scenario{Expect: Expect{WindowLS: 31, AlarmsAny: []string{"ipbus_lost", "trigger_reset"}}}
+	base := Outcome{Lumis: lumis(40, func(uint32) uint32 { return 3000 }, func(uint32) uint32 { return 2 })}
+	for _, c := range []struct {
+		kinds []string
+		ok    bool
+	}{
+		{[]string{"trigger_reset"}, true},
+		{[]string{"ipbus_lost"}, true},
+		{[]string{"stale_counters"}, false},
+		{nil, false},
+	} {
+		out := base
+		out.Alarms = nil
+		for _, k := range c.kinds {
+			out.Alarms = append(out.Alarms, conditions.Alarm{Kind: k})
+		}
+		failed := false
+		for _, f := range Check(s, out) {
+			failed = failed || strings.Contains(f, "no alarm of any of")
+		}
+		if failed == c.ok {
+			t.Errorf("alarms %v: failed %v, want %v", c.kinds, failed, !c.ok)
+		}
+	}
+}

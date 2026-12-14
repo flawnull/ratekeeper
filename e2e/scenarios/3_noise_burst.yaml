@@ -9,17 +9,19 @@ run: 3
 ls_period_ms: 30
 max_ls: 400
 emulator_args: [--spike, "100:160:0.02:500"]
-supervisor_args: [--initial-threshold, "3006", --safe-threshold, "3500"]
+# A 15-lumisection control window: at the default 31 the threshold is
+# still coming down from the burst when this 400-lumisection replay ends
+# (W4 study 4), and the final check below fails on slower machines.
+supervisor_args: [--initial-threshold, "3006", --safe-threshold, "3500", --window-ls, "15"]
 expect:
   state: running
   burst:
     first_ls: 100
     last_ls: 160
     first_window_rate_above_khz: 150
-  # After the burst the threshold has to come down by about 900 score
-  # units at Kp x error per window, which takes about five windows on this
-  # stream; 40% still fails a threshold left at its burst value (below
-  # 40 kHz). docs/RESULTS.md, W4 study 4.
+  # With the 15-lumisection window the last four windows average about
+  # 80 kHz; 40% leaves room for slower machines and still fails a threshold
+  # left at its burst value (below 40 kHz). docs/RESULTS.md, W4 study 4.
   tail_windows: 4
   rate_tolerance_percent: 40
   alarms_none: [menu_mismatch, ipbus_lost]

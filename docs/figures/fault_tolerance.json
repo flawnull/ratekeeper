@@ -50,15 +50,15 @@
       "lumisections_recorded": 398,
       "lumisections_missing": [],
       "windows": 12,
-      "windows_within_budget": 9,
-      "windows_in_band": 2,
-      "first_window_rate_hz": 151507.93850806452,
-      "max_window_rate_after_first_hz": 187869.84375,
-      "mean_rate_hz": 91409.78956653226,
-      "iovs": 13,
+      "windows_within_budget": 7,
+      "windows_in_band": 1,
+      "first_window_rate_hz": 135347.09173387097,
+      "max_window_rate_after_first_hz": 153528.0443548387,
+      "mean_rate_hz": 96291.7120295699,
+      "iovs": 24,
       "iov_reasons": {
         "configure": 1,
-        "controller": 12
+        "controller": 23
       },
       "alarms": {},
       "overrides_rejected": 0,
@@ -67,32 +67,36 @@
     },
     {
       "scenario": "4_lost_packets",
-      "lumisections_recorded": 388,
+      "lumisections_recorded": 384,
       "lumisections_missing": [
+        16,
         25,
-        131,
-        206,
-        234,
-        238,
-        240,
-        254,
-        311,
-        363,
-        394
+        132,
+        207,
+        232,
+        236,
+        242,
+        243,
+        257,
+        281,
+        284,
+        314,
+        366,
+        397
       ],
       "windows": 12,
-      "windows_within_budget": 9,
-      "windows_in_band": 2,
-      "first_window_rate_hz": 153528.0443548387,
-      "max_window_rate_after_first_hz": 113125.92741935483,
-      "mean_rate_hz": 91241.4474126344,
-      "iovs": 13,
+      "windows_within_budget": 10,
+      "windows_in_band": 5,
+      "first_window_rate_hz": 155548.1502016129,
+      "max_window_rate_after_first_hz": 111105.82157258065,
+      "mean_rate_hz": 89894.71018145162,
+      "iovs": 12,
       "iov_reasons": {
         "configure": 1,
-        "controller": 12
+        "controller": 11
       },
       "alarms": {
-        "missed_lumisections": 10
+        "missed_lumisections": 13
       },
       "overrides_rejected": 0,
       "state_near_end": "running",
@@ -170,7 +174,7 @@
         "trigger_reset": 1
       },
       "alarms": {
-        "ipbus_lost": 1
+        "trigger_reset": 1
       },
       "overrides_rejected": 0,
       "state_near_end": "running",

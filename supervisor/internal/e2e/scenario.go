@@ -45,13 +45,16 @@ type Expect struct {
 	Burst                *Burst         `yaml:"burst"` // an injected noise burst must raise the rate and the threshold
 	AlarmsAtLeast        map[string]int `yaml:"alarms_at_least"`
 	AlarmsNone           []string       `yaml:"alarms_none"`
-	IOVReasons           []string       `yaml:"iov_reasons"` // must all appear
-	ReconstructEvents    int            `yaml:"reconstruct_events"`
-	OverridesRejected    int            `yaml:"overrides_rejected"`
-	OverridesAccepted    int            `yaml:"overrides_accepted"`
-	LumiGap              bool           `yaml:"lumi_gap"` // recorded lumisections skip numbers (a restart)
-	EmulatorExitCode     *int           `yaml:"emulator_exit_code"`
-	NextThreshold        *uint32        `yaml:"next_threshold"` // THRESHOLD_NEXT read from the trigger at the end
+	// AlarmsAny needs at least one alarm of any of these kinds: a fault the
+	// supervisor can detect in more than one way, depending on timing.
+	AlarmsAny         []string `yaml:"alarms_any"`
+	IOVReasons        []string `yaml:"iov_reasons"` // must all appear
+	ReconstructEvents int      `yaml:"reconstruct_events"`
+	OverridesRejected int      `yaml:"overrides_rejected"`
+	OverridesAccepted int      `yaml:"overrides_accepted"`
+	LumiGap           bool     `yaml:"lumi_gap"` // recorded lumisections skip numbers (a restart)
+	EmulatorExitCode  *int     `yaml:"emulator_exit_code"`
+	NextThreshold     *uint32  `yaml:"next_threshold"` // THRESHOLD_NEXT read from the trigger at the end
 	// The emulator's closing counters, e.g. ipbus_lost_by_fault.
 	EmulatorCountersAtLeast map[string]float64 `yaml:"emulator_counters_at_least"`
 }

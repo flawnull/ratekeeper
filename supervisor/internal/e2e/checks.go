@@ -120,6 +120,15 @@ func Check(s Scenario, out Outcome) []string {
 			fail("%d %s alarms, expected at least %d", counts[kind], kind, n)
 		}
 	}
+	if len(x.AlarmsAny) > 0 {
+		n := 0
+		for _, kind := range x.AlarmsAny {
+			n += counts[kind]
+		}
+		if n == 0 {
+			fail("no alarm of any of %v", x.AlarmsAny)
+		}
+	}
 	for _, kind := range x.AlarmsNone {
 		if counts[kind] > 0 {
 			fail("%d %s alarms, expected none", counts[kind], kind)

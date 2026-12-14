@@ -40,6 +40,9 @@ covers that check.
 ## Consequences
 
 The burst is visible in the trigger's counters and the controller responds
-to it. W4 study 4 measures how quickly, against the update window. The
-recovery after the burst takes several windows at the supervisor's gain and
-slew limit, so scenario 3's final check allows 40% from the budget.
+to it. W4 study 4 measures how quickly, against the update window. At the
+default 31-lumisection window the recovery after the burst takes about five
+windows, longer than scenario 3's 400-lumisection replay leaves; the first
+CI run on GitHub failed the final check for that reason. Scenario 3 therefore
+updates every 15 lumisections, and its final check allows 40% from the
+budget.

@@ -315,10 +315,10 @@ Both runs start at 244 kHz: the fixed threshold is calibrated on events 200,000 
 |---|---|---|
 | 1 nominal | none | mean of the last six windows within 25% of 100 kHz; IOVs only for real changes; 1,000 events reconstruct |
 | 2 pileup ramp, fixed menu | controller gains zero | the rate falls by at least 30% from first to last window |
-| 3 noise burst | 500 GeV jet in 2% of the events of lumisections 100 to 160 | the burst's first window above 150 kHz; the threshold rises during the burst; the last four windows within 40% of the budget |
+| 3 noise burst | 500 GeV jet in 2% of the events of lumisections 100 to 160; the supervisor updates every 15 lumisections | the burst's first window above 150 kHz; the threshold rises during the burst; the last four windows within 40% of the budget |
 | 4 lost packets | 5% of requests and 5% of replies lost | resends happen (188 in one run) and no applied threshold disagrees with the record |
 | 5 stale counters | the trigger stops latching | `stale_counters` alarm, safe state, safe threshold written |
-| 6 emulator crash | the board dies and returns 30 lumisections later | `ipbus_lost` alarm, `trigger_reset` and `recover` IOVs, a gap in the lumisections |
+| 6 emulator crash | the board dies and returns 30 lumisections later | an `ipbus_lost` or `trigger_reset` alarm (which one depends on how fast the board is back), `trigger_reset` and `recover` IOVs, a gap in the lumisections |
 | 7 override out of bounds | an operator asks for 4,000,000 | rejected and recorded with its reason; an in-bounds override applied |
 | 8 supervisor restart | killed and restarted 20 lumisections later | resumes from the database, no duplicate IOVs, a gap in the lumisections |
 
@@ -384,14 +384,14 @@ Two earlier versions of this study were wrong, and the table above replaces them
 |---|---|---|---|---|
 | 1 nominal | 9 of 12 | 117.2 kHz | 0 | 12 controller IOVs |
 | 2 pileup ramp, fixed menu | 8 of 12 | 141.4 kHz | 0 | 1 IOV; the rate falls with pileup |
-| 3 noise burst | 9 of 12 | 187.9 kHz | 0 | 12 controller IOVs; the threshold rises in the burst |
-| 4 lost packets | 9 of 12 | 113.1 kHz | 10 | 10 `missed_lumisections` alarms; no misapplied threshold |
+| 3 noise burst (15-lumisection window) | 7 of 12 | 153.5 kHz | 0 | 23 controller IOVs; the threshold rises in the burst |
+| 4 lost packets | 10 of 12 | 111.1 kHz | 14 | 13 `missed_lumisections` alarms; no misapplied threshold |
 | 5 stale counters | 4 of 6 | 115.1 kHz | 0 | `stale_counters` alarm; safe state |
-| 6 emulator crash | 9 of 11 | 111.1 kHz | 31 | `ipbus_lost` alarm; `trigger_reset` and `recover` IOVs |
+| 6 emulator crash | 9 of 11 | 111.1 kHz | 31 | `trigger_reset` alarm (in other runs `ipbus_lost`); `trigger_reset` and `recover` IOVs |
 | 7 override out of bounds | 8 of 9 | 105.0 kHz | 0 | one override rejected with its reason, one applied |
 | 8 supervisor restart | 11 of 12 | 101.0 kHz | 20 | resumed from the database; no duplicate IOV |
 
-No fault pushed the rate above the noise burst's own peak, and no fault led to a threshold in the trigger that the database does not record. The faults that cost data cost it as gaps, which the database shows: 31 lumisections while the board was down, 20 while the supervisor was down, and 10 missed reads under 5% packet loss. The packet-loss and restart counts vary from run to run, because packets are lost at random and processes restart on wall-clock time. Per-window rates here are noisy, because each window holds about 50 accepts at 100 kHz; the two windows over 110 kHz in the nominal run after the first (at most 117 kHz) are within about two standard deviations of that noise.
+No fault pushed the rate above the noise burst's own peak, and no fault led to a threshold in the trigger that the database does not record. The faults that cost data cost it as gaps, which the database shows: 31 lumisections while the board was down, 20 while the supervisor was down, and 14 under 5% packet loss. The packet-loss and restart counts vary from run to run, because packets are lost at random and processes restart on wall-clock time. Per-window rates here are noisy, because each window holds about 50 accepts at 100 kHz; the two windows over 110 kHz in the nominal run after the first (at most 117 kHz) are within about two standard deviations of that noise.
 
 ## Open questions
 

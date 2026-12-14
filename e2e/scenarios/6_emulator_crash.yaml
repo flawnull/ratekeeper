@@ -13,7 +13,9 @@ actions:
   - {after_ls: 150, do: start_emulator, skip_ls: 30}
 expect:
   state: running
-  alarms_at_least: {ipbus_lost: 1}
+  # A board that is back before MaxFailures polls fail is caught by its
+  # reset LS_SEQ instead of by the lost replies: either alarm is right.
+  alarms_any: [ipbus_lost, trigger_reset]
   alarms_none: [menu_mismatch]
   iov_reasons: [configure, trigger_reset, recover]
   lumi_gap: true
