@@ -24,13 +24,11 @@ The F3 gate in [DESIGN.md](DESIGN.md#3-build-order-foundation-walls-decoration) 
 | Per-batch rate "within the tolerance band" | 47% (HT) and 53% (AD) of batches inside 90 to 110 kHz | Poisson counting at 50 accepted events per batch; a perfect controller reaches 56% | Explained; the band holds for the mean, not per batch. Study 4 |
 | AD controller gain | Committed Kp = 15 gives a mean PD rate of 77.5 kHz | The figure was made with Kp = 80 ("SH uses 80 for v2" in the authors' code) | Reproduced with Kp = 80; to confirm with the authors (open question 6) |
 | AD h→4b end-of-run gain, Kp = 80 | 1.167 against about 1.21 read off Fig. 27b | Not established. The ε(t0) matching difference is a candidate, not checked | Open |
-| Retrained autoencoder trigger performance | tt̄ efficiency at 0.25% background 57.8% (published model 89.0%); h→4b 6.9% (14.0%) | Not established. Unnormalised inputs make the score depend on how much HT the model fails to reconstruct; seed dependence is large in a trial | Open until `make ad-seed-scan` has run (open questions 8, 9) |
+| Retrained autoencoder trigger performance, default seed | tt̄ efficiency at 0.25% background 57.8% (published model 89.0%); h→4b 6.9% (14.0%) | Training variance: over 9 seeds the same recipe gives 45.8% to 88.3% (median 82.1%); seed 6 gives 88.3% and 13.7% | Explained. [Seed dependence](#seed-dependence), [Training recipe](#training-recipe) |
 | Number of batches plotted | 73, the authors' code plots 74 | ratekeeper drops the final partial batch of 2,241 events | Deliberate |
 
 ### Not finished
 
-- `make ad-seed-scan` has not run to completion, so [Seed dependence](#seed-dependence) has no numbers.
-- The F3a and F3b results paragraphs are TODO(owner).
 - The authors' repository has no licence. ratekeeper reads it to check values and copies nothing from it.
 
 ## F3a: HT path on real data, fixed menu vs PD controller
@@ -85,7 +83,7 @@ The background stream built by our code is identical, event for event, to `bkg_h
 
 ### Results paragraph
 
-TODO(owner): write the results paragraph for F3a from the numbers above.
+ratekeeper rebuilds the paper's HT event stream exactly (1,662,241 events, identical to the authors' published columns) and reproduces Figs. 25a, 26a and 27a. With the fixed threshold of 234.5 GeV the rate falls from 106 kHz in the first batch to 28 kHz in the last (mean 52.6 kHz) as pileup falls through the fill. The PD controller holds a mean of 97.2 kHz. Its 2.8 kHz shortfall is the steady lag of an integrating controller behind a drifting threshold, which drift / Kp predicts as 2.5 kHz. The h→4b cumulative efficiency ends 23.9% above the fixed menu's, where the paper reports "up to 25%". Two differences remain, and both are explained. First-batch efficiencies differ by up to 0.8 percentage points, because the paper used a different random NPV matching from the published file. Only 47% of batches fall inside 90 to 110 kHz, because 50 accepted events per batch give a Poisson spread of 14 kHz, which limits even a perfect controller to 56%.
 
 ## F3b: AD path on real data, and a retrained autoencoder
 
@@ -178,11 +176,222 @@ Replayed through the same menus with Kp = 80, the retrained model's fixed menu d
 
 ### Seed dependence
 
-`make ad-seed-scan` retrains the same recipe under the default seed and eight others and records, per seed, the validation loss, dead latent units, AD cut, agreement with the published scores and signal efficiency at 0.25%. It has not yet been run to completion, so this section has no numbers yet. Two finished seeds in a trial run differed by a factor of three in validation loss and by more than 20 percentage points in tt̄ efficiency, which is why the scan exists. The default seed was fixed before any result and will not be changed based on it.
+`make ad-seed-scan` (numbers: `docs/figures/ad_seed_scan.json`) retrains the same recipe under the default seed and eight others. The default seed was fixed before any result and is not changed because of this scan.
+
+![Seed scan](figures/ad_seed_scan.png)
+
+| Seed | Epochs | Best validation loss | 0.25% cut on Run 283876 | Rank correlation with published scores | tt̄ efficiency | h→4b efficiency |
+|---|---|---|---|---|---|---|
+| 20260128 (default) | 22 | 14.7 | 116.1 | 0.907 | 57.8% | 6.92% |
+| 1 | 70 | 50.0 | 379.6 | 0.734 | 81.5% | 13.62% |
+| 2 | 55 | 28.1 | 202.9 | 0.925 | 82.1% | 13.05% |
+| 3 | 66 | 26.8 | 208.9 | 0.903 | 85.2% | 13.19% |
+| 4 | 29 | 12.0 | 109.9 | 0.842 | 45.8% | 7.33% |
+| 5 | 36 | 15.5 | 129.7 | 0.852 | 73.3% | 8.01% |
+| 6 | 25 | 37.1 | 247.6 | 0.980 | 88.3% | 13.70% |
+| 7 | 56 | 26.1 | 201.0 | 0.912 | 83.5% | 13.15% |
+| 8 | 33 | 53.9 | 391.8 | 0.752 | 84.5% | 13.71% |
+| Published model | | | 266.5 | | 89.0% | 13.96% |
+
+The same recipe, changed only in its seed, gives tt̄ efficiencies from 45.8% to 88.3% (median 82.1%) and h→4b from 6.92% to 13.71% (median 13.15%). Seed 6 reproduces the published model: 88.3% and 13.70%, a 0.25% cut of 247.6 against 266.5, and a rank correlation of 0.980 with the published scores. The default seed is the second worst of nine.
+
+The trainings fall into two groups. The four with a validation loss below 16 trigger at 46 to 73% (tt̄) and 7 to 8% (h→4b). The five with a loss of 26 or more trigger at 81 to 88% and 13 to 14%. Reconstructing the background better makes a worse trigger for these benchmarks. This fits what F3b part 2 found: the score triggers well when it follows HT, and a model that leaves more of the jets' pT unreconstructed has a score closer to HT.
+
+### Training recipe
+
+`make ad-recipe-scan` (script: `analysis/ad_recipe_scan.py`, numbers: `docs/figures/ad_recipe_scan.json`). The authors' code trained the model differently over its history. When the published scores were added (December 2025), its training scripts kept only every 100th background event, and one of them used Adam at 0.002 instead of Adamax. From January 2026 the subsampling is commented out, which is the recipe ratekeeper reproduces. Both scripts also train on simulated MinBias by default. The scan trains each variant under five seeds.
+
+![Recipe scan](figures/ad_recipe_scan.png)
+
+| Recipe | Trainings | tt̄ efficiency, min / median / max | h→4b efficiency, min / median / max |
+|---|---|---|---|
+| All Run 283876 events, Adamax 0.001 (ratekeeper, the seed scan) | 9 | 45.8 / 82.1 / 88.3% | 6.92 / 13.15 / 13.71% |
+| Every 100th event, Adamax 0.001 | 5 | 73.7 / 81.2 / 87.5% | 10.18 / 13.67 / 13.77% |
+| Every 100th event, Adam 0.002 | 5 | 58.0 / 81.7 / 85.5% | 6.94 / 13.06 / 13.61% |
+| All events, Adam 0.002 | 5 | 46.2 / 82.5 / 85.3% | 6.88 / 13.08 / 13.71% |
+| MinBias simulation, every 100th event, Adamax 0.001 | 5 | 81.4 / 83.6 / 88.1% | 9.36 / 13.37 / 13.59% |
+| Published model | 1 | 89.0% | 13.96% |
+
+The recipe moves the median by about two points; the seed moves single trainings by forty. A given seed tends to land in the same group under every recipe trained on data. Seed 4, for example, gives 46 to 74%, and seed 1 gives 81 to 83%. Training on simulation narrows the spread (81 to 88%) and gives scores that follow HT more closely (rank correlation with HT 0.85 to 0.90, against 0.67 to 0.89 for data). It still does not exceed the published model.
 
 ### Results paragraph
 
-TODO(owner): write the results paragraph for F3b from the numbers above.
+Replaying the authors' published scores reproduces Figs. 25b, 26b and 27b, provided the controller uses Kp = 80, the value the authors' code mentions for this version; the committed Kp = 15 leaves the rate 22 kHz below target. The fixed menu's rate falls from 112 to 40 kHz through the run, and the PD controller holds 94.5 kHz with end-of-run relative gains of 1.167 (h→4b) and 1.032 (tt̄). In both paths the remaining shortfall from 100 kHz is the drift / Kp lag of an integrating controller, which the measurements match to within 0.3 kHz. Retraining the autoencoder with our code reproduces the paper's cross-check numbers on Run 283876. The default seed's model triggers worse than the published one (57.8% against 89.0% tt̄ efficiency at 0.25% background), and the seed scan explains why. The same recipe gives 45.8% to 88.3% depending on the seed alone, with a median of 82.1%, and one seed matches the published model to within a point. The difference is therefore training variance and not a mistake in the reproduction. That variance is itself a result: a single training of this model is not a reliable measure of its trigger performance, so comparisons between models need several seeds each.
+
+## F5: the quantized autoencoder and its integer reference
+
+`make quantize-ad` (script: `analysis/quantize_ad.py`, model code: `ml/src/ratekeeper/models/quantized.py`, numbers: `docs/figures/ad_quantized.json`).
+
+### Input format
+
+The Level-1 jets in the files are already on hardware grids: pT in 0.5 GeV steps up to 1023.5 GeV, η on 80 and φ on 72 tower positions at least 0.087 apart, and NPV at most 63. The quantized model reads them as fixed-point words (k sign bit, i integer bits excluding sign, f fractional bits):
+
+| Input | Format (k, i, f) | Bits | Exact? |
+|---|---|---|---|
+| jet pT [GeV] | (0, 10, 1) | 11 | yes: every stored value |
+| jet η + 5 | (1, 3, 5) | 9 | towers stay distinct (step 1/32 against 0.087) |
+| jet φ + π | (1, 4, 5) | 10 | towers stay distinct |
+| NPV | (0, 7, 0) | 7 | yes |
+
+Masked jets keep the float model's −1 marker. Every quantizer inside the network saturates instead of wrapping, so an event that overflows a learned format still looks anomalous.
+
+### Model and score
+
+HGQ2 trains the same d = 2 architecture with a learned (k, i, f) per activation and per weight: Adam at 0.001, batch 256, early stopping (patience 6), seed 20260128. It stopped after 32 epochs, best validation loss 14.74 at epoch 26 (the float model's: 14.74). The learned latent formats are (0, 10, 4) and (0, 8, 3).
+
+The anomaly score is the exact sum of squared differences between the quantized inputs and the reconstruction, truncated and saturated to an unsigned 24-bit integer. One score unit is 1/25 of the float model's mean squared error.
+
+### The F5 gate: three computations, one answer
+
+| Sample | Events | HGQ2 vs integer reference, reconstruction | da4ml netlist vs integer reference, score |
+|---|---|---|---|
+| Run 283408 (the evaluation stream) | 1,662,241 | 0 mismatched events | 0 |
+| Run 283876 validation rows | 109,841 | 0 | 0 |
+| tt̄ | 2,233,999 | 0 | 0 |
+| h→4b | 1,102,412 | 0 | 0 |
+| **Total** | **5,108,493** | **0** | **0** |
+
+The integer reference reads only the exported weights and formats (`rtl/generated/qae_score/spec.json`); it shares no code with HGQ2 or da4ml. Its requantization is checked against the `quantizers` package with property-based tests.
+
+### What quantization costs
+
+| At 0.25% background on Run 283408 | Quantized | Float, retrained | Published model |
+|---|---|---|---|
+| tt̄ efficiency | 57.9% | 57.8% | 89.0% |
+| h→4b efficiency | 6.92% | 6.92% | 13.96% |
+
+Replayed through the reproduction's menus (Kp = 80 in MSE units), the quantized scores give the fixed menu a mean of 35.5 kHz and the PD controller 96.7 kHz with 45% of batches in 90 to 110 kHz; the controller's predicted tracking shortfall is 3.4 kHz, measured 3.3 kHz.
+
+### Results paragraph
+
+At the same training seed, the quantized model triggers as well as the float model: 57.9% tt̄ and 6.92% h→4b at 0.25% background, against 57.8% and 6.92%. Putting the inputs on the hardware grids and learning the internal formats costs nothing measurable. Its integer reference reads only the exported weights and formats, and matches both HGQ2 and the da4ml netlist on all 5,108,493 events with no mismatch. The gap to the published model (89.0% and 14.0%) therefore does not come from quantization. The seed scan in F3b shows it is the spread between trainings of the same recipe. Replayed through the reproduction's menus, the quantized scores behave like the float ones: the PD controller holds 96.7 kHz on average, and its measured tracking shortfall (3.3 kHz) matches the drift / Kp prediction (3.4 kHz).
+
+## F6: the RTL
+
+`make rtl-export` (script: `analysis/export_rtl.py`), `make rtl-bitexact`, `make rtl-synth` (numbers: `docs/figures/rtl_bitexact.json`, `docs/figures/rtl_synth.json`, `rtl/generated/qae_score/PROVENANCE.json`).
+
+- **Scorer.** da4ml 0.6.0 turns the netlist into a 7-stage Verilog pipeline, 8 clock cycles from input to score, behind a wrapper that takes 25 lanes of 16 bits (the integer reference's own representation). The pipeline was cut for a 2.78 ns (360 MHz) clock; only synthesis can say whether it meets it.
+- **trigger_top.** Hand-written SystemVerilog: threshold register, comparator, and per-lumisection counters. The valid bit, the lumisection strobe and the CMS lumisection number travel through delay lines as long as the scorer, so every event is counted in the lumisection it arrived in. A threshold written to `THRESHOLD_NEXT` takes effect at the next lumisection boundary, and `LS_THRESHOLD` reports the threshold in force for the lumisection just closed. The register map is in [registers.md](registers.md).
+
+| Check | Result |
+|---|---|
+| Verilator `--lint-only -Wall`, `trigger_top` with the generated scorer | clean (da4ml's files waive `UNUSEDSIGNAL` for bits they leave unused on purpose) |
+| Scorer against the integer reference, every evaluation event (F6 gate) | 5,108,498 events, 0 mismatches |
+| `trigger_top` against a randomized C++ reference model (CI) | 160,085 events, 1,646 lumisections, 167,350 checks, 0 failures |
+| Same testbench against two planted bugs (`>` for `>=`; threshold never applied) | 202 and 57,080 failures: both caught |
+| Yosys 0.33 `synth_xilinx -family xcup`, `trigger_top` | 2,380 LUTs, 1,608 flip-flops, 109 SRL16E, 26 DSP48E2, 507 carry cells |
+
+The Yosys numbers are logic size without placement and routing; official utilization and timing on a named part are W5.
+
+### Results paragraph
+
+The scorer da4ml generated equals the integer reference on all 5,108,498 events, so the chain from HGQ2 training to Verilog is exact. Its latency is 8 clock cycles, 22.2 ns at the 2.78 ns clock it was pipelined for; whether that clock closes on a real part needs vendor synthesis (W5). Yosys estimates 2,380 LUTs, 1,608 flip-flops and 26 DSP slices for the whole `trigger_top`, without placement or routing. A randomized testbench checks the hand-written part, meaning the counters, their latching and the threshold timing, against a C++ model on 160,085 events and 1,646 lumisections, and caught both planted bugs.
+
+## W1 to W3: the closed loop
+
+`make closed-loop` (scenarios: `e2e/full/`, script: `analysis/closed_loop.py`, numbers: `docs/figures/closed_loop.json`) and `make e2e` (scenarios: `e2e/scenarios/`).
+
+The emulator replays every recorded lumisection of Run 283408 (2,336, 1,662,241 events) through the Verilated `trigger_top`, one lumisection every 25 ms of wall-clock time. The supervisor reads the counters over IPbus 2.0, updates the threshold every 31 closed lumisections (about 20,000 events, the paper's batch), and records menus, IOVs, lumisections and alarms in PostgreSQL. A noisy calorimeter tower adds a 500 GeV jet to 2% of the events of lumisections 1200 to 1300. The first version of this burst used a 100 GeV jet in 20% of events, which turned out not to raise the rate at all (open question 7, ADR 0016).
+
+![Closed loop](figures/closed_loop_run283408.png)
+
+| Run 283408, 75 windows of 31 lumisections | Fixed menu | Supervisor |
+|---|---|---|
+| Mean rate | 61.7 kHz | 96.7 kHz |
+| First and last window | 243.8 and 18.9 kHz | 243.8 and 103.1 kHz |
+| Windows in 90 to 110 kHz, outside the burst | 8.3% | 50.0% |
+| RMS deviation from 100 kHz, outside the burst | 73.2 kHz | 29.7 kHz |
+| Highest window in the burst | 195.3 kHz | 195.7 kHz |
+| IOVs | 1 | 73 |
+| Alarms; offline reconstruction of 1,000 random events | none; all match | none; all match |
+
+Both runs start at 244 kHz: the fixed threshold is calibrated on events 200,000 to 240,000, as in the paper, and the first lumisections of the fill run at higher pileup. The supervisor's fraction in band includes its first windows, while it converges, the recovery after the burst, and the Poisson floor of about 56% (F3a).
+
+**IOVs follow the hardware.** When the supervisor writes a threshold, a lumisection boundary can fall between its read and its write, so it cannot know from its own clock when the threshold took effect. It records the IOV when a closed lumisection's `LS_THRESHOLD` first shows the new value, so the IOV's first lumisection is the one the trigger reports.
+
+**The end-to-end scenarios** run on a replay built from the committed fixture (events resampled into 400 lumisections with a falling pileup ramp), in CI:
+
+| Scenario | Fault | Asserted on the conditions database |
+|---|---|---|
+| 1 nominal | none | mean of the last six windows within 25% of 100 kHz; IOVs only for real changes; 1,000 events reconstruct |
+| 2 pileup ramp, fixed menu | controller gains zero | the rate falls by at least 30% from first to last window |
+| 3 noise burst | 500 GeV jet in 2% of the events of lumisections 100 to 160 | the burst's first window above 150 kHz; the threshold rises during the burst; the last four windows within 40% of the budget |
+| 4 lost packets | 5% of requests and 5% of replies lost | resends happen (188 in one run) and no applied threshold disagrees with the record |
+| 5 stale counters | the trigger stops latching | `stale_counters` alarm, safe state, safe threshold written |
+| 6 emulator crash | the board dies and returns 30 lumisections later | `ipbus_lost` alarm, `trigger_reset` and `recover` IOVs, a gap in the lumisections |
+| 7 override out of bounds | an operator asks for 4,000,000 | rejected and recorded with its reason; an in-bounds override applied |
+| 8 supervisor restart | killed and restarted 20 lumisections later | resumes from the database, no duplicate IOVs, a gap in the lumisections |
+
+Every scenario also checks that IOVs strictly increase and never repeat a menu.
+
+### Results paragraph
+
+Every recorded lumisection of Run 283408 went through the trigger RTL, and the trigger's own counters are what the conditions database holds. Under the supervisor the run averages 96.7 kHz against the 100 kHz budget. With the fixed threshold it averages 61.7 kHz and ends at 18.9 kHz as pileup falls. The noise burst raises both runs to about 200 kHz. The supervisor answers by raising the threshold from 93 to 138 MSE (window averages) during the burst, no faster than its 1000-unit slew limit allows. When the burst stops it undershoots, to 11.0 kHz at the lowest, for about three windows while the threshold comes back down. That recovery is counted in its 29.7 kHz RMS outside the burst; study 4 shows that a window of 1 to 2 lumisections would shorten it from about 110 to 21 to 23 lumisections with full-rate counting. The record is consistent with the hardware throughout: 73 IOVs, no alarms, and 1,000 randomly drawn events whose recorded menu equals the threshold the trigger applied. The eight fault scenarios pass, and the database records each fault in the way the design requires: a safe state for stale counters, a `trigger_reset` and `recover` for a crashed board, a gap and no duplicate IOVs for a restarted supervisor, a rejected override with its reason, and resends with no misapplied threshold for lost packets.
+
+## W4: studies
+
+DESIGN.md section 9 lists six studies. Study 1 is the reproduction (F3). Studies 3, 4 and 6 are below. Study 2 (quantization Pareto front) and study 5 (cost model from Vivado on XCKU5P) are not done: study 2 needs several trainings per bit budget, because one training says little when the seed alone moves efficiency by more than 40 points (F3b), and study 5 needs the Vivado run (W5).
+
+### Study 3: how coarse the threshold can be
+
+`make study-discretization` (script: `analysis/study_discretization.py`, numbers: `docs/figures/study_discretization.json`). Run 283408 is scored by the committed scorer spec, bit for bit what the RTL computes. The comparator then keeps only the score's upper 24 − b bits, so the threshold moves in steps of 2^b score units. The controller is simulated exactly as `control.Update` runs it (integer threshold, step round(Kp × error), slew limit), on the whole run's rate curve held fixed, so the only error left is the discretization's.
+
+![Study 3](figures/study_discretization.png)
+
+| Comparator bits | Step [MSE] | Rate jump at 100 kHz | Deadband | Integer threshold: error from the closed loop's start | Integer threshold: worst error over starts and step positions | Dithered: worst error | 3 × Kp: runs that oscillate |
+|---|---|---|---|---|---|---|---|
+| 24 (as built) | 0.04 | 0.17 kHz | ±0.10 kHz | −0.09 kHz | 0.09 kHz | 0.00 kHz | 77% |
+| 20 | 0.64 | 3.0 kHz | ±1.6 kHz | −0.28 kHz | 1.4 kHz | 0.00 kHz | 88% |
+| 18 | 2.56 | 11.3 kHz | ±6.4 kHz | −0.28 kHz | 5.7 kHz | 0.00 kHz | 96% |
+| 17 | 5.12 | 21.5 kHz | ±12.8 kHz | −10.5 kHz | 12.6 kHz | 0.00 kHz | 97% |
+| 16 | 10.24 | 38.1 kHz | ±25.7 kHz | +11.0 kHz | 23.4 kHz | 0.00 kHz | 86% |
+| 14 | 40.96 | 217 kHz | ±103 kHz | −51.1 kHz | 91.6 kHz | 0.00 kHz | 62% |
+
+Each width is simulated from the closed loop's starting threshold, then from 13 starting thresholds around the operating point combined with 8 positions of the comparator's steps relative to the target, which a different calibration or pileup would move. A run oscillates if its settled rate swings by more than 5 kHz.
+
+For comparison, the counting noise of one update at 100 kHz is 14.2 kHz with the open-data batch (50 accepts) and 0.012 kHz with every bunch crossing counted over 31 lumisections.
+
+The supervisor's integer controller does not chatter on a stepped threshold; it stalls. Once round(Kp × error) is zero the threshold stops moving, which leaves a deadband of ±2^b / (2 Kp) percentage points. Where inside the deadband it stops is set mostly by where the comparator's steps happen to fall relative to the target, so a single run understates the error: from the closed loop's start an 18-bit comparator stops 0.28 kHz from target, but over step positions the error reaches 5.7 kHz. The loop gain explains why the controller does not oscillate: Kp times the slope of the rate curve at the operating point is 0.83, below 1, so the threshold approaches its target from one side. At 3 × Kp the gain is 2.49, above the stability limit of 2, and 77% to 97% of runs oscillate by up to 130 to 145 kHz at 16 bits and wider. The runs that do not oscillate start close enough to the target that the first step rounds to zero. The Kp of 80 that reproduces the paper's figure is a factor of 2.4 below that limit on this run. Time dithering removes the discretization error down to 14 bits: the supervisor keeps a fractional threshold, and the trigger spends the matching share of lumisections on each neighbouring step. Without dithering, the worst-case error stays below the open-data counting noise of one update (14 kHz) down to 17 bits, and below 1 kHz only at 21 bits or more.
+
+### Study 4: the update window
+
+`make study-window` (script: `analysis/study_window.py`, numbers: `docs/figures/study_window.json`). The same scored run, with the closed loop's noise burst (a 500 GeV jet in 2% of the events of lumisections 1200 to 1300), is replayed with the supervisor's controller at windows of 31 down to 1 lumisection, in two counting regimes. With open data the controller counts the run's own events, about 640 per lumisection. With full-rate counting it sees the expected acceptance plus the Poisson noise of counting every bunch crossing, where the expected acceptance is estimated from the current lumisection and the 30 before it, never from later ones. A new threshold applies from the second lumisection after its window closes, as in the hardware. The quality measures use the expected rate of each lumisection at the threshold in force, estimated from the 31 lumisections around it. The drift measures leave out the first 100 lumisections and the burst with the 200 lumisections after it.
+
+![Study 4](figures/study_window.png)
+
+| Window [LS] | Open data: RMS from 100 kHz | Open data: burst LS above 110 kHz | Full rate: RMS from 100 kHz | Full rate: mean offset | Full rate: burst LS above 110 kHz | Full rate: back in band after the burst |
+|---|---|---|---|---|---|---|
+| 31 | 15.8 kHz | 83 | 16.1 kHz | −7.7 kHz | 83 | 113 LS |
+| 16 | 18.1 kHz | 78 | 15.8 kHz | −4.3 kHz | 51 | 63 LS |
+| 8 | 19.4 kHz | 59 | 15.8 kHz | −2.4 kHz | 24 | 37 LS |
+| 4 | 31.7 kHz | 36 | 14.9 kHz | −2.0 kHz | 15 | 27 LS |
+| 2 | 44.8 kHz | 40 | 14.2 kHz | −1.7 kHz | 11 | 23 LS |
+| 1 | 66.4 kHz | 57 | 13.9 kHz | −1.6 kHz | 9 | 21 LS |
+
+The simulated controller follows the supervisor's rules: it does not update while a change is still waiting to take effect, and each window starts when the new threshold does, so no update mixes two thresholds. Even a one-lumisection window therefore updates at most every three lumisections.
+
+With open-data counting, the window cannot usefully go below about 16 lumisections. At 100 kHz a lumisection of open data holds 1.6 accepts, so an 8-lumisection update sees about 13, and the controller chases counting noise (66 kHz RMS at one lumisection). With full-rate counting, shorter windows help where something changes. The time a noise burst spends over budget falls from 83 lumisections at a 31-lumisection window to 9 at one, and the recovery after it from 113 to 21 lumisections. The steady lag behind the pileup drift shrinks from 7.7 kHz to 1.6 kHz. The RMS on the drift hardly moves (14 to 16 kHz for every window). Most of it is the sampling noise of the rate estimates themselves, which come from about 20,000 open-data events each; it is not a control error that a faster loop could remove. At 31 lumisections the burst takes three windows to clear, because the 1000-unit slew limit caps each step.
+
+Two earlier versions of this study were wrong, and the table above replaces them. The first let the controller see an estimate pooled from 15 lumisections ahead, which made short windows appear to halve the drift error. The second let it update while a change was still waiting, which made one-lumisection windows ring.
+
+### Study 6: the rate budget under faults
+
+`make study-faults` (script: `analysis/fault_tolerance.py`, numbers: `docs/figures/fault_tolerance.json`) reads the reports of `make e2e`. Every scenario replays the same 400-lumisection synthetic stream, so their windows of 31 lumisections can be compared directly. The first window is the start-up transient (about 150 kHz in every scenario) and is left out of the highest window.
+
+![Study 6](figures/fault_tolerance.png)
+
+| Scenario | Windows within 110 kHz | Highest window after the first | Lumisections not recorded | What the database shows |
+|---|---|---|---|---|
+| 1 nominal | 9 of 12 | 117.2 kHz | 0 | 12 controller IOVs |
+| 2 pileup ramp, fixed menu | 8 of 12 | 141.4 kHz | 0 | 1 IOV; the rate falls with pileup |
+| 3 noise burst | 9 of 12 | 187.9 kHz | 0 | 12 controller IOVs; the threshold rises in the burst |
+| 4 lost packets | 9 of 12 | 113.1 kHz | 10 | 10 `missed_lumisections` alarms; no misapplied threshold |
+| 5 stale counters | 4 of 6 | 115.1 kHz | 0 | `stale_counters` alarm; safe state |
+| 6 emulator crash | 9 of 11 | 111.1 kHz | 31 | `ipbus_lost` alarm; `trigger_reset` and `recover` IOVs |
+| 7 override out of bounds | 8 of 9 | 105.0 kHz | 0 | one override rejected with its reason, one applied |
+| 8 supervisor restart | 11 of 12 | 101.0 kHz | 20 | resumed from the database; no duplicate IOV |
+
+No fault pushed the rate above the noise burst's own peak, and no fault led to a threshold in the trigger that the database does not record. The faults that cost data cost it as gaps, which the database shows: 31 lumisections while the board was down, 20 while the supervisor was down, and 10 missed reads under 5% packet loss. The packet-loss and restart counts vary from run to run, because packets are lost at random and processes restart on wall-clock time. Per-window rates here are noisy, because each window holds about 50 accepts at 100 kHz; the two windows over 110 kHz in the nominal run after the first (at most 117 kHz) are within about two standard deviations of that noise.
 
 ## Open questions
 
@@ -194,7 +403,11 @@ Things the paper leaves ambiguous or that its code does differently from its tex
 4. **The HT definition differs between data and simulation in the authors' code.** For data, HT is recomputed with the paper's §1 selection. For simulation (`process_h5_file_MC`), it is the stored `ht` column, which is not that sum (docs/data.md). The MC-background figures (Figs. 10 to 15) therefore use a different HT from the data figures. To check in F3b or later.
 5. **Rate convention.** Rates are pass fraction × 40 MHz, as if every bunch crossing collided. With the 2016 filling scheme fewer than 3564 bunch slots collide, so a real L1 rate for the same pass fraction is lower. This is the paper's convention and we keep it for the reproduction.
 6. **AD gains.** The authors' committed code uses Kp = 15, Kd = 0, with a comment "SH uses 80 for v2". Replaying their published scores, only Kp ≈ 80 reproduces Fig. 25b (see F3b). To confirm with the authors.
-7. **Masked jets put a floor under the score.** Masked jets have η = φ = −1, which a ReLU output can never produce, so every masked slot adds at least 2/25 = 0.08 to the score, whatever the model learns. An event with no selected jet scores at least 16/25 = 0.64; the published scores' minimum is 0.665. Part of the anomaly score is therefore a fixed count of empty jet slots.
+7. **Masked jets put a floor under the score.** Masked jets have η = φ = −1, which a ReLU output can never produce, so every masked slot adds at least 2/25 = 0.08 to the score, whatever the model learns. An event with no selected jet scores at least 16/25 = 0.64; the published scores' minimum is 0.665. Part of the anomaly score is therefore a fixed count of empty jet slots. One consequence: a soft jet added to an event takes a masked slot, so it removes that slot's fixed contribution while adding its own error. Over Run 283408, the share of events above the 0.25% threshold becomes 0.18% with an added 50 GeV jet, 0.25% with 100 GeV, 0.46% with 200 GeV, 2.0% with 300 GeV and 22.5% with 500 GeV (`make study-window`). A jet below about 200 GeV barely moves the score, which is why the noise burst uses a 500 GeV jet (ADR 0016).
 8. **Inputs are not normalised.** pT in GeV, NPV as a count, and shifted η and φ enter the MSE on their raw scales, so pT dominates the loss. The code's docstring for this model mentions mean-centring, but the training inputs are not centred.
-9. **The paper's latent-dimension study (Fig. 7) rests on one training per dimension.** A trial of the F3b seed scan found the d = 2 recipe alone spreading widely across seeds in signal efficiency. Any comparison between models (latent dimension, quantisation in F5) needs several seeds per point.
+9. **The paper's latent-dimension study (Fig. 7) rests on one training per dimension.** The F3b seed scan finds the d = 2 recipe alone spreading from 45.8% to 88.3% tt̄ efficiency across nine seeds. A comparison between latent dimensions with one training each can be dominated by this spread. Any comparison between models needs several seeds per point. F5 compares the quantized and float models at the same seed for this reason.
 10. **Tied jet pT.** Jets with equal pT are common (0.5 GeV steps). The authors sort with an unstable argsort, ratekeeper with a stable one, so tied jets can sit in a different order in the inputs.
+11. **One hard jet is not anomalous to this model.** A single central 500 GeV jet scores below the trigger's 0.25% threshold: the d = 2 model reconstructs it as an ordinary high-HT event, while four 300 GeV jets score far above it (`test_one_hard_jet_is_not_anomalous` checks both on the committed model). This fits the score following HT (F3b) and is why the noise-burst fault adds a jet to real events instead of injecting a fixed event.
+12. **A threshold cannot remove events whose score saturates.** A burst of events far above any sensible threshold drives the controller up step after step without lowering the rate. Real triggers veto such noise before the threshold (noise filters, masked channels); a rate safeguard of that kind is not modelled yet.
+13. **IPbus 2.0 has one tracked client per target.** A second client that shares the target's packet sequence breaks the first one's. ratekeeper's supervisor is the tracked client; the e2e runner reads with packet ID 0, which the target executes untracked. More than one tracked client would need uHAL's ControlHub.
+14. **Emulated time is compressed.** A lumisection lasts 25 to 30 ms of wall clock instead of 23.3 s. IPbus timeouts that are negligible in a real lumisection are not here: scenario 4 needs a 10 ms timeout, and the supervisor occasionally misses a lumisection there, which it reports as an alarm.

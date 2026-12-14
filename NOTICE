@@ -13,5 +13,14 @@ at build time; they are not redistributed here. Any file in this repository
 derived from them, such as a test fixture, stays under CC BY 4.0 and says so
 next to the file. Results produced with this data are not CMS results.
 
-Software used but not vendored: HGQ2, da4ml, hls4ml, Verilator, Catch2, and
+Software used but not vendored: HGQ2 (LGPL-3.0), da4ml (LGPL-3.0), hls4ml,
+Verilator, Catch2, pgx, gopkg.in/yaml.v3, PostgreSQL, Yosys, Prometheus, the
+Ubuntu, Debian and Go container images that docker-compose.yml builds on, and
 the IPbus protocol specification. Each keeps its own licence.
+
+Vendored: rtl/generated/qae_score/static/ holds Verilog support modules copied
+unchanged from da4ml, which the generated scorer instantiates. They remain
+under the GNU Lesser General Public License version 3. Its text (LICENSE) and
+the GNU General Public License version 3 it builds on (COPYING, also in
+LICENSES/GPL-3.0.txt) are next to them. The rest of rtl/generated/ is output that da4ml generated from
+ratekeeper's trained model.
