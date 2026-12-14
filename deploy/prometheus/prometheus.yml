@@ -1,0 +1,7 @@
+# Scrapes the supervisor's /metrics endpoint (supervisor/cmd/supervisor).
+global:
+  scrape_interval: 5s
+scrape_configs:
+  - job_name: supervisor
+    static_configs:
+      - targets: ["supervisor:8080"]

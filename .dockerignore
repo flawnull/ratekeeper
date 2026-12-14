@@ -1,0 +1,6 @@
+# Only l1emu/, rtl/ and supervisor/ go into the images (deploy/*.Dockerfile).
+*
+!l1emu/
+!rtl/
+!supervisor/
+l1emu/build/

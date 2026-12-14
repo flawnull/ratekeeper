@@ -1,0 +1,86 @@
+# The whole closed loop on one machine: the conditions database, the
+# emulated trigger, the supervisor and a Prometheus scraping its metrics.
+#
+#   make compose-up      # builds the images and the CI replay, then starts
+#   make compose-check   # waits for the supervisor to run, prints /status
+#   make compose-down
+#
+# The emulator replays build/replay/ci.rkrp (make replay-ci) in a loop, one
+# lumisection every 100 ms. To replay Run 283408 instead, run `make replay`
+# and set RATEKEEPER_REPLAY=run283408.rkrp.
+name: ratekeeper
+
+services:
+  db:
+    image: postgres:16.6-bookworm@sha256:557fea37a744d5f4c8faab304b0a90858b53ab119735a88c131fd19dab802f36
+    environment:
+      POSTGRES_HOST_AUTH_METHOD: trust # local demonstration only; never exposed
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres"]
+      interval: 2s
+      timeout: 2s
+      retries: 30
+
+  l1emu:
+    image: ratekeeper-l1emu
+    build:
+      context: .
+      dockerfile: deploy/l1emu.Dockerfile
+    command:
+      - --replay
+      - /replay/${RATEKEEPER_REPLAY:-ci.rkrp}
+      - --host
+      - 0.0.0.0
+      - --port
+      - "50001"
+      - --ls-period-ms
+      - "100"
+      - --loop
+    volumes:
+      - ./build/replay:/replay:ro
+
+  supervisor:
+    image: ratekeeper-supervisor
+    build:
+      context: .
+      dockerfile: deploy/supervisor.Dockerfile
+      secrets: [extra_ca]
+    command:
+      - --target
+      - l1emu:50001
+      - --db
+      - postgres://postgres@db:5432/postgres?sslmode=disable
+      - --http
+      - 0.0.0.0:8080
+      - --model-provenance
+      - /etc/ratekeeper/PROVENANCE.json
+      - --run
+      - "${RATEKEEPER_RUN:-1001}"
+      - --initial-threshold
+      - "3006"
+      - --safe-threshold
+      - "3500"
+      # One lumisection every 100 ms: a lumisection missing for 1 s is stale.
+      - --stale-after
+      - 1s
+    ports:
+      - "127.0.0.1:8080:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+      l1emu:
+        condition: service_started
+
+  prometheus:
+    image: prom/prometheus:v3.5.0@sha256:63805ebb8d2b3920190daf1cb14a60871b16fd38bed42b857a3182bc621f4996
+    volumes:
+      - ./deploy/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    ports:
+      - "127.0.0.1:9090:9090"
+    depends_on:
+      - supervisor
+
+secrets:
+  # Optional PEM bundle trusted while building, for a TLS-inspecting proxy.
+  extra_ca:
+    file: ${RATEKEEPER_EXTRA_CA:-deploy/no-extra-ca.pem}
