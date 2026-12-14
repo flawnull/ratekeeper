@@ -1,0 +1,451 @@
+{
+  "run_file": "data_Run_2016_283408_longest.h5",
+  "spec_file": "qae_d2_2bff955b53724487.spec.json",
+  "input_format": {
+    "k": [
+      1,
+      1,
+      0,
+      1,
+      1,
+      0,
+      1,
+      1,
+      0,
+      1,
+      1,
+      0,
+      1,
+      1,
+      0,
+      1,
+      1,
+      0,
+      1,
+      1,
+      0,
+      1,
+      1,
+      0,
+      0
+    ],
+    "i": [
+      3,
+      4,
+      10,
+      3,
+      4,
+      10,
+      3,
+      4,
+      10,
+      3,
+      4,
+      10,
+      3,
+      4,
+      10,
+      3,
+      4,
+      10,
+      3,
+      4,
+      10,
+      3,
+      4,
+      10,
+      7
+    ],
+    "f": [
+      5,
+      5,
+      1,
+      5,
+      5,
+      1,
+      5,
+      5,
+      1,
+      5,
+      5,
+      1,
+      5,
+      5,
+      1,
+      5,
+      5,
+      1,
+      5,
+      5,
+      1,
+      5,
+      5,
+      1,
+      0
+    ]
+  },
+  "score_format": {
+    "k": 0,
+    "i": 24,
+    "f": 0
+  },
+  "training": {
+    "training_description": {
+      "kind": "quantized_ad_model_training",
+      "dataset": "sha256:2e177d00d70df1a362c908f654b1dec72cd67d8d8bc6e83b58f8669e0e982e27",
+      "features_version": 1,
+      "config": {
+        "latent_dim": 2,
+        "beta": 1e-06,
+        "validation_fraction": 0.2,
+        "batch_size": 256,
+        "max_epochs": 60,
+        "patience_epochs": 6,
+        "learning_rate": 0.001,
+        "seed": 20260128,
+        "optimizer": "adam",
+        "loss": "mse+beta*ebops",
+        "activation": "relu",
+        "datalane_quantizer": {
+          "round_mode": "TRN",
+          "overflow_mode": "SAT"
+        },
+        "input_format": {
+          "k": [
+            1,
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            0,
+            0
+          ],
+          "i": [
+            3,
+            4,
+            10,
+            3,
+            4,
+            10,
+            3,
+            4,
+            10,
+            3,
+            4,
+            10,
+            3,
+            4,
+            10,
+            3,
+            4,
+            10,
+            3,
+            4,
+            10,
+            3,
+            4,
+            10,
+            7
+          ],
+          "f": [
+            5,
+            5,
+            1,
+            5,
+            5,
+            1,
+            5,
+            5,
+            1,
+            5,
+            5,
+            1,
+            5,
+            5,
+            1,
+            5,
+            5,
+            1,
+            5,
+            5,
+            1,
+            5,
+            5,
+            1,
+            0
+          ]
+        }
+      },
+      "hgq2_version": "0.2.0",
+      "keras_version": "3.15.1"
+    },
+    "training_hash": "sha256:2bff955b53724487c61e6290ba6393ad8d2c3a54af50ad38878e37a2db6d855f",
+    "epochs_run": 32,
+    "best_epoch": 26,
+    "best_validation_loss": 14.742439270019531,
+    "validation_rows_sha256": "sha256:81b437fabb543efb182f6c7346914324f74c907a7ec117786b54c69d9517e1ee",
+    "spec_hash": "sha256:c2bd430806522c6c9dc9d59303fc1d466f08aa75e5b9d590e2c4c3f8a65df855"
+  },
+  "bit_exact": {
+    "per_sample": {
+      "run_283408": {
+        "events": 1662241,
+        "hgq2_vs_integer_reconstruction_mismatched_events": 0,
+        "da4ml_vs_integer_score_mismatched_events": 0
+      },
+      "run_283876_validation": {
+        "events": 109841,
+        "hgq2_vs_integer_reconstruction_mismatched_events": 0,
+        "da4ml_vs_integer_score_mismatched_events": 0
+      },
+      "tt": {
+        "events": 2233999,
+        "hgq2_vs_integer_reconstruction_mismatched_events": 0,
+        "da4ml_vs_integer_score_mismatched_events": 0
+      },
+      "haa4b": {
+        "events": 1102412,
+        "hgq2_vs_integer_reconstruction_mismatched_events": 0,
+        "da4ml_vs_integer_score_mismatched_events": 0
+      }
+    },
+    "total": {
+      "events": 5108493,
+      "hgq2_vs_integer_reconstruction_mismatched_events": 0,
+      "da4ml_vs_integer_score_mismatched_events": 0
+    }
+  },
+  "netlist_estimate": {
+    "tool": "da4ml 0.6.0",
+    "cost": 5364.0,
+    "latency": 31.0,
+    "note": "da4ml's own estimates, not synthesis results"
+  },
+  "learned_bits": {
+    "decoder_input_format": {
+      "k": [
+        0,
+        0
+      ],
+      "i": [
+        10,
+        8
+      ],
+      "f": [
+        4,
+        3
+      ]
+    },
+    "output_format": {
+      "k": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "i": [
+        6,
+        6,
+        10,
+        6,
+        6,
+        8,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "f": [
+        0,
+        0,
+        4,
+        6,
+        0,
+        4,
+        0,
+        4,
+        2,
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        12
+      ]
+    },
+    "kernel_scale_bits": {
+      "encoder": 9,
+      "decoder": 10
+    }
+  },
+  "signal_efficiency_at_quarter_percent": {
+    "tt": {
+      "quantized": 0.5788414556012035,
+      "float_retrained": 0.5784209389613179,
+      "published": 0.8902541809521002
+    },
+    "haa4b": {
+      "quantized": 0.06918792160703532,
+      "float_retrained": 0.06917829604732406,
+      "published": 0.13957181900819435
+    }
+  },
+  "comparison_with_published": {
+    "background_events": 1662241,
+    "rank_correlation": 0.90705094761117,
+    "top_quarter_percent_overlap": 0.2151106833493744,
+    "quantiles_ours": {
+      "50.0": 8.319999694824219,
+      "90.0": 23.200000762939453,
+      "99.0": 72.5999984741211,
+      "99.75": 104.83999633789062,
+      "99.9": 128.52000427246094
+    },
+    "quantiles_paper": {
+      "50.0": 21.311979293823242,
+      "90.0": 76.0958480834961,
+      "99.0": 161.68710327148438,
+      "99.75": 248.58384704589844,
+      "99.9": 332.1794128417969
+    },
+    "signal_efficiency_at_quarter_percent": {
+      "tt": {
+        "ours": 0.5788414556012035,
+        "paper": 0.8902541809521002
+      },
+      "haa4b": {
+        "ours": 0.06918792160703532,
+        "paper": 0.13957181900819435
+      }
+    },
+    "rank_correlation_with_ht": {
+      "ours": 0.8180110411844574,
+      "paper": 0.9295780795018034
+    }
+  },
+  "menus": {
+    "batch_size_events": 20000,
+    "batches_evaluated": 73,
+    "lumisections_evaluated": [
+      337,
+      2414
+    ],
+    "fixed_threshold_mse": 120.24030000000027,
+    "pd_threshold_range_mse": [
+      68.24030000000025,
+      121.44030000000028
+    ],
+    "pd_safeguard_activations": 0,
+    "pd_gains": {
+      "kp_per_percent": 80.0,
+      "kd_per_percent": 0.0
+    },
+    "pd_tracking_lag": {
+      "threshold_drift_per_batch": 0.6833333333333338,
+      "predicted_rate_shortfall_khz": 3.416666666666669,
+      "measured_rate_shortfall_khz": 3.342465753424662
+    },
+    "rate_fixed": {
+      "first_khz": 106.0,
+      "last_khz": 18.0,
+      "min_khz": 10.0,
+      "max_khz": 106.0,
+      "mean_khz": 35.45205479452055,
+      "rms_deviation_from_target_khz": 68.79630445633919,
+      "fraction_of_batches_in_band": 0.0547945205479452
+    },
+    "rate_pd": {
+      "first_khz": 106.0,
+      "last_khz": 102.00000000000001,
+      "min_khz": 60.0,
+      "max_khz": 146.0,
+      "mean_khz": 96.65753424657534,
+      "rms_deviation_from_target_khz": 16.78877642053256,
+      "fraction_of_batches_in_band": 0.4520547945205479
+    },
+    "signal": {
+      "haa4b": {
+        "efficiency_t0": 0.06845,
+        "relative_efficiency_last_fixed": 0.7728268809349891,
+        "relative_efficiency_last_pd": 1.4390065741417093,
+        "cumulative_efficiency_final_fixed": 0.055855479452054796,
+        "cumulative_efficiency_final_pd": 0.08007945205479453,
+        "cumulative_gain_final": 0.43369017400581256,
+        "cumulative_gain_max": 0.43369017400581256
+      },
+      "tt": {
+        "efficiency_t0": 0.56435,
+        "relative_efficiency_last_fixed": 0.8795073978913794,
+        "relative_efficiency_last_pd": 1.2319482590590947,
+        "cumulative_efficiency_final_fixed": 0.5163424657534247,
+        "cumulative_efficiency_final_pd": 0.6274993150684931,
+        "cumulative_gain_final": 0.2152773724564241,
+        "cumulative_gain_max": 0.2152773724564241
+      }
+    }
+  }
+}

@@ -1,5 +1,9 @@
 # Install with `make setup`. Run on every file with `make pre-commit`.
 # Revs are frozen to commit SHAs; the comment gives the tag.
+# Generated code (da4ml Verilog and its parameter headers) is written by
+# make rtl-export and never formatted by hand.
+exclude: ^rtl/generated/
+
 default_install_hook_types: [pre-commit]
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks

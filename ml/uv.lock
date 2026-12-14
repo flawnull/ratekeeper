@@ -1,5 +1,5 @@
 version = 1
-revision = 5
+revision = 3
 requires-python = "==3.12.*"
 
 [[package]]
@@ -96,6 +96,19 @@ wheels = [
 ]
 
 [[package]]
+name = "da4ml"
+version = "0.6.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "numpy" },
+    { name = "quantizers" },
+]
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/28/f2/d3cb29c07c3d3c8ae389328ec2ec6a48ae5b83a018a9b7814c96f58e40b2/da4ml-0.6.0-cp312-abi3-macosx_15_0_arm64.whl", hash = "sha256:c76bc6f00ef45ad9312ed1c82b70f252501fb6b3277c69919132209656e0d535", size = 759033, upload-time = "2026-03-13T19:18:20.738Z" },
+    { url = "https://files.pythonhosted.org/packages/c3/89/4013fb443983f637a7e240f20b605b6e11f24b12782683726ea86ae14353/da4ml-0.6.0-cp312-abi3-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:2fc8ff26a9f1329d2f33e62fdbead9455aed1c45bb3f8ce0cdc4eb110ea18525", size = 696937, upload-time = "2026-03-13T19:18:22.248Z" },
+]
+
+[[package]]
 name = "fonttools"
 version = "4.69.1"
 source = { registry = "https://pypi.org/simple" }
@@ -147,6 +160,20 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/1a/97/5994c288a8987bd289ad518b8bf9c64468bd1795b43493ff432fdaf87b60/hdf5plugin-7.1.0-py3-none-manylinux_2_27_ppc64le.manylinux_2_28_ppc64le.whl", hash = "sha256:059266f69c61d929e1ba7d860aa3c977dbcbf513a3c84f5637e6cde3a59ad36d", size = 46549915, upload-time = "2026-09-01T14:38:54.536Z" },
     { url = "https://files.pythonhosted.org/packages/26/56/3f788afb8d7fc451d20a66a64ea58bbe189f6f11780b28ba09148974fb33/hdf5plugin-7.1.0-py3-none-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:9d4cf36434819fae53e4da432f0287ebaeb02386ab97b73d261092efbab12247", size = 46397731, upload-time = "2026-09-01T14:38:59.387Z" },
     { url = "https://files.pythonhosted.org/packages/a9/3e/b3a66a07d99b52cfaf9d64ccaf7667ce7d75ec733d6c0ab6755eaa3944a1/hdf5plugin-7.1.0-py3-none-win_amd64.whl", hash = "sha256:fb4555696340a0dceb16f48ae5b65479f6a92ca90190ffeafc41905f17f5e325", size = 3682141, upload-time = "2026-09-01T14:39:02.131Z" },
+]
+
+[[package]]
+name = "hgq2"
+version = "0.2.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "keras" },
+    { name = "quantizers" },
+    { name = "tqdm" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/1e/12/c8da359b843b6e2e8a16058b7b6b35a9e1a09cdf8a0adae6ca2cde0000dd/hgq2-0.2.0.tar.gz", hash = "sha256:9b10d53d13c9c88ff68ff6258ff744294d36ccd66374069e2890255598c9a59e", size = 214169, upload-time = "2026-08-28T15:12:12.311Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/9c/8c/0fe11c8254911e93ab403531884602c628928c07e8429c3084c744f13159/hgq2-0.2.0-py3-none-any.whl", hash = "sha256:c47086535b2bae33bdd186590733f44cebd7a0160029cab2b1d3eb05cb8c1164", size = 125161, upload-time = "2026-08-28T15:12:10.956Z" },
 ]
 
 [[package]]
@@ -593,12 +620,23 @@ wheels = [
 ]
 
 [[package]]
+name = "quantizers"
+version = "1.2.2"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/73/56/5a240db3b16101dce9c3fca296f6806aa9b523d5bf43388293bf69fbe537/quantizers-1.2.2.tar.gz", hash = "sha256:cb76c4e273a96dd6735c33c9a3b0f7f688206aad4774cd7b9ee5effb9d9d6fab", size = 117969, upload-time = "2025-05-27T10:36:35.204Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/07/98/f1db1cf7ffea7e73767d5a816ca36dfd4cd9761127cb0545c945dc680272/quantizers-1.2.2-py3-none-any.whl", hash = "sha256:de6b6f9033fcd71593afd203dff68d5ee72563997b5426c6ecb2236fd11c9ef5", size = 15719, upload-time = "2025-05-27T10:36:33.863Z" },
+]
+
+[[package]]
 name = "ratekeeper"
 version = "0.0.0"
 source = { editable = "." }
 dependencies = [
+    { name = "da4ml" },
     { name = "h5py" },
     { name = "hdf5plugin" },
+    { name = "hgq2" },
     { name = "jax" },
     { name = "keras" },
     { name = "matplotlib" },
@@ -617,8 +655,10 @@ dev = [
 
 [package.metadata]
 requires-dist = [
+    { name = "da4ml", specifier = "==0.6.0" },
     { name = "h5py", specifier = ">=3.16.0" },
     { name = "hdf5plugin", specifier = ">=7.1.0" },
+    { name = "hgq2", specifier = "==0.2.0" },
     { name = "jax", extras = ["cpu"], specifier = ">=0.12.1" },
     { name = "keras", specifier = ">=3.15.1" },
     { name = "matplotlib", specifier = ">=3.11.2" },
@@ -710,6 +750,18 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/e8/c4/ba2f8066cceb6f23394729afe52f3bf7adec04bf9ed2c820b39e19299111/sortedcontainers-2.4.0.tar.gz", hash = "sha256:25caa5a06cc30b6b83d11423433f65d1f9d76c4c6a0c90e3379eaa43b9bfdb88", size = 30594, upload-time = "2021-05-16T22:03:42.897Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/32/46/9cb0e58b2deb7f82b84065f37f3bffeb12413f947f9388e4cac22c4621ce/sortedcontainers-2.4.0-py2.py3-none-any.whl", hash = "sha256:a163dcaede0f1c021485e957a39245190e74249897e2ae4b2aa38595db237ee0", size = 29575, upload-time = "2021-05-16T22:03:41.177Z" },
+]
+
+[[package]]
+name = "tqdm"
+version = "4.70.1"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "colorama", marker = "sys_platform == 'win32'" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/0d/ea/b2a5bd54b28a324dae8211928b2d730b6547500342c7e6c6dea08bd0a485/tqdm-4.70.1.tar.gz", hash = "sha256:cefd0eca11b2a37a3aee776544d4f4ae913f02688135b5556b8788dfa474afc4", size = 171846, upload-time = "2026-09-11T07:25:16.601Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/a7/03/921a3d3c75785aca9ebfbfcabfbc3a1be12e2ab5265deb026d55a5a3f83e/tqdm-4.70.1-py3-none-any.whl", hash = "sha256:c293e525e6fef9c20e8728fd4612df02a0aa31bb5fe91ecd93e123b1b7bffa73", size = 80199, upload-time = "2026-09-11T07:25:14.599Z" },
 ]
 
 [[package]]

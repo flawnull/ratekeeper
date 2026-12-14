@@ -6,8 +6,10 @@ readme = "README.md"
 requires-python = ">=3.12,<3.13"
 license = "Apache-2.0"
 dependencies = [
+    "da4ml==0.6.0",
     "h5py>=3.16.0",
     "hdf5plugin>=7.1.0",
+    "hgq2==0.2.0",
     "jax[cpu]>=0.12.1",
     "keras>=3.15.1",
     "matplotlib>=3.11.2",
@@ -60,8 +62,11 @@ files = ["src", "tests", "../analysis"]
 warn_unreachable = true
 
 [[tool.mypy.overrides]]
-# h5py, hdf5plugin, mplhep and keras ship no type information.
-module = ["h5py", "h5py.*", "hdf5plugin", "mplhep", "keras", "keras.*"]
+# h5py, hdf5plugin, mplhep, keras, hgq2, da4ml and quantizers ship no type information.
+module = [
+    "h5py", "h5py.*", "hdf5plugin", "mplhep", "keras", "keras.*",
+    "hgq", "hgq.*", "da4ml", "da4ml.*", "quantizers", "quantizers.*",
+]
 ignore_missing_imports = true
 
 [tool.pytest.ini_options]
