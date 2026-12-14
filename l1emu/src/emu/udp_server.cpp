@@ -112,7 +112,10 @@ void UdpServer::serve() {
         if (faults_.reply_delay.count() > 0) {
             std::this_thread::sleep_for(faults_.reply_delay);
         }
-        ::sendto(fd_, reply->data(), reply->size(), 0, as_sockaddr(&peer), peer_len);
+        if (::sendto(fd_, reply->data(), reply->size(), 0, as_sockaddr(&peer), peer_len) < 0) {
+            // The request ran; the client recovers the reply with a resend request.
+            log_.log("warn", "IPbus reply not sent", std::format(R"("errno":{})", errno));
+        }
     }
 }
 

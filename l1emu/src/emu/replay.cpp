@@ -40,7 +40,6 @@ bool read_le(std::ifstream& in, T& value) {
 
 // Values in the scorer's input format: value * 2^5 (rtl/generated/qae_score).
 constexpr std::int16_t scale = 32;
-constexpr std::int16_t masked = -1 * scale;
 
 }  // namespace
 
