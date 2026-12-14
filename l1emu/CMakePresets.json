@@ -1,14 +1,24 @@
 {
   "version": 6,
-  "cmakeMinimumRequired": {"major": 3, "minor": 25, "patch": 0},
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 25,
+    "patch": 0
+  },
   "configurePresets": [
     {
       "name": "base",
       "hidden": true,
       "binaryDir": "${sourceDir}/../build/l1emu/${presetName}",
-      "cacheVariables": {"CMAKE_BUILD_TYPE": "RelWithDebInfo"}
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "RelWithDebInfo"
+      }
     },
-    {"name": "dev", "inherits": "base", "displayName": "Development build"},
+    {
+      "name": "dev",
+      "inherits": "base",
+      "displayName": "Development build"
+    },
     {
       "name": "asan",
       "inherits": "base",
@@ -26,17 +36,64 @@
         "CMAKE_BUILD_TYPE": "Debug",
         "CMAKE_CXX_FLAGS": "-fsanitize=thread -fno-omit-frame-pointer"
       }
+    },
+    {
+      "name": "fuzz",
+      "inherits": "base",
+      "displayName": "libFuzzer (clang)",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "RelWithDebInfo",
+        "L1EMU_FUZZ": "ON",
+        "BUILD_TESTING": "OFF"
+      }
     }
   ],
   "buildPresets": [
-    {"name": "dev", "configurePreset": "dev"},
-    {"name": "asan", "configurePreset": "asan"},
-    {"name": "tsan", "configurePreset": "tsan"}
+    {
+      "name": "dev",
+      "configurePreset": "dev"
+    },
+    {
+      "name": "asan",
+      "configurePreset": "asan"
+    },
+    {
+      "name": "tsan",
+      "configurePreset": "tsan"
+    },
+    {
+      "name": "fuzz",
+      "configurePreset": "fuzz",
+      "targets": [
+        "l1emu_fuzz_ipbus"
+      ]
+    }
   ],
   "testPresets": [
-    {"name": "base", "hidden": true, "output": {"outputOnFailure": true}, "execution": {"noTestsAction": "error"}},
-    {"name": "dev", "inherits": "base", "configurePreset": "dev"},
-    {"name": "asan", "inherits": "base", "configurePreset": "asan"},
-    {"name": "tsan", "inherits": "base", "configurePreset": "tsan"}
+    {
+      "name": "base",
+      "hidden": true,
+      "output": {
+        "outputOnFailure": true
+      },
+      "execution": {
+        "noTestsAction": "error"
+      }
+    },
+    {
+      "name": "dev",
+      "inherits": "base",
+      "configurePreset": "dev"
+    },
+    {
+      "name": "asan",
+      "inherits": "base",
+      "configurePreset": "asan"
+    },
+    {
+      "name": "tsan",
+      "inherits": "base",
+      "configurePreset": "tsan"
+    }
   ]
 }

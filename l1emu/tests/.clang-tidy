@@ -1,7 +1,19 @@
 ---
-# JSON values are trees: copying or destroying one recurses through
-# std::vector and std::variant inside the standard library, where NOLINT
-# cannot reach. Parsing and serializing are bounded by
-# l1emu::provenance::max_depth.
+# Test-only exceptions to the root configuration:
+# - misc-no-recursion: JSON values are trees; copying or destroying one
+#   recurses through std::vector and std::variant inside the standard
+#   library, where NOLINT cannot reach.
+# - bugprone-unchecked-optional-access: Catch2's REQUIRE(x.has_value())
+#   guards the access, but clang-tidy cannot see through the macro.
+# - readability-function-cognitive-complexity: each Catch2 assertion macro
+#   counts as a branch.
+# - cert-msc32-c, cert-msc51-cpp, bugprone-random-generator-seed: tests use
+#   fixed seeds so that every run is reproducible.
 InheritParentConfig: true
-Checks: -misc-no-recursion
+Checks: >
+  -misc-no-recursion,
+  -bugprone-unchecked-optional-access,
+  -readability-function-cognitive-complexity,
+  -cert-msc32-c,
+  -cert-msc51-cpp,
+  -bugprone-random-generator-seed
