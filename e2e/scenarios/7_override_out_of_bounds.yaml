@@ -1,0 +1,19 @@
+name: 7_override_out_of_bounds
+description: >
+  An operator asks for a threshold above the controller's maximum: it is
+  rejected and recorded with the reason. A later request within bounds is
+  applied and recorded as an IOV.
+run: 7
+ls_period_ms: 30
+max_ls: 300
+supervisor_args: [--initial-threshold, "3006", --safe-threshold, "3500", --max-threshold, "100000"]
+actions:
+  - {after_ls: 100, do: override, threshold: 4000000, expect_status: 422}
+  - {after_ls: 150, do: override, threshold: 4000, expect_status: 204}
+expect:
+  state: running
+  overrides_rejected: 1
+  overrides_accepted: 1
+  alarms_none: [menu_mismatch]
+  iov_reasons: [configure, override]
+  reconstruct_events: 1000

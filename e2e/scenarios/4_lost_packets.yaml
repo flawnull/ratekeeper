@@ -1,0 +1,19 @@
+name: 4_lost_packets
+description: >
+  The network loses 5% of IPbus requests and 5% of replies. A lost request
+  is sent again; a lost reply, whose request already ran, is fetched from the
+  target's resend cache, so no write is applied twice. Every threshold the
+  trigger applied is the one the conditions database records.
+run: 4
+ls_period_ms: 30
+max_ls: 400
+emulator_args: [--drop-rate, "0.05", --drop-reply-rate, "0.05", --seed, "7"]
+supervisor_args: [--initial-threshold, "3006", --safe-threshold, "3500", --ipbus-timeout, "10ms"]
+expect:
+  state: running
+  tail_windows: 6
+  rate_tolerance_percent: 25
+  alarms_none: [menu_mismatch, ipbus_lost]
+  iov_reasons: [configure, controller]
+  reconstruct_events: 1000
+  emulator_counters_at_least: {ipbus_lost_by_fault: 50, ipbus_replies_lost_by_fault: 50, ipbus_resent: 50}

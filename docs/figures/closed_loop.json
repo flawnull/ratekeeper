@@ -1,0 +1,71 @@
+{
+  "window_ls": 31,
+  "spike_ls": [
+    1200,
+    1300
+  ],
+  "fixed": {
+    "run": 90784512,
+    "lumisections_recorded": 2334,
+    "events": 1662239,
+    "accepts": 2559,
+    "mean_rate_hz": 61701.05809092434,
+    "windows": 75,
+    "windows_in_90_110_khz_outside_burst": 0.08333333333333333,
+    "rms_deviation_from_budget_hz_outside_burst": 73177.73810629964,
+    "first_window_rate_hz": 243846.61145850937,
+    "last_window_rate_hz": 18941.87365436118,
+    "max_window_rate_in_burst_hz": 195253.83268630586,
+    "threshold_before_burst_mse": 120.24,
+    "max_threshold_in_burst_mse": 120.24,
+    "min_window_rate_after_burst_hz": 15646.041536539662,
+    "iovs": 1,
+    "alarms": [],
+    "failures": [],
+    "emulator_ipbus": {
+      "accepts": 2559,
+      "events": 1662241,
+      "ipbus_dropped_out_of_order": 0,
+      "ipbus_executed": 34927,
+      "ipbus_lost_by_fault": 0,
+      "ipbus_replies_lost_by_fault": 0,
+      "ipbus_resent": 0,
+      "ls": 2541,
+      "lumisections": 2336,
+      "run": 283408,
+      "ts_ms": 1796907963354
+    }
+  },
+  "controller": {
+    "run": 90784511,
+    "lumisections_recorded": 2334,
+    "events": 1662239,
+    "accepts": 4010,
+    "mean_rate_hz": 96686.69126401197,
+    "windows": 75,
+    "windows_in_90_110_khz_outside_burst": 0.5,
+    "rms_deviation_from_budget_hz_outside_burst": 29749.109955500127,
+    "first_window_rate_hz": 243846.61145850937,
+    "last_window_rate_hz": 103127.97878485534,
+    "max_window_rate_in_burst_hz": 195677.0153659829,
+    "threshold_before_burst_mse": 93.07741935483871,
+    "max_threshold_in_burst_mse": 138.23870967741937,
+    "min_window_rate_after_burst_hz": 10952.229075577763,
+    "iovs": 73,
+    "alarms": [],
+    "failures": [],
+    "emulator_ipbus": {
+      "accepts": 4011,
+      "events": 1662241,
+      "ipbus_dropped_out_of_order": 0,
+      "ipbus_executed": 35176,
+      "ipbus_lost_by_fault": 0,
+      "ipbus_replies_lost_by_fault": 0,
+      "ipbus_resent": 0,
+      "ls": 2541,
+      "lumisections": 2336,
+      "run": 283408,
+      "ts_ms": 1796907904073
+    }
+  }
+}

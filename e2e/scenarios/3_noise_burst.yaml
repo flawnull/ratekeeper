@@ -1,0 +1,27 @@
+name: 3_noise_burst
+description: >
+  A noisy calorimeter tower adds a 500 GeV jet to 2% of the events of
+  lumisections 100 to 160. The rate jumps, the controller raises the
+  threshold, and after the burst the rate returns to the budget. A softer
+  noise jet would not do: below about 200 GeV an added jet fills a masked
+  slot and barely moves the score (docs/RESULTS.md, open question 7).
+run: 3
+ls_period_ms: 30
+max_ls: 400
+emulator_args: [--spike, "100:160:0.02:500"]
+supervisor_args: [--initial-threshold, "3006", --safe-threshold, "3500"]
+expect:
+  state: running
+  burst:
+    first_ls: 100
+    last_ls: 160
+    first_window_rate_above_khz: 150
+  # After the burst the threshold has to come down by about 900 score
+  # units at Kp x error per window, which takes about five windows on this
+  # stream; 40% still fails a threshold left at its burst value (below
+  # 40 kHz). docs/RESULTS.md, W4 study 4.
+  tail_windows: 4
+  rate_tolerance_percent: 40
+  alarms_none: [menu_mismatch, ipbus_lost]
+  iov_reasons: [configure, controller]
+  reconstruct_events: 1000

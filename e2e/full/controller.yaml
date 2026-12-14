@@ -1,0 +1,15 @@
+name: controller
+description: >
+  Run 283408, every recorded lumisection, through the trigger under the
+  supervisor's control: pileup falls through the fill, and a noisy tower
+  adds a 500 GeV jet to 2% of the events of
+  lumisections 1200 to 1300.
+run: 11
+ls_period_ms: 25
+max_ls: 2336
+emulator_args: [--spike, "1200:1300:0.02:500"]
+supervisor_args: [--initial-threshold, "3006", --safe-threshold, "3500", --window-ls, "31"]
+expect:
+  alarms_none: [menu_mismatch, ipbus_lost, stale_counters]
+  iov_reasons: [configure, controller]
+  reconstruct_events: 1000

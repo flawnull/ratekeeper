@@ -1,0 +1,20 @@
+name: 6_emulator_crash
+description: >
+  The trigger board crashes after 150 lumisections and comes back 30
+  lumisections later in a reset state. The supervisor declares it lost,
+  reconnects, records the reset, reapplies the last good menu and resumes.
+  The IOVs and the recorded lumisections show the gap.
+run: 6
+ls_period_ms: 30
+max_ls: 400
+emulator_args: [--crash-after-ls, "150"]
+supervisor_args: [--initial-threshold, "3006", --safe-threshold, "3500"]
+actions:
+  - {after_ls: 150, do: start_emulator, skip_ls: 30}
+expect:
+  state: running
+  alarms_at_least: {ipbus_lost: 1}
+  alarms_none: [menu_mismatch]
+  iov_reasons: [configure, trigger_reset, recover]
+  lumi_gap: true
+  reconstruct_events: 1000

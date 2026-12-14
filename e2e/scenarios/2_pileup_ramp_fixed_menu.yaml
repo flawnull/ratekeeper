@@ -1,0 +1,15 @@
+name: 2_pileup_ramp_fixed_menu
+description: >
+  The baseline for scenario 1: the same run with the controller's gains at
+  zero, so the threshold stays where it was configured. As pileup falls
+  through the run, the fixed menu's rate drifts down.
+run: 2
+ls_period_ms: 30
+max_ls: 400
+supervisor_args: [--initial-threshold, "3006", --safe-threshold, "3500", --kp, "0", --kd, "0"]
+expect:
+  state: running
+  rate_drop_at_least_percent: 30
+  alarms_none: [menu_mismatch, stale_counters, ipbus_lost]
+  iov_reasons: [configure]
+  reconstruct_events: 1000

@@ -1,0 +1,16 @@
+name: 5_stale_counters
+description: >
+  After 200 lumisections the trigger stops latching its counters. The
+  supervisor sees no new lumisection, raises an alarm, freezes the
+  controller and writes the safe menu.
+run: 5
+ls_period_ms: 30
+max_ls: 300
+emulator_args: [--stale-after-ls, "200"]
+supervisor_args: [--initial-threshold, "3006", --safe-threshold, "3500"]
+expect:
+  state: safe
+  alarms_at_least: {stale_counters: 1}
+  alarms_none: [menu_mismatch]
+  next_threshold: 3500
+  reconstruct_events: 1000

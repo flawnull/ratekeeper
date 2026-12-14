@@ -1,0 +1,20 @@
+name: 8_supervisor_restart
+description: >
+  The supervisor is killed after 120 lumisections and restarted 20
+  lumisections later. It recovers its state from the conditions database
+  and continues without duplicate IOVs; the lumisections it missed are a
+  visible gap.
+run: 8
+ls_period_ms: 30
+max_ls: 400
+supervisor_args: [--initial-threshold, "3006", --safe-threshold, "3500"]
+actions:
+  - {after_ls: 120, do: kill_supervisor}
+  - {after_ls: 140, do: start_supervisor}
+expect:
+  state: running
+  lumi_gap: true
+  alarms_none: [menu_mismatch]
+  tail_windows: 4
+  rate_tolerance_percent: 30
+  reconstruct_events: 1000

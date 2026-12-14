@@ -1,0 +1,16 @@
+name: 1_nominal
+description: >
+  Configure, start, replay the run, stop. The rate is held at the budget,
+  every threshold change is one IOV, and offline menu reconstruction gives
+  what the trigger applied for 1,000 random events.
+run: 1
+ls_period_ms: 30
+max_ls: 400
+supervisor_args: [--initial-threshold, "3006", --safe-threshold, "3500", --window-ls, "31"]
+expect:
+  state: running
+  tail_windows: 6
+  rate_tolerance_percent: 25
+  alarms_none: [menu_mismatch, stale_counters, ipbus_lost, trigger_reset]
+  iov_reasons: [configure, controller]
+  reconstruct_events: 1000
