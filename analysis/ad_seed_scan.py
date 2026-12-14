@@ -40,12 +40,48 @@ from ratekeeper.trigger.stream import match_by_npv
 EXTRA_SEEDS: Final = (1, 2, 3, 4, 5, 6, 7, 8)
 
 
+def figure(runs: list[dict[str, Any]], paper_eff: dict[str, float], out_dir: Path) -> None:
+    """Plot efficiency against validation loss, one point per seed."""
+    mplhep.style.use("CMS")
+    fig, ax = plt.subplots(figsize=(10, 7))
+    loss = [r["best_validation_loss"] for r in runs]
+    for name, text in SIGNAL_LABELS.items():
+        effs = [100 * r["signal_efficiency_at_quarter_percent"][name] for r in runs]
+        ax.scatter(
+            loss, effs, color=SIGNAL_COLOURS[name], label=f"{text}, retrained (one point per seed)"
+        )
+        ax.axhline(
+            100 * paper_eff[name],
+            color=SIGNAL_COLOURS[name],
+            ls="--",
+            lw=1,
+            label=f"{text}, paper model",
+        )
+        d = next(i for i, r in enumerate(runs) if r["default"])
+        ax.scatter([loss[d]], [effs[d]], s=200, facecolors="none", edgecolors="black")
+    ax.set_xlabel("Best validation loss (MSE) on Run 283876")
+    ax.set_ylabel("Signal efficiency at 0.25% background [%]")
+    ax.set_ylim(0, 100)
+    ax.scatter([], [], s=200, facecolors="none", edgecolors="black", label="default seed")
+    ax.legend(fontsize=13, loc="center right")
+    label(ax, "seed scan")
+    print(f"wrote {save(fig, out_dir / 'ad_seed_scan.png')}")
+
+
 def main(argv: list[str] | None = None) -> int:
     """Command-line entry point."""
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--data-dir", type=Path, required=True)
     parser.add_argument("--out-dir", type=Path, required=True)
+    parser.add_argument(
+        "--figure-only", action="store_true", help="redraw the figure from ad_seed_scan.json"
+    )
     args = parser.parse_args(argv)
+    if args.figure_only:
+        recorded = json.loads((args.out_dir / "ad_seed_scan.json").read_text())
+        paper = recorded["paper_model"]["signal_efficiency_at_quarter_percent"]
+        figure(recorded["runs"], paper, args.out_dir)
+        return 0
 
     training = load_inputs(args.data_dir / TRAINING_RUN_FILE)
     evaluation = load_inputs(args.data_dir / EVALUATION_RUN_FILE)
@@ -96,29 +132,7 @@ def main(argv: list[str] | None = None) -> int:
     args.out_dir.mkdir(parents=True, exist_ok=True)
     (args.out_dir / "ad_seed_scan.json").write_text(json.dumps(summary, indent=2) + "\n")
 
-    mplhep.style.use("CMS")
-    fig, ax = plt.subplots(figsize=(10, 7))
-    loss = [r["best_validation_loss"] for r in runs]
-    for name, text in SIGNAL_LABELS.items():
-        effs = [100 * r["signal_efficiency_at_quarter_percent"][name] for r in runs]
-        ax.scatter(
-            loss, effs, color=SIGNAL_COLOURS[name], label=f"{text}, retrained (one point per seed)"
-        )
-        ax.axhline(
-            100 * paper_eff[name],
-            color=SIGNAL_COLOURS[name],
-            ls="--",
-            lw=1,
-            label=f"{text}, paper model",
-        )
-        d = next(i for i, r in enumerate(runs) if r["default"])
-        ax.scatter([loss[d]], [effs[d]], s=200, facecolors="none", edgecolors="black")
-    ax.set_xlabel("Best validation loss (MSE) on Run 283876")
-    ax.set_ylabel("Signal efficiency at 0.25% background [%]")
-    ax.set_ylim(0, 100)
-    ax.legend(fontsize=13, loc="center right")
-    label(ax, "AD d = 2, seed scan (circled: default seed)")
-    print(f"wrote {save(fig, args.out_dir / 'ad_seed_scan.png')}")
+    figure(runs, paper_eff, args.out_dir)
     return 0
 
 

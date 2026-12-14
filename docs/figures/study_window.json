@@ -1,0 +1,161 @@
+{
+  "run": "Run 283408, every recorded lumisection, scored by the committed scorer spec",
+  "lumisections": 2336,
+  "events": 1662241,
+  "controller": {
+    "kp_score_units_per_percent": 2000,
+    "max_step_score_units": 1000,
+    "initial_threshold": 3006,
+    "apply_delay_ls": 1
+  },
+  "burst": {
+    "lumisections": [
+      1200,
+      1300
+    ],
+    "fraction": 0.02,
+    "pt_gev": 500.0
+  },
+  "noise_jet_response": {
+    "threshold_units": 2621,
+    "share_above_without_jet": 0.0025032471224088445,
+    "share_above_with_jet": {
+      "50": 0.0017933620937036206,
+      "100": 0.0025387413738441056,
+      "200": 0.004634707000970377,
+      "300": 0.02009215270228565,
+      "500": 0.22502453013732665,
+      "1023.5": 0.9979750228757442
+    }
+  },
+  "expected_rate_pooling_ls": 31,
+  "warmup_ls": 100,
+  "recovery_margin_ls": 200,
+  "seed": 20261210,
+  "results": {
+    "open_data": {
+      "31": {
+        "updates": 73,
+        "drift_rms_deviation_hz": 15792.808634293038,
+        "drift_mean_deviation_hz": -5493.687338552089,
+        "drift_share_in_band": 0.44943240454076366,
+        "burst_peak_hz": 345272.62437849597,
+        "burst_ls_above_band": 83,
+        "burst_ls_to_back_in_budget": 83,
+        "after_burst_ls_to_back_in_band": 111
+      },
+      "16": {
+        "updates": 137,
+        "drift_rms_deviation_hz": 18110.000983280777,
+        "drift_mean_deviation_hz": -2951.3476223668026,
+        "drift_share_in_band": 0.4231166150670795,
+        "burst_peak_hz": 344774.4404133002,
+        "burst_ls_above_band": 78,
+        "burst_ls_to_back_in_budget": 78,
+        "after_burst_ls_to_back_in_band": 79
+      },
+      "8": {
+        "updates": 259,
+        "drift_rms_deviation_hz": 19434.147728016735,
+        "drift_mean_deviation_hz": -2931.262706627482,
+        "drift_share_in_band": 0.32249742002063986,
+        "burst_peak_hz": 384255.5196550653,
+        "burst_ls_above_band": 59,
+        "burst_ls_to_back_in_budget": 18,
+        "after_burst_ls_to_back_in_band": 43
+      },
+      "4": {
+        "updates": 467,
+        "drift_rms_deviation_hz": 31718.18544448983,
+        "drift_mean_deviation_hz": -600.8871941772281,
+        "drift_share_in_band": 0.24664602683178535,
+        "burst_peak_hz": 329548.69297700434,
+        "burst_ls_above_band": 36,
+        "burst_ls_to_back_in_budget": 18,
+        "after_burst_ls_to_back_in_band": 17
+      },
+      "2": {
+        "updates": 779,
+        "drift_rms_deviation_hz": 44835.82735524336,
+        "drift_mean_deviation_hz": -747.7627738387571,
+        "drift_share_in_band": 0.1568627450980392,
+        "burst_peak_hz": 269327.4721328007,
+        "burst_ls_above_band": 40,
+        "burst_ls_to_back_in_budget": 13,
+        "after_burst_ls_to_back_in_band": 14
+      },
+      "1": {
+        "updates": 1168,
+        "drift_rms_deviation_hz": 66406.39334154513,
+        "drift_mean_deviation_hz": 1835.1965997501495,
+        "drift_share_in_band": 0.13261093911248711,
+        "burst_peak_hz": 364025.7845091727,
+        "burst_ls_above_band": 57,
+        "burst_ls_to_back_in_budget": 15,
+        "after_burst_ls_to_back_in_band": 10
+      }
+    },
+    "full_rate": {
+      "31": {
+        "updates": 73,
+        "drift_rms_deviation_hz": 16083.577346088041,
+        "drift_mean_deviation_hz": -7713.3546696096055,
+        "drift_share_in_band": 0.4437564499484004,
+        "burst_peak_hz": 354302.20874766936,
+        "burst_ls_above_band": 83,
+        "burst_ls_to_back_in_budget": 83,
+        "after_burst_ls_to_back_in_band": 113
+      },
+      "16": {
+        "updates": 137,
+        "drift_rms_deviation_hz": 15774.879954326818,
+        "drift_mean_deviation_hz": -4343.6706903568665,
+        "drift_share_in_band": 0.4551083591331269,
+        "burst_peak_hz": 351531.0604412679,
+        "burst_ls_above_band": 51,
+        "burst_ls_to_back_in_budget": 28,
+        "after_burst_ls_to_back_in_band": 63
+      },
+      "8": {
+        "updates": 260,
+        "drift_rms_deviation_hz": 15845.238133608826,
+        "drift_mean_deviation_hz": -2360.2658632542466,
+        "drift_share_in_band": 0.43395252837977294,
+        "burst_peak_hz": 359408.594390926,
+        "burst_ls_above_band": 24,
+        "burst_ls_to_back_in_budget": 18,
+        "after_burst_ls_to_back_in_band": 37
+      },
+      "4": {
+        "updates": 468,
+        "drift_rms_deviation_hz": 14927.235340606072,
+        "drift_mean_deviation_hz": -2017.188160457994,
+        "drift_share_in_band": 0.46078431372549017,
+        "burst_peak_hz": 364359.29754505906,
+        "burst_ls_above_band": 15,
+        "burst_ls_to_back_in_budget": 10,
+        "after_burst_ls_to_back_in_band": 27
+      },
+      "2": {
+        "updates": 782,
+        "drift_rms_deviation_hz": 14245.267359977019,
+        "drift_mean_deviation_hz": -1711.4613838660832,
+        "drift_share_in_band": 0.4871001031991744,
+        "burst_peak_hz": 382648.3351045262,
+        "burst_ls_above_band": 11,
+        "burst_ls_to_back_in_budget": 7,
+        "after_burst_ls_to_back_in_band": 23
+      },
+      "1": {
+        "updates": 1175,
+        "drift_rms_deviation_hz": 13941.727240043729,
+        "drift_mean_deviation_hz": -1644.2098689285672,
+        "drift_share_in_band": 0.49948400412796695,
+        "burst_peak_hz": 384762.41430399875,
+        "burst_ls_above_band": 9,
+        "burst_ls_to_back_in_budget": 5,
+        "after_burst_ls_to_back_in_band": 21
+      }
+    }
+  }
+}

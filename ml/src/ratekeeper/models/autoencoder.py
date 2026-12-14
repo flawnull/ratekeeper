@@ -18,7 +18,7 @@ import os
 os.environ.setdefault("KERAS_BACKEND", "jax")
 
 from dataclasses import asdict, dataclass
-from typing import Any, Final
+from typing import Any, Final, Literal
 
 import keras
 import numpy as np
@@ -40,10 +40,13 @@ class TrainConfig:
     patience_epochs: int = 3
     learning_rate: float = 0.001
     seed: int = 20260128
+    # Adamax is what experiment_testae.py uses; Adam at 0.002 is what its
+    # experiment_testae_v2.py used (analysis/ad_recipe_scan.py compares them).
+    optimizer: Literal["adamax", "adam"] = "adamax"
 
     def to_json(self) -> dict[str, Any]:
         """Return the configuration as a JSON object, for provenance."""
-        return {**asdict(self), "optimizer": "adamax", "loss": "mse", "activation": "relu"}
+        return {**asdict(self), "loss": "mse", "activation": "relu"}
 
 
 @dataclass(frozen=True, slots=True)
@@ -80,7 +83,12 @@ def train(inputs: npt.NDArray[np.float32], config: TrainConfig) -> TrainResult:
     keras.utils.set_random_seed(config.seed)
     train_rows, val_rows = split_rows(inputs.shape[0], config.validation_fraction, config.seed)
     model = build_autoencoder(config.latent_dim, inputs.shape[1])
-    model.compile(optimizer=keras.optimizers.Adamax(config.learning_rate), loss="mse")
+    optimizer = (
+        keras.optimizers.Adam(config.learning_rate)
+        if config.optimizer == "adam"
+        else keras.optimizers.Adamax(config.learning_rate)
+    )
+    model.compile(optimizer=optimizer, loss="mse")
     stop = keras.callbacks.EarlyStopping(
         monitor="val_loss", patience=config.patience_epochs, restore_best_weights=True
     )

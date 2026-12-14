@@ -1,0 +1,242 @@
+{
+  "source": "make e2e reports, build/e2e/*.json",
+  "replay": "build/replay/ci.rkrp",
+  "replay_lumisections": 400,
+  "budget_hz": 110000.0,
+  "target_hz": 100000.0,
+  "window_ls": 31,
+  "scenarios": [
+    {
+      "scenario": "1_nominal",
+      "lumisections_recorded": 398,
+      "lumisections_missing": [],
+      "windows": 12,
+      "windows_within_budget": 9,
+      "windows_in_band": 3,
+      "first_window_rate_hz": 151507.93850806452,
+      "max_window_rate_after_first_hz": 117166.13911290323,
+      "mean_rate_hz": 91241.4474126344,
+      "iovs": 13,
+      "iov_reasons": {
+        "configure": 1,
+        "controller": 12
+      },
+      "alarms": {},
+      "overrides_rejected": 0,
+      "state_near_end": "running",
+      "checks_failed": []
+    },
+    {
+      "scenario": "2_pileup_ramp_fixed_menu",
+      "lumisections_recorded": 398,
+      "lumisections_missing": [],
+      "windows": 12,
+      "windows_within_budget": 8,
+      "windows_in_band": 3,
+      "first_window_rate_hz": 151507.93850806452,
+      "max_window_rate_after_first_hz": 141407.40927419355,
+      "mean_rate_hz": 96965.08064516127,
+      "iovs": 1,
+      "iov_reasons": {
+        "configure": 1
+      },
+      "alarms": {},
+      "overrides_rejected": 0,
+      "state_near_end": "running",
+      "checks_failed": []
+    },
+    {
+      "scenario": "3_noise_burst",
+      "lumisections_recorded": 398,
+      "lumisections_missing": [],
+      "windows": 12,
+      "windows_within_budget": 9,
+      "windows_in_band": 2,
+      "first_window_rate_hz": 151507.93850806452,
+      "max_window_rate_after_first_hz": 187869.84375,
+      "mean_rate_hz": 91409.78956653226,
+      "iovs": 13,
+      "iov_reasons": {
+        "configure": 1,
+        "controller": 12
+      },
+      "alarms": {},
+      "overrides_rejected": 0,
+      "state_near_end": "running",
+      "checks_failed": []
+    },
+    {
+      "scenario": "4_lost_packets",
+      "lumisections_recorded": 388,
+      "lumisections_missing": [
+        25,
+        131,
+        206,
+        234,
+        238,
+        240,
+        254,
+        311,
+        363,
+        394
+      ],
+      "windows": 12,
+      "windows_within_budget": 9,
+      "windows_in_band": 2,
+      "first_window_rate_hz": 153528.0443548387,
+      "max_window_rate_after_first_hz": 113125.92741935483,
+      "mean_rate_hz": 91241.4474126344,
+      "iovs": 13,
+      "iov_reasons": {
+        "configure": 1,
+        "controller": 12
+      },
+      "alarms": {
+        "missed_lumisections": 10
+      },
+      "overrides_rejected": 0,
+      "state_near_end": "running",
+      "checks_failed": []
+    },
+    {
+      "scenario": "5_stale_counters",
+      "lumisections_recorded": 199,
+      "lumisections_missing": [],
+      "windows": 6,
+      "windows_within_budget": 4,
+      "windows_in_band": 1,
+      "first_window_rate_hz": 151507.93850806452,
+      "max_window_rate_after_first_hz": 115146.03326612903,
+      "mean_rate_hz": 98311.81787634408,
+      "iovs": 7,
+      "iov_reasons": {
+        "configure": 1,
+        "controller": 6
+      },
+      "alarms": {
+        "stale_counters": 1
+      },
+      "overrides_rejected": 0,
+      "state_near_end": "safe",
+      "checks_failed": []
+    },
+    {
+      "scenario": "6_emulator_crash",
+      "lumisections_recorded": 368,
+      "lumisections_missing": [
+        150,
+        151,
+        152,
+        153,
+        154,
+        155,
+        156,
+        157,
+        158,
+        159,
+        160,
+        161,
+        162,
+        163,
+        164,
+        165,
+        166,
+        167,
+        168,
+        169,
+        170,
+        171,
+        172,
+        173,
+        174,
+        175,
+        176,
+        177,
+        178,
+        179,
+        180
+      ],
+      "windows": 11,
+      "windows_within_budget": 9,
+      "windows_in_band": 4,
+      "first_window_rate_hz": 151507.93850806452,
+      "max_window_rate_after_first_hz": 111105.82157258065,
+      "mean_rate_hz": 90721.11711876834,
+      "iovs": 13,
+      "iov_reasons": {
+        "configure": 1,
+        "controller": 10,
+        "recover": 1,
+        "trigger_reset": 1
+      },
+      "alarms": {
+        "ipbus_lost": 1
+      },
+      "overrides_rejected": 0,
+      "state_near_end": "running",
+      "checks_failed": []
+    },
+    {
+      "scenario": "7_override_out_of_bounds",
+      "lumisections_recorded": 298,
+      "lumisections_missing": [],
+      "windows": 9,
+      "windows_within_budget": 8,
+      "windows_in_band": 2,
+      "first_window_rate_hz": 151507.93850806452,
+      "max_window_rate_after_first_hz": 105045.50403225808,
+      "mean_rate_hz": 75417.28494623656,
+      "iovs": 10,
+      "iov_reasons": {
+        "configure": 1,
+        "controller": 8,
+        "override": 1
+      },
+      "alarms": {},
+      "overrides_rejected": 1,
+      "state_near_end": "running",
+      "checks_failed": []
+    },
+    {
+      "scenario": "8_supervisor_restart",
+      "lumisections_recorded": 378,
+      "lumisections_missing": [
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        134,
+        135,
+        136,
+        137,
+        138,
+        139
+      ],
+      "windows": 12,
+      "windows_within_budget": 11,
+      "windows_in_band": 5,
+      "first_window_rate_hz": 151507.93850806452,
+      "max_window_rate_after_first_hz": 101005.29233870968,
+      "mean_rate_hz": 88716.31510416667,
+      "iovs": 12,
+      "iov_reasons": {
+        "configure": 1,
+        "controller": 11
+      },
+      "alarms": {},
+      "overrides_rejected": 0,
+      "state_near_end": "running",
+      "checks_failed": []
+    }
+  ]
+}

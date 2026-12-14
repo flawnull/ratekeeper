@@ -1,0 +1,520 @@
+{
+  "training_run": "data_Run_2016_283876.h5",
+  "evaluation_run": "data_Run_2016_283408_longest.h5",
+  "seeds": [
+    20260128,
+    1,
+    2,
+    3,
+    4
+  ],
+  "recipes": {
+    "stride100_adamax": {
+      "text": "every 100th event, Adamax 0.001",
+      "training_file": "data_Run_2016_283876.h5",
+      "stride": 100,
+      "config": {
+        "latent_dim": 2,
+        "validation_fraction": 0.2,
+        "batch_size": 32,
+        "max_epochs": 100,
+        "patience_epochs": 3,
+        "learning_rate": 0.001,
+        "seed": 20260128,
+        "optimizer": "adamax",
+        "loss": "mse",
+        "activation": "relu"
+      }
+    },
+    "stride100_adam": {
+      "text": "every 100th event, Adam 0.002",
+      "training_file": "data_Run_2016_283876.h5",
+      "stride": 100,
+      "config": {
+        "latent_dim": 2,
+        "validation_fraction": 0.2,
+        "batch_size": 32,
+        "max_epochs": 100,
+        "patience_epochs": 3,
+        "learning_rate": 0.002,
+        "seed": 20260128,
+        "optimizer": "adam",
+        "loss": "mse",
+        "activation": "relu"
+      }
+    },
+    "full_adam": {
+      "text": "all events, Adam 0.002",
+      "training_file": "data_Run_2016_283876.h5",
+      "stride": 1,
+      "config": {
+        "latent_dim": 2,
+        "validation_fraction": 0.2,
+        "batch_size": 32,
+        "max_epochs": 100,
+        "patience_epochs": 3,
+        "learning_rate": 0.002,
+        "seed": 20260128,
+        "optimizer": "adam",
+        "loss": "mse",
+        "activation": "relu"
+      }
+    },
+    "mc_stride100_adamax": {
+      "text": "MinBias simulation, every 100th event, Adamax 0.001",
+      "training_file": "MinBias_1.h5",
+      "stride": 100,
+      "config": {
+        "latent_dim": 2,
+        "validation_fraction": 0.2,
+        "batch_size": 32,
+        "max_epochs": 100,
+        "patience_epochs": 3,
+        "learning_rate": 0.001,
+        "seed": 20260128,
+        "optimizer": "adamax",
+        "loss": "mse",
+        "activation": "relu"
+      }
+    }
+  },
+  "full_adamax_from": "ad_seed_scan.json",
+  "paper_model": {
+    "background_score_median": 21.311979293823242,
+    "ad_cut_run283408": 248.58384704589844,
+    "rank_correlation_with_ht": 0.9295780795018034,
+    "signal_efficiency_at_quarter_percent": {
+      "tt": 0.8902541809521002,
+      "haa4b": 0.13957181900819435
+    }
+  },
+  "runs": [
+    {
+      "recipe": "stride100_adamax",
+      "seed": 20260128,
+      "training_file": "data_Run_2016_283876.h5",
+      "training_events": 5493,
+      "epochs_run": 100,
+      "best_validation_loss": 17.06072998046875,
+      "dead_latent_units": 0,
+      "background_score_median": 9.257026672363281,
+      "ad_cut_run283408": 112.40618133544922,
+      "rank_correlation_with_ht": 0.7487671009036939,
+      "rank_correlation_with_paper": 0.7891457828965464,
+      "top_quarter_percent_overlap_with_paper": 0.325553416746872,
+      "signal_efficiency_at_quarter_percent": {
+        "tt": 0.7665873961717946,
+        "haa4b": 0.10181736583323357
+      }
+    },
+    {
+      "recipe": "stride100_adamax",
+      "seed": 1,
+      "training_file": "data_Run_2016_283876.h5",
+      "training_events": 5493,
+      "epochs_run": 100,
+      "best_validation_loss": 51.44939041137695,
+      "dead_latent_units": 0,
+      "background_score_median": 31.313570022583008,
+      "ad_cut_run283408": 374.74627685546875,
+      "rank_correlation_with_ht": 0.878113846307459,
+      "rank_correlation_with_paper": 0.7308630102214506,
+      "top_quarter_percent_overlap_with_paper": 0.46896053897978823,
+      "signal_efficiency_at_quarter_percent": {
+        "tt": 0.8122330035175405,
+        "haa4b": 0.13674671723294035
+      }
+    },
+    {
+      "recipe": "stride100_adamax",
+      "seed": 2,
+      "training_file": "data_Run_2016_283876.h5",
+      "training_events": 5493,
+      "epochs_run": 100,
+      "best_validation_loss": 29.922138214111328,
+      "dead_latent_units": 0,
+      "background_score_median": 12.347397804260254,
+      "ad_cut_run283408": 202.3810577392578,
+      "rank_correlation_with_ht": 0.8112300436644071,
+      "rank_correlation_with_paper": 0.8503979702812997,
+      "top_quarter_percent_overlap_with_paper": 0.737247353224254,
+      "signal_efficiency_at_quarter_percent": {
+        "tt": 0.8625421945433905,
+        "haa4b": 0.13766836457529325
+      }
+    },
+    {
+      "recipe": "stride100_adamax",
+      "seed": 3,
+      "training_file": "data_Run_2016_283876.h5",
+      "training_events": 5493,
+      "epochs_run": 100,
+      "best_validation_loss": 29.072751998901367,
+      "dead_latent_units": 0,
+      "background_score_median": 11.623649597167969,
+      "ad_cut_run283408": 207.39865112304688,
+      "rank_correlation_with_ht": 0.7892537764410017,
+      "rank_correlation_with_paper": 0.8311030133642303,
+      "top_quarter_percent_overlap_with_paper": 0.769730510105871,
+      "signal_efficiency_at_quarter_percent": {
+        "tt": 0.8754795483928023,
+        "haa4b": 0.13722498723109344
+      }
+    },
+    {
+      "recipe": "stride100_adamax",
+      "seed": 4,
+      "training_file": "data_Run_2016_283876.h5",
+      "training_events": 5493,
+      "epochs_run": 100,
+      "best_validation_loss": 14.475214004516602,
+      "dead_latent_units": 0,
+      "background_score_median": 6.498376846313477,
+      "ad_cut_run283408": 106.43524169921875,
+      "rank_correlation_with_ht": 0.6655174292199156,
+      "rank_correlation_with_paper": 0.7170912344356932,
+      "top_quarter_percent_overlap_with_paper": 0.2945139557266602,
+      "signal_efficiency_at_quarter_percent": {
+        "tt": 0.7366067856586379,
+        "haa4b": 0.10290806206801541
+      }
+    },
+    {
+      "recipe": "stride100_adam",
+      "seed": 20260128,
+      "training_file": "data_Run_2016_283876.h5",
+      "training_events": 5493,
+      "epochs_run": 100,
+      "best_validation_loss": 15.300357818603516,
+      "dead_latent_units": 0,
+      "background_score_median": 8.543381690979004,
+      "ad_cut_run283408": 104.4229736328125,
+      "rank_correlation_with_ht": 0.8359657259317632,
+      "rank_correlation_with_paper": 0.9130785895831165,
+      "top_quarter_percent_overlap_with_paper": 0.20500481231953802,
+      "signal_efficiency_at_quarter_percent": {
+        "tt": 0.5932803967655713,
+        "haa4b": 0.06937381522895898
+      }
+    },
+    {
+      "recipe": "stride100_adam",
+      "seed": 1,
+      "training_file": "data_Run_2016_283876.h5",
+      "training_events": 5493,
+      "epochs_run": 100,
+      "best_validation_loss": 49.486061096191406,
+      "dead_latent_units": 0,
+      "background_score_median": 30.953475952148438,
+      "ad_cut_run283408": 361.8292236328125,
+      "rank_correlation_with_ht": 0.8749062023143549,
+      "rank_correlation_with_paper": 0.7325947751083539,
+      "top_quarter_percent_overlap_with_paper": 0.45692974013474497,
+      "signal_efficiency_at_quarter_percent": {
+        "tt": 0.8168827504555597,
+        "haa4b": 0.13609458556250267
+      }
+    },
+    {
+      "recipe": "stride100_adam",
+      "seed": 2,
+      "training_file": "data_Run_2016_283876.h5",
+      "training_events": 5493,
+      "epochs_run": 100,
+      "best_validation_loss": 29.406435012817383,
+      "dead_latent_units": 0,
+      "background_score_median": 11.142413139343262,
+      "ad_cut_run283408": 189.7475128173828,
+      "rank_correlation_with_ht": 0.891678513738508,
+      "rank_correlation_with_paper": 0.9640969099325366,
+      "top_quarter_percent_overlap_with_paper": 0.7136669874879692,
+      "signal_efficiency_at_quarter_percent": {
+        "tt": 0.8279707936454461,
+        "haa4b": 0.1305785382504703
+      }
+    },
+    {
+      "recipe": "stride100_adam",
+      "seed": 3,
+      "training_file": "data_Run_2016_283876.h5",
+      "training_events": 5493,
+      "epochs_run": 90,
+      "best_validation_loss": 27.603757858276367,
+      "dead_latent_units": 0,
+      "background_score_median": 8.961806297302246,
+      "ad_cut_run283408": 194.20912170410156,
+      "rank_correlation_with_ht": 0.8541075691014883,
+      "rank_correlation_with_paper": 0.9338126669636913,
+      "top_quarter_percent_overlap_with_paper": 0.7480750721847931,
+      "signal_efficiency_at_quarter_percent": {
+        "tt": 0.8553777701308053,
+        "haa4b": 0.13179376516401653
+      }
+    },
+    {
+      "recipe": "stride100_adam",
+      "seed": 4,
+      "training_file": "data_Run_2016_283876.h5",
+      "training_events": 5493,
+      "epochs_run": 74,
+      "best_validation_loss": 12.950145721435547,
+      "dead_latent_units": 0,
+      "background_score_median": 5.870181083679199,
+      "ad_cut_run283408": 99.0489273071289,
+      "rank_correlation_with_ht": 0.7772789146945397,
+      "rank_correlation_with_paper": 0.860749611301225,
+      "top_quarter_percent_overlap_with_paper": 0.2165543792107796,
+      "signal_efficiency_at_quarter_percent": {
+        "tt": 0.5804790039470811,
+        "haa4b": 0.08205789653846825
+      }
+    },
+    {
+      "recipe": "full_adam",
+      "seed": 20260128,
+      "training_file": "data_Run_2016_283876.h5",
+      "training_events": 549206,
+      "epochs_run": 8,
+      "best_validation_loss": 14.746072769165039,
+      "dead_latent_units": 0,
+      "background_score_median": 8.317007064819336,
+      "ad_cut_run283408": 104.94913482666016,
+      "rank_correlation_with_ht": 0.8187411248891512,
+      "rank_correlation_with_paper": 0.9067692122390234,
+      "top_quarter_percent_overlap_with_paper": 0.21102021174205968,
+      "signal_efficiency_at_quarter_percent": {
+        "tt": 0.5773458842610668,
+        "haa4b": 0.06877642892937907
+      }
+    },
+    {
+      "recipe": "full_adam",
+      "seed": 1,
+      "training_file": "data_Run_2016_283876.h5",
+      "training_events": 549206,
+      "epochs_run": 13,
+      "best_validation_loss": 49.54066848754883,
+      "dead_latent_units": 0,
+      "background_score_median": 31.054237365722656,
+      "ad_cut_run283408": 358.5673522949219,
+      "rank_correlation_with_ht": 0.8649826970809992,
+      "rank_correlation_with_paper": 0.7182433655275844,
+      "top_quarter_percent_overlap_with_paper": 0.45452358036573626,
+      "signal_efficiency_at_quarter_percent": {
+        "tt": 0.8287438464097565,
+        "haa4b": 0.13709564377247344
+      }
+    },
+    {
+      "recipe": "full_adam",
+      "seed": 2,
+      "training_file": "data_Run_2016_283876.h5",
+      "training_events": 549206,
+      "epochs_run": 11,
+      "best_validation_loss": 28.82378387451172,
+      "dead_latent_units": 0,
+      "background_score_median": 10.734210968017578,
+      "ad_cut_run283408": 192.14320373535156,
+      "rank_correlation_with_ht": 0.8602092736125384,
+      "rank_correlation_with_paper": 0.9446564552795705,
+      "top_quarter_percent_overlap_with_paper": 0.715832531280077,
+      "signal_efficiency_at_quarter_percent": {
+        "tt": 0.824628919633194,
+        "haa4b": 0.13082278682814344
+      }
+    },
+    {
+      "recipe": "full_adam",
+      "seed": 3,
+      "training_file": "data_Run_2016_283876.h5",
+      "training_events": 549206,
+      "epochs_run": 17,
+      "best_validation_loss": 26.842945098876953,
+      "dead_latent_units": 0,
+      "background_score_median": 8.957727432250977,
+      "ad_cut_run283408": 193.69754028320312,
+      "rank_correlation_with_ht": 0.8109969514128729,
+      "rank_correlation_with_paper": 0.9043535920840161,
+      "top_quarter_percent_overlap_with_paper": 0.7516843118383061,
+      "signal_efficiency_at_quarter_percent": {
+        "tt": 0.853296844440728,
+        "haa4b": 0.1322010466592991
+      }
+    },
+    {
+      "recipe": "full_adam",
+      "seed": 4,
+      "training_file": "data_Run_2016_283876.h5",
+      "training_events": 549206,
+      "epochs_run": 18,
+      "best_validation_loss": 11.663576126098633,
+      "dead_latent_units": 0,
+      "background_score_median": 4.471612453460693,
+      "ad_cut_run283408": 118.71500396728516,
+      "rank_correlation_with_ht": 0.6646145909417539,
+      "rank_correlation_with_paper": 0.7830841143884806,
+      "top_quarter_percent_overlap_with_paper": 0.253609239653513,
+      "signal_efficiency_at_quarter_percent": {
+        "tt": 0.46240707574894374,
+        "haa4b": 0.07846515637624148
+      }
+    },
+    {
+      "recipe": "mc_stride100_adamax",
+      "seed": 20260128,
+      "training_file": "MinBias_1.h5",
+      "training_events": 94162,
+      "epochs_run": 100,
+      "best_validation_loss": 2.7673447132110596,
+      "dead_latent_units": 0,
+      "background_score_median": 5.730998516082764,
+      "ad_cut_run283408": 149.5455780029297,
+      "rank_correlation_with_ht": 0.8901132562679075,
+      "rank_correlation_with_paper": 0.940826454826002,
+      "top_quarter_percent_overlap_with_paper": 0.4116939364773821,
+      "signal_efficiency_at_quarter_percent": {
+        "tt": 0.8138055793353671,
+        "haa4b": 0.09476544014977371
+      }
+    },
+    {
+      "recipe": "mc_stride100_adamax",
+      "seed": 1,
+      "training_file": "MinBias_1.h5",
+      "training_events": 94162,
+      "epochs_run": 100,
+      "best_validation_loss": 12.272324562072754,
+      "dead_latent_units": 0,
+      "background_score_median": 31.38373374938965,
+      "ad_cut_run283408": 373.2410888671875,
+      "rank_correlation_with_ht": 0.8990843726637076,
+      "rank_correlation_with_paper": 0.764409604543845,
+      "top_quarter_percent_overlap_with_paper": 0.46270452358036573,
+      "signal_efficiency_at_quarter_percent": {
+        "tt": 0.8356128864587025,
+        "haa4b": 0.13592132548770003
+      }
+    },
+    {
+      "recipe": "mc_stride100_adamax",
+      "seed": 2,
+      "training_file": "MinBias_1.h5",
+      "training_events": 94162,
+      "epochs_run": 100,
+      "best_validation_loss": 4.083056449890137,
+      "dead_latent_units": 0,
+      "background_score_median": 13.458200454711914,
+      "ad_cut_run283408": 219.66748046875,
+      "rank_correlation_with_ht": 0.8874370163401364,
+      "rank_correlation_with_paper": 0.9286654630249588,
+      "top_quarter_percent_overlap_with_paper": 0.8522617901828682,
+      "signal_efficiency_at_quarter_percent": {
+        "tt": 0.8809011449001679,
+        "haa4b": 0.13452381453712187
+      }
+    },
+    {
+      "recipe": "mc_stride100_adamax",
+      "seed": 3,
+      "training_file": "MinBias_1.h5",
+      "training_events": 94162,
+      "epochs_run": 100,
+      "best_validation_loss": 3.7200608253479004,
+      "dead_latent_units": 0,
+      "background_score_median": 14.318321228027344,
+      "ad_cut_run283408": 217.50787353515625,
+      "rank_correlation_with_ht": 0.8957846635581089,
+      "rank_correlation_with_paper": 0.9340245078383703,
+      "top_quarter_percent_overlap_with_paper": 0.8385466794995188,
+      "signal_efficiency_at_quarter_percent": {
+        "tt": 0.8790620613978358,
+        "haa4b": 0.13370864994907478
+      }
+    },
+    {
+      "recipe": "mc_stride100_adamax",
+      "seed": 4,
+      "training_file": "MinBias_1.h5",
+      "training_events": 94162,
+      "epochs_run": 100,
+      "best_validation_loss": 2.3160552978515625,
+      "dead_latent_units": 0,
+      "background_score_median": 4.817225933074951,
+      "ad_cut_run283408": 133.05520629882812,
+      "rank_correlation_with_ht": 0.8526469123868853,
+      "rank_correlation_with_paper": 0.8816570663798042,
+      "top_quarter_percent_overlap_with_paper": 0.36092396535129934,
+      "signal_efficiency_at_quarter_percent": {
+        "tt": 0.8227573498668364,
+        "haa4b": 0.09355803400349287
+      }
+    }
+  ],
+  "summary": {
+    "full_adamax": {
+      "trainings": 9,
+      "tt": {
+        "min": 0.4578668195526401,
+        "median": 0.8214338354065385,
+        "max": 0.882583813057192
+      },
+      "haa4b": {
+        "min": 0.06917829604732406,
+        "median": 0.13145867536656838,
+        "max": 0.13708120543290653
+      }
+    },
+    "stride100_adamax": {
+      "trainings": 5,
+      "tt": {
+        "min": 0.7366067856586379,
+        "median": 0.8122330035175405,
+        "max": 0.8754795483928023
+      },
+      "haa4b": {
+        "min": 0.10181736583323357,
+        "median": 0.13674671723294035,
+        "max": 0.13766836457529325
+      }
+    },
+    "stride100_adam": {
+      "trainings": 5,
+      "tt": {
+        "min": 0.5804790039470811,
+        "median": 0.8168827504555597,
+        "max": 0.8553777701308053
+      },
+      "haa4b": {
+        "min": 0.06937381522895898,
+        "median": 0.1305785382504703,
+        "max": 0.13609458556250267
+      }
+    },
+    "full_adam": {
+      "trainings": 5,
+      "tt": {
+        "min": 0.46240707574894374,
+        "median": 0.824628919633194,
+        "max": 0.853296844440728
+      },
+      "haa4b": {
+        "min": 0.06877642892937907,
+        "median": 0.13082278682814344,
+        "max": 0.13709564377247344
+      }
+    },
+    "mc_stride100_adamax": {
+      "trainings": 5,
+      "tt": {
+        "min": 0.8138055793353671,
+        "median": 0.8356128864587025,
+        "max": 0.8809011449001679
+      },
+      "haa4b": {
+        "min": 0.09355803400349287,
+        "median": 0.13370864994907478,
+        "max": 0.13592132548770003
+      }
+    }
+  }
+}
