@@ -23,3 +23,5 @@ One file per decision, numbered in order: `NNNN-short-title.md`, copied from [te
 | [0015](0015-one-tracked-ipbus-client.md) | The supervisor is the only tracked IPbus client |
 | [0016](0016-noise-burst-as-a-hard-jet-from-a-noisy-tower.md) | A noise burst is a noisy tower adding a hard jet to real events |
 | [0017](0017-compose-for-the-stack-native-processes-for-e2e.md) | Compose runs the stack; the e2e scenarios run native processes |
+| [0018](0018-linear-output-layer.md) | A linear output layer, so that training does not depend on the seed |
+| [0019](0019-act-early-and-never-loosen-in-safe-mode.md) | The controller acts early on a clear excess or deficit; the safe menu never lowers the threshold |

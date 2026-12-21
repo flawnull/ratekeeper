@@ -2,9 +2,9 @@
 
 An open-source emulation of a self-adjusting anomaly-detection trigger for the LHC, built end to end: from the neural network, down to the chip logic that runs it, to the control software that keeps it at its rate budget.
 
-![A whole recorded LHC run replayed through the trigger's hardware simulation. With a fixed threshold the rate of kept events falls from 244 kHz to 19 kHz; under the supervisor it stays near the 100 kHz budget and recovers from an injected burst of detector noise](docs/figures/closed_loop_run283408.png)
+![A whole recorded LHC run replayed through the trigger's hardware simulation. With a fixed threshold the rate of kept events falls from 255 kHz to 17 kHz and jumps to about 880 kHz during an injected burst of detector noise; under the supervisor it stays near the 100 kHz budget and the burst is contained](docs/figures/closed_loop_run283408.png)
 
-*One recorded LHC run (CMS 2016 Open Data, Run 283408), replayed lumisection by lumisection through a cycle-accurate simulation of the trigger hardware. With a fixed threshold, the rate of kept events falls from 244 kHz to 19 kHz as conditions change. Under ratekeeper's supervisor it averages 96.7 kHz against a 100 kHz budget, and recovers after an injected burst of detector noise. Data: CMS 2016 Open Data; this is not a CMS result.*
+*One recorded LHC run (CMS 2016 Open Data, Run 283408), replayed lumisection by lumisection through a cycle-accurate simulation of the trigger hardware. With a fixed threshold, the rate of kept events falls from 255 kHz to 17 kHz as conditions change, and an injected burst of detector noise (red band) pushes it to about 880 kHz. The supervisor holds it near the 100 kHz budget, contains the burst within about ten minutes, and then takes about an hour and a half to come back down from it. Data: CMS 2016 Open Data; this is not a CMS result.*
 
 ## The problem
 
@@ -27,19 +27,20 @@ ratekeeper asks what it takes to run that idea as a real system, and builds each
 
 ## What it found
 
-- **Training the same network twice can give a very different trigger.** Changing only the random seed, the paper's recipe gives between 45.8% and 88.3% efficiency on top-quark pair events at the same background rate. One seed matches the published model (88.3% against 89.0%). A single training run is not a measurement. ([details](docs/RESULTS.md#seed-dependence))
+- **The neural network does not beat a simple rule.** Adding up the momentum of all the jets in a collision and keeping the largest sums saves 88.5% of top-quark pair events. The network, keeping the same number of events, saves 57.9%. Splitting the budget between the two doesn't help either (85.9%). Both signals in the public data are full of energetic jets, which is exactly what the simple rule measures, so this dataset can't show what the network might add on something stranger. ([details](docs/RESULTS.md#is-it-better-than-a-plain-cut))
+- **The random seed used to decide what the trigger kept, and that is fixed.** Two copies of the network, trained the same way from different random starting points, agreed on only 44% of the events they kept. The cause was one setting: the last layer could not output negative numbers, so 11 to 16 of its 25 outputs got stuck at zero during training. Without it, copies agree on 98%. The price is that some of the old copies kept more top-quark events by luck, and there was no way to pick those without already knowing the signal. ([details](docs/RESULTS.md#why-the-seed-decided-the-trigger-and-the-fix))
+- **The supervisor was too patient, and that is fixed too.** It waited 31 lumisections (about 12 minutes) before each adjustment, so in simulation a noise burst kept the rate over budget for all of its 101 lumisections. It now acts as soon as the count is too far off to be chance, which cuts that to 23. Recovering afterwards is still slow, because the public data has only about 1.6 kept events per lumisection to judge by. At full LHC counting rates it would take 40 lumisections instead of 229. ([details](docs/RESULTS.md#study-4-the-update-window))
+- **Safe mode could let more events through, not fewer.** When the counters froze, the supervisor fell back to a preset threshold. Early in a run, that preset could be lower than the one already in use. It now keeps the higher of the two. ([details](docs/adr/0019-act-early-and-never-loosen-in-safe-mode.md))
 - **Moving to integer hardware arithmetic costs nothing measurable**, and the generated hardware matches the software exactly. ([details](docs/RESULTS.md#f5-the-quantized-autoencoder-and-its-integer-reference))
-- **The paper's controller is closer to instability than it looks.** The gain its figure needs is a factor of 2.4 below the point where the feedback loop starts to oscillate. At three times that gain, 77% or more of simulated runs swing by up to 130 kHz. ([details](docs/RESULTS.md#study-3-how-coarse-the-threshold-can-be))
-- **Faster control helps with sudden problems, not slow drift, and only at full LHC counting rates.** Adjusting every 1 to 2 lumisections (a lumisection is about 23 seconds of beam) cuts the time a noise burst keeps the rate over budget from 83 lumisections to 9 to 11. In the public data, with only about 1.6 kept events per lumisection, shorter update windows just add noise. ([details](docs/RESULTS.md#study-4-the-update-window))
-- **Soft detector noise is invisible to this model.** An extra jet below about 200 GeV barely moves the anomaly score, so only hard noise raises the rate. ([details](docs/RESULTS.md#open-questions))
+- **The paper's controller is closer to instability than it looks.** The gain its figure needs is a factor of 2.3 below the point where the feedback loop starts to oscillate. ([details](docs/RESULTS.md#study-3-how-coarse-the-threshold-can-be))
 
 ## Key numbers
 
 | | |
 |---|---|
 | **Hardware matches software** | The simulated Verilog equals the integer reference on all 5,108,498 evaluation events, 0 mismatches; the integer reference equals the trained quantized model on all 5,108,493 events it was checked on |
-| **Speed and size** | 8 clock cycles, 22.2 ns at a 360 MHz clock; about 2,380 LUTs, 1,608 flip-flops and 26 DSP slices on Xilinx UltraScale+. These are estimates from the open-source Yosys tool; vendor synthesis with Vivado is still to come |
-| **Rate control** | Mean 96.7 kHz against the 100 kHz budget, RMS deviation 29.7 kHz per update window outside the noise burst. A fixed threshold: mean 61.7 kHz, RMS deviation 73.2 kHz |
+| **Speed and size** | 8 clock cycles, 22.2 ns at a 360 MHz clock; about 2,853 LUTs, 2,193 flip-flops and 26 DSP slices on Xilinx UltraScale+. These are estimates from the open-source Yosys tool; vendor synthesis with Vivado is still to come |
+| **Rate control** | Outside the noise burst, the rate per update window is off the 100 kHz budget by 28.9 kHz (RMS), including the recovery after the burst. With a fixed threshold: 78.0 kHz. Counting statistics alone account for about 14 kHz |
 
 These numbers need the full 1.5 GB dataset, so they are produced locally. CI re-runs every check on a small committed sample of the data, including all eight failure scenarios. Every number, every difference from the paper, and the open questions are in [docs/RESULTS.md](docs/RESULTS.md).
 
@@ -73,6 +74,7 @@ The full chain, step by step, needs the [development toolchain](#development) an
 
 ```bash
 make quantize-ad     # quantization-aware training, exactness check on 5.1 M events
+make ad-stability    # 20 trainings: seed dependence, and the comparison with a simple rule
 make rtl-export      # Verilog with da4ml, plus test vectors
 make rtl-bitexact    # the Verilog against the integer reference, every event
 make replay          # the run, cut into lumisections, for the emulator
@@ -96,10 +98,10 @@ make e2e             # the eight failure scenarios
                                                                   lumisections, alarms
 ```
 
-- **Model.** The paper's autoencoder with a two-dimensional bottleneck, trained with quantization-aware training in [HGQ2](https://github.com/calad0i/HGQ2) on fixed-point inputs that represent the Level-1 jets exactly. ratekeeper's own integer reference reproduces it bit for bit.
+- **Model.** The paper's autoencoder with a two-dimensional bottleneck and a linear output layer, trained with quantization-aware training in [HGQ2](https://github.com/calad0i/HGQ2) on fixed-point inputs that represent the Level-1 jets exactly. ratekeeper's own integer reference reproduces it bit for bit.
 - **Hardware logic.** [da4ml](https://github.com/calad0i/da4ml) generates the scorer as a 7-stage pipeline. A hand-written `trigger_top` adds the threshold register, the comparator and double-buffered per-lumisection counters. Both are verified under Verilator: the scorer against the integer reference on every event, `trigger_top` against a randomized reference model.
 - **Emulator.** Replays recorded lumisections through the simulated trigger and serves its registers over IPbus 2.0, with the protocol's retransmission mechanism, a fuzzed packet parser, and hooks for injecting faults.
-- **Supervisor.** Reads the counters, steers the threshold, falls back to a safe setting when counters stop updating, reconnects after a crash, and records each setting from the moment the trigger reports it in force, so offline reconstruction gives exactly what was applied.
+- **Supervisor.** Reads the counters, steers the threshold (at once when the rate is clearly off), falls back to a safe setting when counters stop updating, reconnects after a crash, and records each setting from the moment the trigger reports it in force, so offline reconstruction gives exactly what was applied.
 - **Failure scenarios.** Eight scenarios run both processes against PostgreSQL and check the database afterwards: normal running, changing pileup, a noise burst, lost packets, frozen counters, an emulator crash, a rejected operator override, and a supervisor restart.
 
 Every significant design choice has a short decision record in [docs/adr/](docs/adr/README.md), for example why registers over IPbus are the only interface between the two processes, and why the database refuses updates and deletions.
