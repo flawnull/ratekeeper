@@ -552,3 +552,23 @@ func TestTheSafeMenuNeverLowersTheThreshold(t *testing.T) {
 		t.Fatalf("state %s, active %d after resuming", h.sup.Status().State, h.trig.active)
 	}
 }
+
+func TestASuddenChangeIsAnsweredBeforeTheWindowIsFull(t *testing.T) {
+	for name, shift := range map[string]float64{"e^2 times the rate": 600, "e^-2 times the rate": -600} {
+		t.Run(name, func(t *testing.T) {
+			h := newHarness(t, conditions.NewMemory(), newFakeTrigger())
+			h.sup.cfg.WindowLS = 31
+			h.configure()
+			h.advance(3, 20000) // the initial menu is in force and recorded
+			before := h.sup.Status().Threshold
+			h.trig.mu.Lock()
+			h.trig.t0 += shift
+			h.trig.mu.Unlock()
+			h.advance(3, 20000)
+			after := h.trig.next
+			if after == before || (after > before) != (shift > 0) {
+				t.Fatalf("threshold %d -> %d, three lumisections after the change", before, after)
+			}
+		})
+	}
+}

@@ -11,6 +11,10 @@ ADConfig) at windows of 31 down to 1 lumisection, in two counting regimes:
 - full rate: the controller counts every bunch crossing, about 2.3 million
   accepts per lumisection at 100 kHz, so its counting noise is about 0.07%.
 
+The controller also acts before its window is full when the accepts so far
+are too many or too few to be a fluctuation (control.OutOfBand); one pair of replays
+leaves that rule out, to show what it is worth.
+
 Both replays carry the closed loop's noise burst (a 500 GeV jet in 2% of
 the events of lumisections 1200 to 1300, e2e/full/*.yaml), so the slow
 pileup drift and a sudden change are measured on the same run. As in the
@@ -123,8 +127,20 @@ def build_plant(run: sc.ScoredRun, noise_score: npt.NDArray[np.int64]) -> Plant:
     return Plant(numbers, pooled, pooled_noise, past, past_noise, events, events_noise)
 
 
-def replay(plant: Plant, window: int, regime: str, rng: np.random.Generator) -> dict[str, Any]:
-    """Run the controller over the run; return the threshold and expected rate per lumisection."""
+def replay(
+    plant: Plant,
+    window: int,
+    regime: str,
+    rng: np.random.Generator,
+    *,
+    act_early: bool = True,
+) -> dict[str, Any]:
+    """Run the controller over the run; return the threshold and expected rate per lumisection.
+
+    The supervisor acts before its window is full when the rate is outside
+    the band beyond doubt; act_early=False is the supervisor without
+    that rule, which waited for the window whatever happened.
+    """
     n_ls = len(plant.numbers)
     threshold = np.empty(n_ls, dtype=np.int64)
     current = sc.INITIAL_THRESHOLD
@@ -157,13 +173,18 @@ def replay(plant: Plant, window: int, regime: str, rng: np.random.Generator) -> 
             window_expected += plant.expected_percent(i, current, causal=True)
         window_len += 1
         # Like the supervisor, no update while a change is still waiting.
-        if window_len >= window and not pending:
-            if regime == "open_data":
-                observed = 100 * window_accepts / window_events
-            else:
-                a = window_expected / window_len / 100
-                sigma = math.sqrt(a * (1 - a) / (window_len * sc.BX_PER_LS))
-                observed = 100 * max(0.0, a + rng.normal(0.0, sigma))
+        if pending:
+            continue
+        if regime == "open_data":
+            observed = 100 * window_accepts / window_events
+            early = sc.out_of_band(window_events, window_accepts)
+        else:
+            a = window_expected / window_len / 100
+            crossings = window_len * sc.BX_PER_LS
+            sigma = math.sqrt(a * (1 - a) / crossings)
+            observed = 100 * max(0.0, a + rng.normal(0.0, sigma))
+            early = sc.out_of_band(crossings, observed / 100 * crossings)
+        if window_len >= window or (act_early and early):
             new = sc.pd_step(current, observed)
             if new != current:
                 pending.append((i + 1 + APPLY_DELAY_LS, new))
@@ -206,6 +227,19 @@ def measures(plant: Plant, rate: npt.NDArray[np.float64]) -> dict[str, Any]:
         "burst_ls_to_back_in_budget": int(over[0] + back_in[0]) if len(back_in) else None,
         "after_burst_ls_to_back_in_band": int(recovered[0]) if len(recovered) else None,
     }
+
+
+def without_early_action(plant: Plant) -> dict[str, Any]:
+    """Replay the supervisor's default window as it was before it could act early."""
+    out = {}
+    for regime in REGIMES:
+        rng = np.random.default_rng(SEED)
+        r = replay(plant, WINDOWS_LS[0], regime, rng, act_early=False)
+        out[regime] = {"updates": r["updates"], **measures(plant, r["rate_hz"])}
+        above = out[regime]["burst_ls_above_band"]
+        back = out[regime]["after_burst_ls_to_back_in_band"]
+        print(f"{regime:9s} without early action: {above} LS above, back after {back}", flush=True)
+    return out
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -257,6 +291,7 @@ def main(argv: list[str] | None = None) -> int:
                 flush=True,
             )
 
+    waits = without_early_action(plant)
     summary = {
         "run": "Run 283408, every recorded lumisection, scored by the committed scorer spec",
         "lumisections": len(plant.numbers),
@@ -277,6 +312,7 @@ def main(argv: list[str] | None = None) -> int:
         "warmup_ls": WARMUP_LS,
         "recovery_margin_ls": RECOVERY_MARGIN_LS,
         "seed": SEED,
+        "window_31_ls_without_early_action": waits,
         "results": {r: {str(w): v for w, v in res.items()} for r, res in results.items()},
     }
     args.out_dir.mkdir(parents=True, exist_ok=True)

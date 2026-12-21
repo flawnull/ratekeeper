@@ -52,6 +52,8 @@ def windows(lumis: list[dict[str, Any]]) -> dict[str, npt.NDArray[np.float64]]:
     configured = np.where(thr[:n] == RESET_THRESHOLD, np.nan, thr[:n]).reshape(shape)
     return {
         "ls": ls[:n].reshape(shape).mean(axis=1),
+        "first_ls": ls[:n].reshape(shape)[:, 0],
+        "last_ls": ls[:n].reshape(shape)[:, -1],
         "rate_hz": acc[:n].reshape(shape).sum(axis=1)
         / ev[:n].reshape(shape).sum(axis=1)
         * BUNCH_CLOCK_HZ,
@@ -65,10 +67,12 @@ def summary(report: dict[str, Any]) -> dict[str, Any]:
     rate = w["rate_hz"]
     ev = sum(x["Events"] for x in report["lumis"])
     acc = sum(x["Accepts"] for x in report["lumis"])
-    in_spike = (w["ls"] >= SPIKE_LS[0]) & (w["ls"] <= SPIKE_LS[1])
+    # Every window that holds a burst lumisection, so its edges count too.
+    in_spike = (w["last_ls"] >= SPIKE_LS[0]) & (w["first_ls"] <= SPIKE_LS[1])
     outside = ~in_spike
-    before = w["ls"] < SPIKE_LS[0]
-    after = w["ls"] > SPIKE_LS[1]
+    before = w["last_ls"] < SPIKE_LS[0]
+    after = w["first_ls"] > SPIKE_LS[1]
+    back = np.nonzero(after & (rate >= BAND_HZ[0]))[0]
     thr = w["threshold_mse"]
     return {
         "run": report["run"],
@@ -76,6 +80,7 @@ def summary(report: dict[str, Any]) -> dict[str, Any]:
         "events": ev,
         "accepts": acc,
         "mean_rate_hz": acc / ev * BUNCH_CLOCK_HZ,
+        "mean_window_rate_hz_outside_burst": float(rate[outside].mean()),
         "windows": int(rate.size),
         "windows_in_90_110_khz_outside_burst": float(
             np.mean((rate[outside] >= BAND_HZ[0]) & (rate[outside] <= BAND_HZ[1]))
@@ -89,6 +94,9 @@ def summary(report: dict[str, Any]) -> dict[str, Any]:
         # The threshold before and during the burst, and the rate after it.
         "threshold_before_burst_mse": float(thr[before][-1]) if before.any() else None,
         "max_threshold_in_burst_mse": float(np.nanmax(thr[in_spike])) if in_spike.any() else None,
+        "lumisections_from_burst_end_to_first_window_above_90_khz": (
+            float(w["first_ls"][back[0]] - SPIKE_LS[1]) if back.size else None
+        ),
         "min_window_rate_after_burst_hz": float(rate[after][:3].min()) if after.any() else None,
         # Go writes empty lists as null.
         "iovs": len(report["iovs"] or []),

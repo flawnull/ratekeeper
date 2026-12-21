@@ -464,9 +464,15 @@ func (s *Supervisor) accumulate(ctx context.Context, snap Snapshot) {
 	s.window.events += uint64(snap.Events)
 	s.window.accepts += uint64(snap.Accepts)
 	s.window.ls++
-	if s.window.ls < s.cfg.WindowLS || s.pending != nil {
+	if s.pending != nil {
 		return
 	}
+	// A full window, or a rate so far off that waiting would tell us nothing.
+	early := control.OutOfBand(s.window.events, s.window.accepts)
+	if s.window.ls < s.cfg.WindowLS && !early {
+		return
+	}
+	windowLS := s.window.ls
 	events, accepts := s.window.events, s.window.accepts
 	s.window.events, s.window.accepts, s.window.ls = 0, 0, 0
 	if events == 0 {
@@ -479,7 +485,8 @@ func (s *Supervisor) accumulate(ctx context.Context, snap Snapshot) {
 		return
 	}
 	s.log.Info("controller", "ls", snap.ClosedLS, "acceptance_percent", acceptance,
-		"rate_hz", acceptance/100*lhc.BunchClockHz, "threshold", step.State.Threshold, "limited", step.Limited)
+		"rate_hz", acceptance/100*lhc.BunchClockHz, "threshold", step.State.Threshold, "limited", step.Limited,
+		"window_ls", windowLS, "out_of_band", early)
 	prev := s.ctrl
 	s.ctrl = step.State
 	if step.State.Threshold == prev.Threshold {

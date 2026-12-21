@@ -115,3 +115,30 @@ func FuzzSafeguardsHold(f *testing.F) {
 		}
 	})
 }
+
+func TestOutOfBandNeedsMoreThanAFluctuation(t *testing.T) {
+	for _, c := range []struct {
+		name            string
+		events, accepts uint64
+		want            bool
+	}{
+		{"no events", 0, 0, false},
+		{"on budget", 20_000, 50, false},
+		{"one unlucky lumisection", 640, 5, false},         // 1.8 expected
+		{"one lumisection far over budget", 640, 12, true}, // 1.8 expected
+		{"three lumisections at 350 kHz", 1920, 17, false}, // 5.3 expected: not yet sure
+		{"four lumisections at 350 kHz", 2560, 22, true},   // 7.0 expected
+		{"a full window 20% over the band", 20_000, 66, false},
+		{"six silent lumisections", 3840, 0, false}, // 8.6 expected at 90 kHz
+		{"seven silent lumisections", 4480, 0, true},
+		{"a full window at 70 kHz", 20_000, 35, false},
+		{"real counting, 1% above the band", 934_281_216, 2_594_967, true},
+		{"real counting, 1% inside its upper edge", 934_281_216, 2_543_580, false},
+		{"real counting, 1% inside its lower edge", 934_281_216, 2_123_154, false},
+		{"real counting, 1% below the band", 934_281_216, 2_081_112, true},
+	} {
+		if got := OutOfBand(c.events, c.accepts); got != c.want {
+			t.Errorf("%s: %d of %d: got %v", c.name, c.accepts, c.events, got)
+		}
+	}
+}

@@ -8,7 +8,7 @@
 E2e scenario 3 and the closed loop need a sudden rate change that the
 controller can act on. A fixed synthetic event is not realistic and, for this
 model, not anomalous: a single central 500 GeV jet on its own scores below
-the trigger's threshold (`test_one_hard_jet_is_not_anomalous`). The first
+the trigger's threshold (checked by a test at the time). The first
 version added a 100 GeV jet to 20 to 30% of the events of a burst, and the
 rate did not rise. An added jet takes a masked slot (η = φ = −1), which
 otherwise adds a fixed amount to the score (docs/RESULTS.md, open question
@@ -46,3 +46,14 @@ windows, longer than scenario 3's 400-lumisection replay leaves; the first
 CI run on GitHub failed the final check for that reason. Scenario 3 therefore
 updates every 15 lumisections, and its final check allows 40% from the
 budget.
+
+## Update, 2026-12-21
+
+The numbers above are for the first deployed model. With the linear output
+layer ([0018](0018-linear-output-layer.md)) a single 500 GeV jet is anomalous
+on its own, and an added jet matters from about 200 GeV: 0.24% of events pass
+with 100 GeV, 2.4% with 200 GeV and all of them from 300 GeV. The 500 GeV jet
+stays, as a harder test: the threshold has to rise about fourfold to remove
+it. It can, because these events score about 10,000, far from saturation.
+Scenario 3's burst now ends at lumisection 130, which leaves time for the
+threshold to come back down before the replay ends.

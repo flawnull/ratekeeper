@@ -36,6 +36,9 @@ KP_UNITS_PER_PERCENT: Final = 80 * 25
 """control.ADConfig: Kp = 80 MSE units per percentage point, 25 score units per MSE unit."""
 MAX_STEP_UNITS: Final = 1000
 """control.ADConfig.MaxStep."""
+BAND_PERCENT: Final = (0.225, 0.275)
+CERTAINTY: Final = 9.21
+"""control.BandLowPercent, BandHighPercent and certainty: when to act before the window is full."""
 INITIAL_THRESHOLD: Final = 2743
 """The fixed menu's threshold in score units, as the closed loop starts from
 (--initial-threshold in e2e/full/*.yaml)."""
@@ -103,6 +106,16 @@ def add_noise_jet(features: npt.NDArray[np.floating], pt_gev: float) -> npt.NDAr
 def go_round(x: float) -> int:
     """Round half away from zero, as Go's math.Round (Python's round() rounds half to even)."""
     return int(math.copysign(math.floor(abs(x) + 0.5), x))
+
+
+def out_of_band(events: float, accepts: float) -> bool:
+    """Whether the accepts cannot be a fluctuation of a rate inside the band (control.OutOfBand)."""
+    low, high = (events * edge / 100 for edge in BAND_PERCENT)
+    if low <= accepts <= high:
+        return False
+    mu = high if accepts > high else low
+    log_term = accepts * math.log(accepts / mu) if accepts > 0 else 0.0
+    return log_term - accepts + mu > CERTAINTY
 
 
 def pd_step(

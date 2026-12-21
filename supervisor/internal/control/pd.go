@@ -117,3 +117,45 @@ func (c Config) Clamp(t uint32) (uint32, bool) {
 	}
 	return t, true
 }
+
+// BandLowPercent and BandHighPercent are the tolerance band around the
+// target, 90 and 110 kHz of 40 MHz, as acceptances.
+const (
+	BandLowPercent  = 0.225
+	BandHighPercent = 0.275
+)
+
+// certainty is ln(10^4): OutOfBand is wrong at most once in 10,000 looks at
+// a trigger that sits exactly on the edge of the band.
+const certainty = 9.21
+
+// OutOfBand reports whether the accepts counted so far are too many or too
+// few to be a fluctuation of a rate inside the band, so that the controller
+// can act before its window is full. Too many fill the readout and stop data
+// taking; too few throw good events away.
+//
+// It uses the Chernoff bound on the Poisson tail. For a mean mu, the chance
+// of a count as far out as k, on k's side of mu, is at most
+//
+//	exp(-(k ln(k/mu) - k + mu))
+//
+// which holds for a handful of accepts as well as for millions.
+func OutOfBand(events, accepts uint64) bool {
+	k := float64(accepts)
+	low := float64(events) * BandLowPercent / 100
+	high := float64(events) * BandHighPercent / 100
+	switch {
+	case k > high && high > 0:
+		return surprise(k, high) > certainty
+	case k < low:
+		return surprise(k, low) > certainty
+	}
+	return false
+}
+
+func surprise(k, mu float64) float64 {
+	if k == 0 {
+		return mu
+	}
+	return k*math.Log(k/mu) - k + mu
+}

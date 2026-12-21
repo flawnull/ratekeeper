@@ -1,28 +1,29 @@
 name: 3_noise_burst
 description: >
   A noisy calorimeter tower adds a 500 GeV jet to 2% of the events of
-  lumisections 100 to 160. The rate jumps, the controller raises the
-  threshold, and after the burst the rate returns to the budget. A softer
-  noise jet would not do: below about 200 GeV an added jet fills a masked
-  slot and barely moves the score (docs/RESULTS.md, open question 7).
+  lumisections 100 to 130. The rate jumps, the controller raises the
+  threshold within a few lumisections, and after the burst the rate returns
+  to the budget. A softer noise jet would not do: up to about 100 GeV an
+  added jet fills a masked slot and barely moves the score
+  (docs/RESULTS.md, open question 7).
 run: 3
 ls_period_ms: 30
 max_ls: 400
-emulator_args: [--spike, "100:160:0.02:500"]
-# A 15-lumisection control window: at the default 31 the threshold is
-# still coming down from the burst when this 400-lumisection replay ends
-# (W4 study 4), and the final check below fails on slower machines.
-supervisor_args: [--initial-threshold, "3006", --safe-threshold, "3500", --window-ls, "15"]
+emulator_args: [--spike, "100:130:0.02:500"]
+# The threshold comes down from the burst more slowly than it went up: with
+# 1.6 accepts per lumisection in this replay, it takes about 8 lumisections
+# to be sure that the rate is too low (W4 study 4). A 31-lumisection burst and
+# a 15-lumisection window leave time for that before the replay ends.
+supervisor_args: [--initial-threshold, "2743", --safe-threshold, "3500", --window-ls, "15"]
 expect:
   state: running
   burst:
     first_ls: 100
-    last_ls: 160
+    last_ls: 130
     first_window_rate_above_khz: 150
-  # With the 15-lumisection window the last four windows average about
-  # 80 kHz; 40% leaves room for slower machines and still fails a threshold
-  # left at its burst value (below 40 kHz). docs/RESULTS.md, W4 study 4.
-  tail_windows: 4
+  # 40% leaves room for slower machines and still fails a threshold left at
+  # its burst value, which accepts next to nothing.
+  tail_windows: 3
   rate_tolerance_percent: 40
   alarms_none: [menu_mismatch, ipbus_lost]
   iov_reasons: [configure, controller]
