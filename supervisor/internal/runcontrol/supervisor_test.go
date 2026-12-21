@@ -470,7 +470,7 @@ func TestAnOverrideRacingABoundaryKeepsTheRecordTrue(t *testing.T) {
 	if err := h.sup.Override(context.Background(), active); err != nil {
 		t.Fatal(err)
 	}
-	h.advance(4, 20000)
+	h.advance(2, 20000) // both take effect; the controller has not acted again yet
 	if n := h.alarms("menu_mismatch"); n != 0 {
 		t.Fatalf("%d menu_mismatch alarms", n)
 	}
@@ -528,5 +528,27 @@ func TestATriggerLostOnTheSafeMenuComesBackOnIt(t *testing.T) {
 	h.sup.Step(context.Background())
 	if h.sup.Status().State != Safe || h.trig.next != testConfig().SafeThreshold || !h.trig.enabled {
 		t.Fatalf("state %s, next %d, enabled %v: want the safe menu", h.sup.Status().State, h.trig.next, h.trig.enabled)
+	}
+}
+
+func TestTheSafeMenuNeverLowersTheThreshold(t *testing.T) {
+	h := newHarness(t, conditions.NewMemory(), newFakeTrigger())
+	h.trig.t0 = 2600 // high pileup: 0.25% needs about 4400, above the safe threshold of 3000
+	h.configure()
+	h.advance(80, 20000)
+	before := h.sup.Status().Threshold
+	if before <= testConfig().SafeThreshold {
+		t.Fatalf("threshold %d: the test needs one above the safe threshold", before)
+	}
+	for range 15 {
+		h.clock = h.clock.Add(100 * time.Millisecond)
+		h.sup.Step(context.Background())
+	}
+	if h.sup.Status().State != Safe || h.trig.next < before {
+		t.Fatalf("state %s, threshold %d -> %d", h.sup.Status().State, before, h.trig.next)
+	}
+	h.advance(testConfig().ResumeAfterLS+2, 20000)
+	if h.sup.Status().State != Running || h.trig.active < before-testConfig().Controller.MaxStep {
+		t.Fatalf("state %s, active %d after resuming", h.sup.Status().State, h.trig.active)
 	}
 }

@@ -232,7 +232,6 @@ func (s *Supervisor) resume(ctx context.Context, snap Snapshot) error {
 		// The run was on the safe menu: stay there until the counters have
 		// been healthy for ResumeAfterLS lumisections, as without a restart.
 		s.inSafe = true
-		s.ctrl.Threshold = s.cfg.SafeThreshold
 	case menu.Safe:
 		s.ctrl.Threshold = s.cfg.InitialThreshold // the reset menu
 	}
@@ -494,6 +493,10 @@ func (s *Supervisor) accumulate(ctx context.Context, snap Snapshot) {
 
 // enterSafe applies the fallback menu when the counters stop (e2e scenario
 // 5). The menu takes effect at the trigger's next lumisection boundary.
+//
+// The safe threshold is the configured one or the controller's, whichever is
+// higher: early in a fill the controller can need more than the configured
+// value, and falling back must never let more events through.
 func (s *Supervisor) enterSafe(ctx context.Context, snap Snapshot) {
 	s.alarm(ctx, snap.LiveLS, "stale_counters", fmt.Sprintf("no lumisection closed for %v", s.now().Sub(s.lastFresh).Round(time.Millisecond)))
 	if _, err := s.fsm.Fire(Fault); err != nil {
@@ -502,22 +505,22 @@ func (s *Supervisor) enterSafe(ctx context.Context, snap Snapshot) {
 	s.healthy = 0
 	s.inSafe = true
 	s.window.events, s.window.accepts, s.window.ls = 0, 0, 0
-	safe := conditions.Menu{ModelSpecHash: s.cfg.ModelSpecHash, Threshold: s.cfg.SafeThreshold, Enabled: true, Safe: true}
+	s.ctrl = control.State{Threshold: max(s.cfg.SafeThreshold, s.ctrl.Threshold)}
+	safe := conditions.Menu{ModelSpecHash: s.cfg.ModelSpecHash, Threshold: s.ctrl.Threshold, Enabled: true, Safe: true}
 	if err := s.apply(ctx, safe, "safe", snap, 0); err != nil {
 		s.alarm(ctx, snap.LiveLS, "apply", err.Error())
 	}
 }
 
-// leaveSafe resumes control from the safe threshold.
+// leaveSafe resumes control from the safe threshold in force.
 func (s *Supervisor) leaveSafe(ctx context.Context, snap Snapshot) {
 	if _, err := s.fsm.Fire(Resume); err != nil {
 		return
 	}
 	s.healthy = 0
 	s.inSafe = false
-	s.ctrl = control.State{Threshold: s.cfg.SafeThreshold}
 	s.log.Info("counters healthy again; controller resumed", "ls", snap.ClosedLS)
-	menu := conditions.Menu{ModelSpecHash: s.cfg.ModelSpecHash, Threshold: s.cfg.SafeThreshold, Enabled: true}
+	menu := conditions.Menu{ModelSpecHash: s.cfg.ModelSpecHash, Threshold: s.ctrl.Threshold, Enabled: true}
 	if err := s.apply(ctx, menu, "resume", snap, 0); err != nil {
 		s.alarm(ctx, snap.ClosedLS, "apply", err.Error())
 	}
@@ -546,7 +549,7 @@ func (s *Supervisor) tryRecover(ctx context.Context) {
 	good := s.current
 	switch {
 	case s.inSafe:
-		good = conditions.Menu{ModelSpecHash: s.cfg.ModelSpecHash, Threshold: s.cfg.SafeThreshold, Enabled: true, Safe: true}
+		good = conditions.Menu{ModelSpecHash: s.cfg.ModelSpecHash, Threshold: s.ctrl.Threshold, Enabled: true, Safe: true}
 	case s.current.Safe: // the reset menu, after losing the trigger twice
 		good = conditions.Menu{ModelSpecHash: s.cfg.ModelSpecHash, Threshold: s.ctrl.Threshold, Enabled: true}
 	}
