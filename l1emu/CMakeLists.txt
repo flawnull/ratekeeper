@@ -37,9 +37,28 @@ find_package(verilator 5.0 REQUIRED HINTS $ENV{VERILATOR_ROOT})
 set(RTL_DIR ${PROJECT_SOURCE_DIR}/../rtl)
 set(QAE_DIR ${RTL_DIR}/generated/qae_score)
 file(GLOB QAE_SOURCES CONFIGURE_DEPENDS ${QAE_DIR}/*.v ${QAE_DIR}/static/*.v)
+# verilate() lists Verilator's output files once, at the first configure, and
+# new RTL can add one: the build then fails to link. So when the RTL's content
+# has changed, configure again and drop the old list.
+set(RTL_SOURCES ${RTL_DIR}/src/trigger_top.sv ${QAE_SOURCES})
+set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS ${RTL_SOURCES})
+set(rtl_hashes "")
+foreach(source IN LISTS RTL_SOURCES)
+  file(SHA256 ${source} hash)
+  string(APPEND rtl_hashes "${hash}\n")
+endforeach()
+set(rtl_stamp ${CMAKE_CURRENT_BINARY_DIR}/rtl_sources.sha256)
+set(rtl_previous "")
+if(EXISTS ${rtl_stamp})
+  file(READ ${rtl_stamp} rtl_previous)
+endif()
+if(NOT rtl_hashes STREQUAL rtl_previous)
+  file(REMOVE_RECURSE ${CMAKE_CURRENT_BINARY_DIR}/CMakeFiles/l1emu_rtl.dir/Vtrigger_top.dir)
+  file(WRITE ${rtl_stamp} "${rtl_hashes}")
+endif()
 add_library(l1emu_rtl STATIC)
 verilate(l1emu_rtl
-  SOURCES ${RTL_DIR}/src/trigger_top.sv ${QAE_SOURCES}
+  SOURCES ${RTL_SOURCES}
   TOP_MODULE trigger_top
   PREFIX Vtrigger_top
   INCLUDE_DIRS ${QAE_DIR}
