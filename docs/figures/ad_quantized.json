@@ -1,6 +1,6 @@
 {
   "run_file": "data_Run_2016_283408_longest.h5",
-  "spec_file": "qae_d2_2bff955b53724487.spec.json",
+  "spec_file": "qae_d2_f473a37b3f523e2b.spec.json",
   "input_format": {
     "k": [
       1,
@@ -103,6 +103,7 @@
         "patience_epochs": 6,
         "learning_rate": 0.001,
         "seed": 20260128,
+        "output_activation": "linear",
         "optimizer": "adam",
         "loss": "mse+beta*ebops",
         "activation": "relu",
@@ -197,12 +198,12 @@
       "hgq2_version": "0.2.0",
       "keras_version": "3.15.1"
     },
-    "training_hash": "sha256:2bff955b53724487c61e6290ba6393ad8d2c3a54af50ad38878e37a2db6d855f",
-    "epochs_run": 32,
-    "best_epoch": 26,
-    "best_validation_loss": 14.742439270019531,
+    "training_hash": "sha256:f473a37b3f523e2bc985982837afff057b6acdd4bcaf7d6a094aadd7563d12c6",
+    "epochs_run": 25,
+    "best_epoch": 19,
+    "best_validation_loss": 11.702369689941406,
     "validation_rows_sha256": "sha256:81b437fabb543efb182f6c7346914324f74c907a7ec117786b54c69d9517e1ee",
-    "spec_hash": "sha256:c2bd430806522c6c9dc9d59303fc1d466f08aa75e5b9d590e2c4c3f8a65df855"
+    "spec_hash": "sha256:72b389a14c975b906581df5a205ee3a9a893c02c8229f373f1b9a4e110a6c0bf"
   },
   "bit_exact": {
     "per_sample": {
@@ -235,8 +236,8 @@
   },
   "netlist_estimate": {
     "tool": "da4ml 0.6.0",
-    "cost": 5364.0,
-    "latency": 31.0,
+    "cost": 7385.5,
+    "latency": 33.0,
     "note": "da4ml's own estimates, not synthesis results"
   },
   "learned_bits": {
@@ -250,120 +251,120 @@
         8
       ],
       "f": [
-        4,
+        3,
         3
       ]
     },
     "output_format": {
       "k": [
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
       ],
       "i": [
-        6,
-        6,
-        10,
-        6,
-        6,
-        8,
-        6,
-        6,
         7,
-        6,
-        6,
-        6,
-        6,
-        6,
-        6,
-        6,
-        6,
-        6,
-        6,
-        6,
-        6,
-        6,
-        6,
-        6,
-        6
+        7,
+        10,
+        7,
+        7,
+        8,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7
       ],
       "f": [
-        0,
-        0,
+        5,
+        5,
         4,
-        6,
-        0,
-        4,
-        0,
+        5,
+        5,
+        2,
+        5,
         4,
         2,
-        1,
-        0,
-        1,
-        1,
-        0,
-        0,
-        0,
-        0,
-        0,
-        1,
-        1,
-        1,
-        1,
-        0,
-        1,
+        5,
+        4,
+        2,
+        5,
+        5,
+        4,
+        6,
+        5,
+        5,
+        6,
+        6,
+        5,
+        5,
+        5,
+        6,
         12
       ]
     },
     "kernel_scale_bits": {
-      "encoder": 9,
+      "encoder": 10,
       "decoder": 10
     }
   },
   "signal_efficiency_at_quarter_percent": {
     "tt": {
-      "quantized": 0.5788414556012035,
+      "quantized": 0.5787608415386216,
       "float_retrained": 0.5784209389613179,
       "published": 0.8902541809521002
     },
     "haa4b": {
-      "quantized": 0.06918792160703532,
+      "quantized": 0.07452950564930115,
       "float_retrained": 0.06917829604732406,
       "published": 0.13957181900819435
     }
   },
   "comparison_with_published": {
     "background_events": 1662241,
-    "rank_correlation": 0.90705094761117,
-    "top_quarter_percent_overlap": 0.2151106833493744,
+    "rank_correlation": 0.8344300112635237,
+    "top_quarter_percent_overlap": 0.20187680461982677,
     "quantiles_ours": {
-      "50.0": 8.319999694824219,
-      "90.0": 23.200000762939453,
-      "99.0": 72.5999984741211,
-      "99.75": 104.83999633789062,
-      "99.9": 128.52000427246094
+      "50.0": 6.679999828338623,
+      "90.0": 19.520000457763672,
+      "99.0": 62.439998626708984,
+      "99.75": 94.19999694824219,
+      "99.9": 117.36000061035156
     },
     "quantiles_paper": {
       "50.0": 21.311979293823242,
@@ -374,16 +375,16 @@
     },
     "signal_efficiency_at_quarter_percent": {
       "tt": {
-        "ours": 0.5788414556012035,
+        "ours": 0.5787608415386216,
         "paper": 0.8902541809521002
       },
       "haa4b": {
-        "ours": 0.06918792160703532,
+        "ours": 0.07452950564930115,
         "paper": 0.13957181900819435
       }
     },
     "rank_correlation_with_ht": {
-      "ours": 0.8180110411844574,
+      "ours": 0.7304514318763667,
       "paper": 0.9295780795018034
     }
   },
@@ -394,10 +395,10 @@
       337,
       2414
     ],
-    "fixed_threshold_mse": 120.24030000000027,
+    "fixed_threshold_mse": 109.72040000000037,
     "pd_threshold_range_mse": [
-      68.24030000000025,
-      121.44030000000028
+      57.72040000000028,
+      112.92040000000037
     ],
     "pd_safeguard_activations": 0,
     "pd_gains": {
@@ -405,46 +406,46 @@
       "kd_per_percent": 0.0
     },
     "pd_tracking_lag": {
-      "threshold_drift_per_batch": 0.6833333333333338,
-      "predicted_rate_shortfall_khz": 3.416666666666669,
-      "measured_rate_shortfall_khz": 3.342465753424662
+      "threshold_drift_per_batch": 0.6833333333333346,
+      "predicted_rate_shortfall_khz": 3.4166666666666727,
+      "measured_rate_shortfall_khz": 3.31506849315069
     },
     "rate_fixed": {
-      "first_khz": 106.0,
-      "last_khz": 18.0,
+      "first_khz": 115.99999999999999,
+      "last_khz": 16.0,
       "min_khz": 10.0,
-      "max_khz": 106.0,
-      "mean_khz": 35.45205479452055,
-      "rms_deviation_from_target_khz": 68.79630445633919,
-      "fraction_of_batches_in_band": 0.0547945205479452
+      "max_khz": 115.99999999999999,
+      "mean_khz": 34.38356164383562,
+      "rms_deviation_from_target_khz": 69.51061809103167,
+      "fraction_of_batches_in_band": 0.0273972602739726
     },
     "rate_pd": {
-      "first_khz": 106.0,
-      "last_khz": 102.00000000000001,
+      "first_khz": 115.99999999999999,
+      "last_khz": 104.0,
       "min_khz": 60.0,
-      "max_khz": 146.0,
-      "mean_khz": 96.65753424657534,
-      "rms_deviation_from_target_khz": 16.78877642053256,
-      "fraction_of_batches_in_band": 0.4520547945205479
+      "max_khz": 142.0,
+      "mean_khz": 96.68493150684931,
+      "rms_deviation_from_target_khz": 18.949102700409984,
+      "fraction_of_batches_in_band": 0.3835616438356164
     },
     "signal": {
       "haa4b": {
-        "efficiency_t0": 0.06845,
-        "relative_efficiency_last_fixed": 0.7728268809349891,
-        "relative_efficiency_last_pd": 1.4390065741417093,
-        "cumulative_efficiency_final_fixed": 0.055855479452054796,
-        "cumulative_efficiency_final_pd": 0.08007945205479453,
-        "cumulative_gain_final": 0.43369017400581256,
-        "cumulative_gain_max": 0.43369017400581256
+        "efficiency_t0": 0.0709,
+        "relative_efficiency_last_fixed": 0.8314527503526092,
+        "relative_efficiency_last_pd": 1.624823695345557,
+        "cumulative_efficiency_final_fixed": 0.06022397260273973,
+        "cumulative_efficiency_final_pd": 0.0897568493150685,
+        "cumulative_gain_final": 0.4903840686023635,
+        "cumulative_gain_max": 0.4903840686023635
       },
       "tt": {
-        "efficiency_t0": 0.56435,
-        "relative_efficiency_last_fixed": 0.8795073978913794,
-        "relative_efficiency_last_pd": 1.2319482590590947,
-        "cumulative_efficiency_final_fixed": 0.5163424657534247,
-        "cumulative_efficiency_final_pd": 0.6274993150684931,
-        "cumulative_gain_final": 0.2152773724564241,
-        "cumulative_gain_max": 0.2152773724564241
+        "efficiency_t0": 0.5482,
+        "relative_efficiency_last_fixed": 0.8940167821962787,
+        "relative_efficiency_last_pd": 1.3462240058372856,
+        "cumulative_efficiency_final_fixed": 0.5074404109589041,
+        "cumulative_efficiency_final_pd": 0.6472219178082191,
+        "cumulative_gain_final": 0.2754638846858324,
+        "cumulative_gain_max": 0.2754638846858324
       }
     }
   }

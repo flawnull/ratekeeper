@@ -7,7 +7,7 @@ run: 5
 ls_period_ms: 30
 max_ls: 300
 emulator_args: [--stale-after-ls, "200"]
-supervisor_args: [--initial-threshold, "3006", --safe-threshold, "3500"]
+supervisor_args: [--initial-threshold, "2743", --safe-threshold, "3500"]
 expect:
   state: safe
   alarms_at_least: {stale_counters: 1}

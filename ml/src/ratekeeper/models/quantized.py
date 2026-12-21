@@ -21,6 +21,11 @@ Every quantizer inside the network saturates instead of wrapping: an event
 whose values overflow a learned format must still look anomalous, and a
 wrapped value would make it look ordinary.
 
+The output layer is linear, where the paper's float model has a ReLU. With a
+ReLU, an output that is negative for every event gets no gradient and never
+learns again; which outputs die depends on the random seed, and so did the
+trigger (docs/RESULTS.md, F5; ``make ad-stability``).
+
 The anomaly score is the exact sum of squared differences between the
 quantized inputs and the reconstruction, truncated to an unsigned integer
 and saturated (SCORE_FORMAT). One score unit is 1/25 of the float model's
@@ -108,6 +113,8 @@ class QuantTrainConfig:
     patience_epochs: int = 6
     learning_rate: float = 0.001
     seed: int = 20260128
+    output_activation: str = "linear"
+    """"linear", or "relu" as in the paper's float model."""
 
     def to_json(self) -> dict[str, Any]:
         """Return the configuration as a JSON object, for provenance."""
@@ -126,7 +133,7 @@ class QuantTrainConfig:
 
 
 def build_quantized_autoencoder(config: QuantTrainConfig) -> keras.Model:
-    """QDense(latent, ReLU) then QDense(25, ReLU) then an output quantizer.
+    """QDense(latent, ReLU) then QDense(25) then an output quantizer.
 
     The encoder's input quantizer is fixed and wide enough to pass every
     quantized input unchanged; the formats after it are learned.
@@ -161,9 +168,15 @@ def build_quantized_autoencoder(config: QuantTrainConfig) -> keras.Model:
     )(inputs)
     # The latent units are non-negative after ReLU, so their format needs no sign bit.
     decoded = QDense(
-        N_FEATURES, activation="relu", iq_conf=learned(0), beta0=config.beta, name="decoder"
+        N_FEATURES,
+        activation=config.output_activation,
+        iq_conf=learned(0),
+        beta0=config.beta,
+        name="decoder",
     )(latent)
-    outputs = Quantizer(learned(0), name="reconstruction")(decoded)
+    # A linear output can be negative, so its format needs a sign bit.
+    signed = int(config.output_activation == "linear")
+    outputs = Quantizer(learned(signed), name="reconstruction")(decoded)
     return keras.Model(inputs, outputs, name=f"qae_d{config.latent_dim}")
 
 
@@ -180,11 +193,17 @@ class QuantTrainResult:
 
 def train_quantized(inputs: npt.NDArray[np.float32], config: QuantTrainConfig) -> QuantTrainResult:
     """Quantization-aware training on quantized background inputs."""
+    keras.utils.set_random_seed(config.seed)
+    return fit(build_quantized_autoencoder(config), inputs, config)
+
+
+def fit(
+    model: keras.Model, inputs: npt.NDArray[np.float32], config: QuantTrainConfig
+) -> QuantTrainResult:
+    """Train any 25-to-25 model with this configuration's optimizer, split and stopping rule."""
     from ratekeeper.models.autoencoder import split_rows  # noqa: PLC0415
 
-    keras.utils.set_random_seed(config.seed)
     train_rows, val_rows = split_rows(inputs.shape[0], config.validation_fraction, config.seed)
-    model = build_quantized_autoencoder(config)
     model.compile(optimizer=keras.optimizers.Adam(config.learning_rate), loss="mse")
     stop = keras.callbacks.EarlyStopping(
         monitor="val_loss", patience=config.patience_epochs, restore_best_weights=True
@@ -254,7 +273,7 @@ def export_spec(model: keras.Model) -> dict[str, Any]:
         s = max(_dyadic_bits(kernel), _dyadic_bits(bias))
         entry: dict[str, Any] = {
             "name": name,
-            "activation": "relu",
+            "activation": layer.activation.__name__,
             "scale_bits": s,
             "kernel": np.rint(kernel * 2.0**s).astype(np.int64).tolist(),
             "bias": np.rint(bias * 2.0**s).astype(np.int64).tolist(),
@@ -319,13 +338,15 @@ def integer_forward(
     acc_bits = INPUT_SCALE_BITS + int(enc["scale_bits"])
     h = np.maximum(x @ w + (b << INPUT_SCALE_BITS), 0)
 
-    # Decoder input quantizer, then Dense + ReLU.
+    # Decoder input quantizer, then Dense, with a ReLU only if the model has one.
     h_q = _requantize(h, acc_bits, dec["input_format"])
     h_q, h_bits = _to_common_scale(h_q, np.asarray(dec["input_format"]["f"], dtype=np.int64))
     w = np.asarray(dec["kernel"], dtype=np.int64)
     b = np.asarray(dec["bias"], dtype=np.int64)
     acc_bits = h_bits + int(dec["scale_bits"])
-    y = np.maximum(h_q @ w + (b << h_bits), 0)
+    y = h_q @ w + (b << h_bits)
+    if dec["activation"] == "relu":
+        y = np.maximum(y, 0)
 
     # Output quantizer.
     y_q = _requantize(y, acc_bits, spec["output_format"])

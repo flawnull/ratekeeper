@@ -8,7 +8,7 @@ run: 4
 ls_period_ms: 30
 max_ls: 400
 emulator_args: [--drop-rate, "0.05", --drop-reply-rate, "0.05", --seed, "7"]
-supervisor_args: [--initial-threshold, "3006", --safe-threshold, "3500", --ipbus-timeout, "10ms"]
+supervisor_args: [--initial-threshold, "2743", --safe-threshold, "3500", --ipbus-timeout, "10ms"]
 expect:
   state: running
   tail_windows: 6

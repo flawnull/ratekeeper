@@ -23,7 +23,7 @@ must have a fixed width.
 The score is the exact sum of squared differences between the quantized
 inputs and the reconstruction, truncated and saturated to 24 bits. One
 score unit is 1/25 of an MSE unit; the operating threshold near 100 kHz is
-about 2,600 units on Run 283408.
+about 2,350 units on Run 283408.
 
 ## Consequences
 
@@ -31,4 +31,4 @@ Thresholds are integers in score units in the RTL, the supervisor and the
 conditions database. Saturated scores are above any useful threshold, so
 collapsing them costs nothing at the operating point. W4 study 3 measures
 how many of the 24 bits the comparator needs: one step of the full-width
-threshold moves the rate by 0.17 kHz at 100 kHz.
+threshold moves the rate by 0.27 kHz at 100 kHz.

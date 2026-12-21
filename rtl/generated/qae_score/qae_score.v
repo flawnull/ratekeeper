@@ -7,18 +7,18 @@ module qae_score (
 );
 
     reg [246:0] stage0_inp;
-    reg [339:0] stage1_inp;
-    reg [468:0] stage2_inp;
-    reg [132:0] stage3_inp;
-    reg [132:0] stage4_inp;
-    reg [120:0] stage5_inp;
-    reg [73:0] stage6_inp;
-    wire [339:0] stage0_out;
-    wire [468:0] stage1_out;
-    wire [132:0] stage2_out;
-    wire [132:0] stage3_out;
-    wire [120:0] stage4_out;
-    wire [73:0] stage5_out;
+    reg [370:0] stage1_inp;
+    reg [718:0] stage2_inp;
+    reg [335:0] stage3_inp;
+    reg [366:0] stage4_inp;
+    reg [290:0] stage5_inp;
+    reg [120:0] stage6_inp;
+    wire [370:0] stage0_out;
+    wire [718:0] stage1_out;
+    wire [335:0] stage2_out;
+    wire [366:0] stage3_out;
+    wire [290:0] stage4_out;
+    wire [120:0] stage5_out;
     wire [23:0] stage6_out;
 
     qae_score_stage0 stage0 (.model_inp(stage0_inp), .model_out(stage0_out));

@@ -36,7 +36,7 @@ KP_UNITS_PER_PERCENT: Final = 80 * 25
 """control.ADConfig: Kp = 80 MSE units per percentage point, 25 score units per MSE unit."""
 MAX_STEP_UNITS: Final = 1000
 """control.ADConfig.MaxStep."""
-INITIAL_THRESHOLD: Final = 3006
+INITIAL_THRESHOLD: Final = 2743
 """The fixed menu's threshold in score units, as the closed loop starts from
 (--initial-threshold in e2e/full/*.yaml)."""
 

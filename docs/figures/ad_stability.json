@@ -1,0 +1,413 @@
+{
+  "acceptance": 0.0025,
+  "background_events": 415561,
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "ht_alone": {
+    "tt": 0.8849242349498629,
+    "haa4b": 0.1279932428692779
+  },
+  "variants": {
+    "float_relu": {
+      "text": "float, ReLU output",
+      "seed_agreement": {
+        "mean": 0.4455245428296439,
+        "min": 0.23676612127045235
+      },
+      "runs": [
+        {
+          "seed": 1,
+          "loss": 49.44147491455078,
+          "epochs": 60,
+          "dead_outputs": 11,
+          "efficiency": {
+            "tt": 0.828802510341442,
+            "haa4b": 0.13793642810562107
+          },
+          "accepted_but_missed_by_ht": {
+            "tt": 0.02356332764624207,
+            "haa4b": 0.029781427997333725
+          },
+          "efficiency_half_budget_each_with_ht": {
+            "tt": 0.8541754399474445,
+            "haa4b": 0.12408286629399776
+          }
+        },
+        {
+          "seed": 2,
+          "loss": 27.334253311157227,
+          "epochs": 60,
+          "dead_outputs": 13,
+          "efficiency": {
+            "tt": 0.8205702652558831,
+            "haa4b": 0.13078705653321654
+          },
+          "accepted_but_missed_by_ht": {
+            "tt": 0.03009185173777135,
+            "haa4b": 0.028737056653535823
+          },
+          "efficiency_half_budget_each_with_ht": {
+            "tt": 0.8633172987840534,
+            "haa4b": 0.12334169953388312
+          }
+        },
+        {
+          "seed": 3,
+          "loss": 26.98346519470215,
+          "epochs": 40,
+          "dead_outputs": 15,
+          "efficiency": {
+            "tt": 0.8501880590334512,
+            "haa4b": 0.13157635100502693
+          },
+          "accepted_but_missed_by_ht": {
+            "tt": 0.028840531233681698,
+            "haa4b": 0.0266916289064662
+          },
+          "efficiency_half_budget_each_with_ht": {
+            "tt": 0.8617266779125087,
+            "haa4b": 0.12179920637403413
+          }
+        },
+        {
+          "seed": 4,
+          "loss": 11.874723434448242,
+          "epochs": 53,
+          "dead_outputs": 10,
+          "efficiency": {
+            "tt": 0.47449592237962657,
+            "haa4b": 0.07685514280695253
+          },
+          "accepted_but_missed_by_ht": {
+            "tt": 0.02364995752729443,
+            "haa4b": 0.016142034502756513
+          },
+          "efficiency_half_budget_each_with_ht": {
+            "tt": 0.859137407023277,
+            "haa4b": 0.11663510290907954
+          }
+        },
+        {
+          "seed": 5,
+          "loss": 13.976503372192383,
+          "epochs": 46,
+          "dead_outputs": 9,
+          "efficiency": {
+            "tt": 0.5892131359776303,
+            "haa4b": 0.07435250179877323
+          },
+          "accepted_but_missed_by_ht": {
+            "tt": 0.02323605920671093,
+            "haa4b": 0.01496049918062571
+          },
+          "efficiency_half_budget_each_with_ht": {
+            "tt": 0.8592192241331598,
+            "haa4b": 0.1155401974680011
+          }
+        }
+      ]
+    },
+    "quantized_relu": {
+      "text": "quantized, ReLU output",
+      "seed_agreement": {
+        "mean": 0.4355149181905678,
+        "min": 0.22425409047160733
+      },
+      "runs": [
+        {
+          "seed": 1,
+          "loss": 49.4077262878418,
+          "epochs": 59,
+          "dead_outputs": 12,
+          "efficiency": {
+            "tt": 0.8274549344139609,
+            "haa4b": 0.13809765593980186
+          },
+          "accepted_but_missed_by_ht": {
+            "tt": 0.023787121505627333,
+            "haa4b": 0.03003650486932123
+          },
+          "efficiency_half_budget_each_with_ht": {
+            "tt": 0.8541345313925032,
+            "haa4b": 0.12401067472645412
+          }
+        },
+        {
+          "seed": 2,
+          "loss": 27.29138946533203,
+          "epochs": 53,
+          "dead_outputs": 13,
+          "efficiency": {
+            "tt": 0.8176055982154244,
+            "haa4b": 0.12847933275740506
+          },
+          "accepted_but_missed_by_ht": {
+            "tt": 0.028984914368768964,
+            "haa4b": 0.028272624235671777
+          },
+          "efficiency_half_budget_each_with_ht": {
+            "tt": 0.8624967212996407,
+            "haa4b": 0.12335854423297662
+          }
+        },
+        {
+          "seed": 3,
+          "loss": 26.961103439331055,
+          "epochs": 43,
+          "dead_outputs": 16,
+          "efficiency": {
+            "tt": 0.8513936582114299,
+            "haa4b": 0.13241858595970266
+          },
+          "accepted_but_missed_by_ht": {
+            "tt": 0.029933030289175357,
+            "haa4b": 0.027827442902486038
+          },
+          "efficiency_half_budget_each_with_ht": {
+            "tt": 0.8622993976816882,
+            "haa4b": 0.12234304951619618
+          }
+        },
+        {
+          "seed": 4,
+          "loss": 11.860946655273438,
+          "epochs": 37,
+          "dead_outputs": 11,
+          "efficiency": {
+            "tt": 0.48850589925426113,
+            "haa4b": 0.07625114002517079
+          },
+          "accepted_but_missed_by_ht": {
+            "tt": 0.023743806565101153,
+            "haa4b": 0.016231070769393664
+          },
+          "efficiency_half_budget_each_with_ht": {
+            "tt": 0.8590772473836573,
+            "haa4b": 0.11655569218478154
+          }
+        },
+        {
+          "seed": 5,
+          "loss": 13.935790061950684,
+          "epochs": 49,
+          "dead_outputs": 13,
+          "efficiency": {
+            "tt": 0.6046958208301549,
+            "haa4b": 0.07096190450980723
+          },
+          "accepted_but_missed_by_ht": {
+            "tt": 0.022752375704168583,
+            "haa4b": 0.014645262669018508
+          },
+          "efficiency_half_budget_each_with_ht": {
+            "tt": 0.8586898193045064,
+            "haa4b": 0.11507335866455226
+          }
+        }
+      ]
+    },
+    "float_linear": {
+      "text": "float, linear output",
+      "seed_agreement": {
+        "mean": 0.9873917228103947,
+        "min": 0.9788257940327237
+      },
+      "runs": [
+        {
+          "seed": 1,
+          "loss": 11.689617156982422,
+          "epochs": 25,
+          "dead_outputs": 0,
+          "efficiency": {
+            "tt": 0.5774170338410005,
+            "haa4b": 0.07415758456640541
+          },
+          "accepted_but_missed_by_ht": {
+            "tt": 0.0233010316175002,
+            "haa4b": 0.015595784975009686
+          },
+          "efficiency_half_budget_each_with_ht": {
+            "tt": 0.8587932938846523,
+            "haa4b": 0.11567254867516441
+          }
+        },
+        {
+          "seed": 2,
+          "loss": 11.78714656829834,
+          "epochs": 59,
+          "dead_outputs": 0,
+          "efficiency": {
+            "tt": 0.5795707489393855,
+            "haa4b": 0.07423458890511862
+          },
+          "accepted_but_missed_by_ht": {
+            "tt": 0.02331065715983935,
+            "haa4b": 0.015607816902933625
+          },
+          "efficiency_half_budget_each_with_ht": {
+            "tt": 0.8586994448468456,
+            "haa4b": 0.11563404650580782
+          }
+        },
+        {
+          "seed": 3,
+          "loss": 11.699965476989746,
+          "epochs": 31,
+          "dead_outputs": 0,
+          "efficiency": {
+            "tt": 0.5769766652789843,
+            "haa4b": 0.07365705636476955
+          },
+          "accepted_but_missed_by_ht": {
+            "tt": 0.02314942932565857,
+            "haa4b": 0.015487497623694235
+          },
+          "efficiency_half_budget_each_with_ht": {
+            "tt": 0.8588173577405002,
+            "haa4b": 0.1155762932517729
+          }
+        },
+        {
+          "seed": 4,
+          "loss": 11.821671485900879,
+          "epochs": 23,
+          "dead_outputs": 0,
+          "efficiency": {
+            "tt": 0.5750876525949259,
+            "haa4b": 0.07364021166567604
+          },
+          "accepted_but_missed_by_ht": {
+            "tt": 0.023108520770717175,
+            "haa4b": 0.015477872081355084
+          },
+          "efficiency_half_budget_each_with_ht": {
+            "tt": 0.8586513171351499,
+            "haa4b": 0.11550169529864449
+          }
+        },
+        {
+          "seed": 5,
+          "loss": 11.764359474182129,
+          "epochs": 30,
+          "dead_outputs": 0,
+          "efficiency": {
+            "tt": 0.5745486222239334,
+            "haa4b": 0.07321909418833818
+          },
+          "accepted_but_missed_by_ht": {
+            "tt": 0.023057986673436632,
+            "haa4b": 0.015343114488606967
+          },
+          "efficiency_half_budget_each_with_ht": {
+            "tt": 0.858728321473863,
+            "haa4b": 0.1154968825274749
+          }
+        }
+      ]
+    },
+    "quantized_linear": {
+      "text": "quantized, linear output (deployed)",
+      "seed_agreement": {
+        "mean": 0.9789220404234842,
+        "min": 0.971126082771896
+      },
+      "runs": [
+        {
+          "seed": 1,
+          "loss": 11.67813777923584,
+          "epochs": 39,
+          "dead_outputs": 0,
+          "efficiency": {
+            "tt": 0.5785504414514355,
+            "haa4b": 0.07422977613394904
+          },
+          "accepted_but_missed_by_ht": {
+            "tt": 0.023337127401272015,
+            "haa4b": 0.015552470034483505
+          },
+          "efficiency_half_budget_each_with_ht": {
+            "tt": 0.8589617408755874,
+            "haa4b": 0.11575917855621677
+          }
+        },
+        {
+          "seed": 2,
+          "loss": 11.701998710632324,
+          "epochs": 47,
+          "dead_outputs": 0,
+          "efficiency": {
+            "tt": 0.5511080202425155,
+            "haa4b": 0.06763868601721529
+          },
+          "accepted_but_missed_by_ht": {
+            "tt": 0.022903977996010214,
+            "haa4b": 0.015165041955332671
+          },
+          "efficiency_half_budget_each_with_ht": {
+            "tt": 0.8581820719461162,
+            "haa4b": 0.11499635432583905
+          }
+        },
+        {
+          "seed": 3,
+          "loss": 11.70552921295166,
+          "epochs": 23,
+          "dead_outputs": 0,
+          "efficiency": {
+            "tt": 0.5786755735018445,
+            "haa4b": 0.07489875132652006
+          },
+          "accepted_but_missed_by_ht": {
+            "tt": 0.023402099812061285,
+            "haa4b": 0.01577867027945356
+          },
+          "efficiency_half_budget_each_with_ht": {
+            "tt": 0.858490089300969,
+            "haa4b": 0.11556185493826418
+          }
+        },
+        {
+          "seed": 4,
+          "loss": 11.795303344726562,
+          "epochs": 32,
+          "dead_outputs": 0,
+          "efficiency": {
+            "tt": 0.581539172347742,
+            "haa4b": 0.07422977613394904
+          },
+          "accepted_but_missed_by_ht": {
+            "tt": 0.02308205052928451,
+            "haa4b": 0.015376803886793997
+          },
+          "efficiency_half_budget_each_with_ht": {
+            "tt": 0.8585839383387758,
+            "haa4b": 0.11543672288785521
+          }
+        },
+        {
+          "seed": 5,
+          "loss": 11.753067970275879,
+          "epochs": 36,
+          "dead_outputs": 0,
+          "efficiency": {
+            "tt": 0.5775493850481638,
+            "haa4b": 0.07517789205435543
+          },
+          "accepted_but_missed_by_ht": {
+            "tt": 0.023430976439078738,
+            "haa4b": 0.015860487389336344
+          },
+          "efficiency_half_budget_each_with_ht": {
+            "tt": 0.8588077321981611,
+            "haa4b": 0.11581693181025168
+          }
+        }
+      ]
+    }
+  }
+}

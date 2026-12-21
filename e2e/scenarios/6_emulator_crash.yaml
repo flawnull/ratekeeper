@@ -8,7 +8,7 @@ run: 6
 ls_period_ms: 30
 max_ls: 400
 emulator_args: [--crash-after-ls, "150"]
-supervisor_args: [--initial-threshold, "3006", --safe-threshold, "3500"]
+supervisor_args: [--initial-threshold, "2743", --safe-threshold, "3500"]
 actions:
   - {after_ls: 150, do: start_emulator, skip_ls: 30}
 expect:

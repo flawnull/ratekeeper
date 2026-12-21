@@ -119,6 +119,10 @@ ad-seed-scan: ## Retrain the autoencoder under 9 seeds and record the spread (ab
 ad-recipe-scan: ## Retrain the autoencoder with the authors' earlier recipes, 5 seeds each (about 25 min; needs ad-seed-scan)
 	cd ml && uv run --locked python ../analysis/ad_recipe_scan.py --data-dir $(DATA_DIR) --out-dir $(ROOT)/docs/figures
 
+.PHONY: ad-stability
+ad-stability: ## Why the seed decided the trigger, the fix, and the comparison with a plain HT cut
+	cd ml && uv run --locked python ../analysis/ad_stability.py --data-dir $(DATA_DIR) --out-dir $(ROOT)/docs/figures
+
 .PHONY: quantize-ad
 quantize-ad: ## F5: train the quantized autoencoder and check its integer reference bit for bit
 	cd ml && uv run --locked python ../analysis/quantize_ad.py --data-dir $(DATA_DIR) --out-dir $(ROOT)/docs/figures --model-dir $(ROOT)/build/models

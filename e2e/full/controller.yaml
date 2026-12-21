@@ -8,7 +8,7 @@ run: 11
 ls_period_ms: 25
 max_ls: 2336
 emulator_args: [--spike, "1200:1300:0.02:500"]
-supervisor_args: [--initial-threshold, "3006", --safe-threshold, "3500", --window-ls, "31"]
+supervisor_args: [--initial-threshold, "2743", --safe-threshold, "3500", --window-ls, "31"]
 expect:
   alarms_none: [menu_mismatch, ipbus_lost, stale_counters]
   iov_reasons: [configure, controller]

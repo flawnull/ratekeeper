@@ -57,7 +57,7 @@ services:
       - --run
       - "${RATEKEEPER_RUN:-1001}"
       - --initial-threshold
-      - "3006"
+      - "2743"
       - --safe-threshold
       - "3500"
       # One lumisection every 100 ms: a lumisection missing for 1 s is stale.

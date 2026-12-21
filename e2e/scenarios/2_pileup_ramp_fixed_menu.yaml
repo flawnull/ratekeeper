@@ -6,7 +6,7 @@ description: >
 run: 2
 ls_period_ms: 30
 max_ls: 400
-supervisor_args: [--initial-threshold, "3006", --safe-threshold, "3500", --kp, "0", --kd, "0"]
+supervisor_args: [--initial-threshold, "2743", --safe-threshold, "3500", --kp, "0", --kd, "0"]
 expect:
   state: running
   rate_drop_at_least_percent: 30

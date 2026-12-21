@@ -1,3 +1,4 @@
+import dataclasses
 from pathlib import Path
 from typing import Any
 
@@ -93,6 +94,19 @@ def test_architecture_and_learned_formats(trained: tuple[Any, dict[str, Any], np
     assert np.shape(enc["kernel"]) == (N_FEATURES, FAST.latent_dim)
     assert np.shape(dec["kernel"]) == (FAST.latent_dim, N_FEATURES)
     assert len(spec["output_format"]["f"]) == N_FEATURES
+    assert [layer["activation"] for layer in spec["layers"]] == ["relu", "linear"]
+    assert spec["output_format"]["k"] == [1] * N_FEATURES  # a linear output can be negative
+
+
+def test_the_reference_also_covers_a_relu_output(features: np.ndarray) -> None:
+    # The recipe the stability study compares against (analysis/ad_stability.py).
+    x = q.quantize_inputs(features)
+    config = dataclasses.replace(FAST, max_epochs=1, output_activation="relu")
+    model = q.train_quantized(x, config).model
+    y_int, _, y_bits = q.integer_forward(q.export_spec(model), q.inputs_to_int(x))
+    y_keras = np.asarray(q.keras_reconstruction(model, x), dtype=np.float64) * 2.0**y_bits
+    assert np.array_equal(y_keras, y_int)
+    assert y_int.min() >= 0
 
 
 def test_integer_reference_equals_hgq2_on_the_fixture(
@@ -126,6 +140,7 @@ def test_score_saturates() -> None:
         "layers": [
             {"scale_bits": 0, "kernel": [[0]] * N_FEATURES, "bias": [0]},
             {
+                "activation": "linear",
                 "scale_bits": 0,
                 "kernel": [[0] * N_FEATURES],
                 "bias": [5000] * N_FEATURES,
@@ -167,9 +182,9 @@ def test_committed_vectors_match_the_committed_spec() -> None:
     assert np.array_equal(score, rows["score"])
 
 
-def test_one_hard_jet_is_not_anomalous() -> None:
-    # docs/RESULTS.md, open question 11, on the committed model. 2600 score
-    # units (104 in MSE) is the 0.25% threshold region on Run 283408.
+def test_one_hard_jet_is_anomalous() -> None:
+    # docs/RESULTS.md, open question 11, on the committed model. 2355 score
+    # units (94 in MSE) is the 0.25% threshold on Run 283408 (make study-window).
     import json  # noqa: PLC0415
 
     spec = json.loads((REPO / "rtl/generated/qae_score/spec.json").read_text())
@@ -180,9 +195,10 @@ def test_one_hard_jet_is_not_anomalous() -> None:
             x[3 * k : 3 * k + 3] = [eta + 5, phi + np.pi, pt]
         return x
 
+    soft = event([(0, 0, 100)])
     one = event([(0, 0, 500)])
     four = event([(0, 0, 300), (1, 2, 300), (-1, 4, 300), (2, 1, 300)])
-    x = q.quantize_inputs(np.array([one, four], dtype=np.float32))
+    x = q.quantize_inputs(np.array([soft, one, four], dtype=np.float32))
     _, score, _ = q.integer_forward(spec, q.inputs_to_int(x))
-    assert score[0] < 2600
-    assert score[1] > 50_000
+    assert score[0] < 2355 < score[1]
+    assert score[2] > 50_000
